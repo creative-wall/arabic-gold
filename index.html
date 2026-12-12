@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة إلى لغتي العربية | اليوم العالمي للغة العربية</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية تراثية وعصرية من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                        calligraphy: ['Aref Ruqaa', 'Amiri', 'serif'],
+                    },
+                    colors: {
+                        umber: {
+                            50: '#fbf8f3',
+                            100: '#f5efe4',
+                            200: '#eadcc7',
+                            300: '#dcc29e',
+                            400: '#cca270',
+                            500: '#bd8549',
+                            600: '#a66b38',
+                            700: '#88532f',
+                            800: '#6f4329',
+                            900: '#5a3623',
+                            950: '#311a10',
+                        },
+                        gold: {
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#d4af37',
+                            600: '#b48a1e',
+                            700: '#8c6812',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5ec',
+                            200: '#f1e8d6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* حركات انتقالية ناعمة وتأثيرات تراثية مخصصة */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gold-shimmer {
+            background: linear-gradient(110deg, #f3e5ab 20%, #d4af37 45%, #fff3c4 65%, #c59b27 85%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .arabesque-border {
+            background-image: radial-gradient(circle at 100% 100%, transparent 12px, #d4af37 12px, #d4af37 14px, transparent 14px),
+                              radial-gradient(circle at 0% 100%, transparent 12px, #d4af37 12px, #d4af37 14px, transparent 14px);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-umber-950 font-sans antialiased selection:bg-gold-300 selection:text-umber-950 min-h-screen flex flex-col">
+
+    <!-- ========================================================= -->
+    <!-- الواجهة الرئيسية الفاخرة (Hero Section) -->
+    <!-- ========================================================= -->
+    <div class="relative bg-gradient-to-bl from-umber-950 via-umber-900 to-[#23120a] text-cream-50 overflow-hidden shadow-2xl border-b-4 border-gold-500/70">
+        <!-- نقوش عربية هندسية ذهبية شفافة باستخدام SVG -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="royalArabesque" width="80" height="80" patternUnits="userSpaceOnUse">
+                        <path d="M40 0 L80 40 L40 80 L0 40 Z" fill="none" stroke="#d4af37" stroke-width="1"/>
+                        <path d="M40 12 L68 40 L40 68 L12 40 Z" fill="none" stroke="#fbbf24" stroke-width="0.8"/>
+                        <circle cx="40" cy="40" r="8" fill="none" stroke="#d4af37" stroke-width="1"/>
+                        <circle cx="0" cy="0" r="4" fill="#d4af37" opacity="0.5"/>
+                        <circle cx="80" cy="0" r="4" fill="#d4af37" opacity="0.5"/>
+                        <circle cx="0" cy="80" r="4" fill="#d4af37" opacity="0.5"/>
+                        <circle cx="80" cy="80" r="4" fill="#d4af37" opacity="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#royalArabesque)" />
+            </svg>
+        </div>
+
+        <!-- هالة إضاءة ذهبية ناعمة -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gold-500/15 blur-3xl rounded-full pointer-events-none"></div>
+
+        <!-- شريط علوي للمشاركة والصلاحيات -->
+        <header class="relative z-10 max-w-6xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 bg-umber-950/70 backdrop-blur-md px-4 py-1.5 rounded-full border border-gold-500/40 text-gold-200 text-xs sm:text-sm font-medium shadow-sm">
+                <i class="fa-solid fa-feather-pointed text-gold-400"></i>
+                <span>اليوم العالمي للغة العربية • ١٨ ديسمبر</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- شارة الدور الحالي -->
+                <span id="roleBadge" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-umber-800/95 text-gold-300 border border-gold-400/50 shadow">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span id="roleBadgeText">طالبة</span>
+                </span>
+
+                <!-- زر دخول المعلمة / الإدارة -->
+                <button id="openAuthModalBtn" type="button" class="flex items-center gap-1.5 bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 font-bold px-3.5 py-2 rounded-full text-xs sm:text-sm border border-gold-400/30 transition-all duration-200 cursor-pointer">
+                    <i class="fa-solid fa-key text-gold-400"></i>
+                    <span id="authBtnLabel">دخول المعلمة / الإدارة</span>
+                </button>
+
+                <!-- زر مشاركة الرابط -->
+                <button id="shareSiteBtn" type="button" class="flex items-center gap-1.5 bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-umber-950 font-extrabold px-4 py-2 rounded-full text-xs sm:text-sm shadow-lg transition-all duration-200 active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>مشاركة الرابط</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- شريط تنقل سريع للأقسام -->
+        <nav aria-label="التنقل السريع" class="relative z-10 max-w-5xl mx-auto px-4 pt-3">
+            <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 no-scrollbar text-xs sm:text-sm">
+                <a href="#about-arabic" class="px-3.5 py-1.5 rounded-full bg-umber-900/80 hover:bg-gold-500/20 text-cream-100 hover:text-gold-300 border border-gold-500/25 whitespace-nowrap transition-all">عن لغتي</a>
+                <a href="#did-you-know" class="px-3.5 py-1.5 rounded-full bg-umber-900/80 hover:bg-gold-500/20 text-cream-100 hover:text-gold-300 border border-gold-500/25 whitespace-nowrap transition-all">هل تعلم؟</a>
+                <a href="#quiz-section" class="px-3.5 py-1.5 rounded-full bg-umber-900/80 hover:bg-gold-500/20 text-cream-100 hover:text-gold-300 border border-gold-500/25 whitespace-nowrap transition-all">اختبر معلوماتك</a>
+                <a href="#participation-wall" class="px-3.5 py-1.5 rounded-full bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 font-bold border border-gold-400/50 whitespace-nowrap transition-all">حائط المشاركات</a>
+                <a href="#beauty-of-arabic" class="px-3.5 py-1.5 rounded-full bg-umber-900/80 hover:bg-gold-500/20 text-cream-100 hover:text-gold-300 border border-gold-500/25 whitespace-nowrap transition-all">جمال لغتي</a>
+            </div>
+        </nav>
+
+        <!-- القسم الترحيبي الرئيسي -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-14 text-center">
+            <div class="inline-flex items-center gap-2 mb-4 px-5 py-1.5 rounded-full bg-umber-950/80 border border-gold-500/40 text-gold-300 text-xs sm:text-sm shadow-inner">
+                <span class="text-gold-400">❖</span>
+                <span>بوحٌ ووفاءٌ للغة الضاد والبيان</span>
+                <span class="text-gold-400">❖</span>
+            </div>
+
+            <h1 class="font-calligraphy text-4xl sm:text-6xl md:text-7xl font-bold gold-shimmer leading-tight mb-5 drop-shadow">
+                رسالة إلى لغتي العربية
+            </h1>
+
+            <p class="font-serif text-xl sm:text-2xl md:text-3xl text-cream-100 max-w-2xl mx-auto leading-relaxed mb-7">
+                «إِنَّ الَّذِي مَلَأَ اللُّغَاتِ مَحَاسِنًا ... جَعَلَ الجَمَالَ وَسِرَّهُ فِي الضَّادِ»
+            </p>
+
+            <!-- بطاقة بيانات المدرسة والمعلمة والمديرة -->
+            <div id="schoolInfoBanner" class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 bg-umber-950/80 backdrop-blur-md border border-gold-500/40 px-6 py-3.5 rounded-2xl text-xs sm:text-sm text-cream-100 shadow-xl">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-school text-gold-400"></i>
+                    <span class="text-umber-300">المدرسة:</span>
+                    <strong id="displaySchoolName" class="text-gold-200">المتوسطة / الثانوية للبنات</strong>
+                </div>
+                <span class="hidden sm:inline text-gold-500/40">|</span>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-chalkboard-user text-gold-400"></i>
+                    <span class="text-umber-300">إشراف المعلمة:</span>
+                    <strong id="displayTeacherName" class="text-gold-200">معلمة اللغة العربية</strong>
+                </div>
+                <span class="hidden sm:inline text-gold-500/40">|</span>
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-user-tie text-gold-400"></i>
+                    <span class="text-umber-300">مديرة المدرسة:</span>
+                    <strong id="displayPrincipalName" class="text-gold-200">مديرة المدرسة</strong>
+                </div>
+            </div>
+
+            <!-- أزرار انتقال سريعة -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a href="#participation-wall" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-umber-950 font-extrabold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all duration-200">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>اكتبي رسالتكِ الآن</span>
+                </a>
+                <a href="#about-arabic" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-umber-900/90 hover:bg-umber-800 text-gold-200 font-bold text-sm sm:text-base border border-gold-500/40 transition-all duration-200">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>استكشفي أسرار العربية</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- زخرفة سفلية فاخرة -->
+        <div class="relative z-10 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-8 sm:h-12 text-cream-50" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.86,192.39,105.7,236.5,95.55,277.31,73.1,321.39,56.44Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- المحتوى الرئيسي -->
+    <!-- ========================================================= -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 -mt-3 sm:-mt-5 pb-16 relative z-20 space-y-16">
+        
+        <!-- ========================================================= -->
+        <!-- لوحة تحكم المسؤولة العامة (محفوظة بالكامل) -->
+        <!-- ========================================================= -->
+        <section id="superAdminPanel" class="hidden bg-umber-950 text-cream-50 rounded-3xl shadow-2xl border-2 border-gold-400 p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-umber-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gold-500 text-umber-950 flex items-center justify-center text-xl font-bold shadow-md">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-gold-300">لوحة تحكم المسؤولة العامة</h2>
+                        <p class="text-xs text-umber-300">إنشاء روابط مستقلة معزولة البيانات لكل معلمة والتحكم الكامل</p>
+                    </div>
+                </div>
+                <button type="button" id="adminLogoutBtn" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold cursor-pointer">
+                    تسجيل الخروج
+                </button>
+            </div>
+
+            <!-- نموذج إنشاء رابط مستقل لمعلمة -->
+            <form id="createTeacherForm" class="bg-umber-900/90 p-5 rounded-2xl border border-umber-700 space-y-4 mb-6">
+                <h3 class="text-base font-bold text-gold-300 flex items-center gap-2">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>إنشاء رابط موقع مستقل لمعلمة جديدة</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-umber-200 mb-1">اسم المدرسة *</label>
+                        <input type="text" id="newSchoolName" required placeholder="مثال: الثانوية الخامسة للبنات" class="w-full px-3.5 py-2.5 rounded-xl bg-umber-950 border border-umber-700 text-cream-50 text-sm focus:border-gold-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-umber-200 mb-1">اسم المعلمة صاحبة الرابط *</label>
+                        <input type="text" id="newTeacherName" required placeholder="مثال: أ. نورة العتيبي" class="w-full px-3.5 py-2.5 rounded-xl bg-umber-950 border border-umber-700 text-cream-50 text-sm focus:border-gold-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-umber-200 mb-1">اسم مديرة المدرسة *</label>
+                        <input type="text" id="newPrincipalName" required placeholder="مثال: أ. سارة القحطاني" class="w-full px-3.5 py-2.5 rounded-xl bg-umber-950 border border-umber-700 text-cream-50 text-sm focus:border-gold-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-umber-200 mb-1">رمز دخول المعلمة السري (خاص بها فقط) *</label>
+                        <input type="text" id="newTeacherPin" required minlength="4" placeholder="مثال: 4829" class="w-full px-3.5 py-2.5 rounded-xl bg-umber-950 border border-umber-700 text-gold-300 font-mono text-sm focus:border-gold-400 focus:outline-none">
+                    </div>
+                </div>
+                <button type="submit" id="createTeacherBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-umber-950 font-bold text-sm shadow-lg cursor-pointer transition-all">
+                    <i class="fa-solid fa-link ml-1"></i>
+                    <span>إنشاء الرابط المستقل وحفظه في قاعدة البيانات</span>
+                </button>
+            </form>
+
+            <!-- قائمة روابط المعلمات المنشأة -->
+            <div>
+                <h3 class="text-base font-bold text-cream-50 mb-3 flex items-center justify-between">
+                    <span>المواقع المستقلة للمعلمات (<span id="teachersCount">0</span>)</span>
+                    <span class="text-xs font-normal text-umber-300">كل رابط معزول تماماً عن الآخر</span>
+                </h3>
+                <div id="teachersList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                    <!-- يتم إدراج المعلمات هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- شريط تحكم المعلمة صاحبة الرابط (محفوظ بالكامل) -->
+        <!-- ========================================================= -->
+        <section id="teacherControlBar" class="hidden bg-umber-900 text-cream-50 rounded-3xl shadow-xl border-2 border-gold-400/80 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-gold-400 text-umber-950 flex items-center justify-center text-lg font-bold shrink-0">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-gold-300">لوحة إشراف المعلمة</h2>
+                        <p class="text-xs text-umber-200">يمكنكِ إدارة استقبال المشاركات، حذف غير المناسب، وتحميل الوسائط</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="toggleSubmissionsBtn" class="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer bg-gold-500 text-umber-950 hover:bg-gold-400">
+                        <i id="toggleSubmissionsIcon" class="fa-solid fa-lock"></i>
+                        <span id="toggleSubmissionsText">إيقاف استقبال المشاركات</span>
+                    </button>
+
+                    <button type="button" id="teacherLogoutBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-cream-50 text-xs font-bold cursor-pointer">
+                        خروج من الإشراف
+                    </button>
+                </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-umber-800 flex items-center gap-2 text-xs text-umber-300">
+                <i class="fa-solid fa-circle-info text-gold-400"></i>
+                <span>ملاحظة: بيانات المدرسة، التصميم، والروابط محمية ومقفلة من قبل الإدارة العامة.</span>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ثانيًا: القسم التعريفي عن اللغة العربية -->
+        <!-- ========================================================= -->
+        <section id="about-arabic" class="reveal-section pt-4">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1 rounded-full bg-umber-100 text-umber-800 border border-umber-200 text-xs sm:text-sm font-bold mb-2">
+                    أصالةٌ وحضارة
+                </span>
+                <h2 class="font-calligraphy text-3xl sm:text-4xl font-bold text-umber-900 mb-3">
+                    رحلة في رحاب اللغة العربية
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-l from-transparent via-gold-500 to-transparent mx-auto mb-3"></div>
+                <p class="text-sm sm:text-base text-umber-700">
+                    تعرّفي على ملامح الجمال والخلود في لغةٍ جمعت بين بلاغة البيان وعمق التاريخ
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. نبذة عن اللغة العربية -->
+                <article class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border border-umber-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-400 flex items-center justify-center text-xl mb-4 shadow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-umber-950 mb-2">نبذة عن اللغة العربية</h3>
+                    <p class="text-sm text-umber-800 leading-relaxed">
+                        تُعدّ اللغة العربية من أقدم اللغات السامية الحية وأغزرها مفرداتٍ وتراكيب؛ إذ تتجاوز جذورها اللغوية ١٢ مليون كلمة، وتمتاز بمرونة الاشتقاق ودقة التعبير عن أدق المعاني الإنسانية والعلمية.
+                    </p>
+                </article>
+
+                <!-- 2. مكانة اللغة العربية -->
+                <article class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border border-umber-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-400 flex items-center justify-center text-xl mb-4 shadow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-umber-950 mb-2">مكانة اللغة العربية</h3>
+                    <p class="text-sm text-umber-800 leading-relaxed">
+                        كانت العربية لقرونٍ طويلة لغة العلم والفلسفة والطب والفلك في العالم، ولا تزال اليوم إحدى اللغات الرسمية الست في منظمة الأمم المتحدة، وركيزة الهوية الثقافية والحضارية لأمتنا.
+                    </p>
+                </article>
+
+                <!-- 3. لماذا سميت لغة الضاد؟ -->
+                <article class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border border-umber-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-400 flex items-center justify-center font-calligraphy text-2xl mb-4 shadow group-hover:scale-105 transition-transform">
+                        ض
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-umber-950 mb-2">لماذا سُمّيت لغة الضاد؟</h3>
+                    <p class="text-sm text-umber-800 leading-relaxed">
+                        لُقّبت بـ«لغة الضاد» لأنها اللغة الوحيدة في العالم التي تحتوي على حرف الضاد بمخرجه الصوتي الفريد، حتى قيل إن العرب هم أفصح من نطق به، فأصبح رمزاً لهويتهم اللغوية.
+                    </p>
+                </article>
+
+                <!-- 4. اللغة العربية والقرآن الكريم -->
+                <article class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border border-umber-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-400 flex items-center justify-center text-xl mb-4 shadow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-book-quran"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-umber-950 mb-2">اللغة العربية والقرآن الكريم</h3>
+                    <p class="text-sm text-umber-800 leading-relaxed">
+                        شرّف الله اللغة العربية بأن جعلها وعاءً لكتابه الخالد: ﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾، فحفظ القرآنُ العربيةَ من الاندثار، ووحد ألسنة المسلمين في مشارق الأرض ومغاربها.
+                    </p>
+                </article>
+
+                <!-- 5. جمال الخط العربي وأنواعه -->
+                <article class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border border-umber-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-400 flex items-center justify-center text-xl mb-4 shadow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-pen-fancy"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-umber-950 mb-2">جمال الخط العربي وأنواعه</h3>
+                    <p class="text-sm text-umber-800 leading-relaxed">
+                        تحوّلت الحروف العربية إلى فنٍّ بصريٍّ عالميٍّ يجمع بين الانسيابية والهندسة، ومن أشهر خطوطه: <strong>النسخ، الرقعة، الثلث، الكوفي، الديواني، والفارسي</strong>، التي تزيّن المصاحف والعمارة الإسلامية.
+                    </p>
+                </article>
+
+                <!-- 6. انتشار اللغة العربية في العالم -->
+                <article class="bg-white rounded-3xl p-6 shadow-md hover:shadow-xl border border-umber-200/80 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-400 flex items-center justify-center text-xl mb-4 shadow group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-earth-asia"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-umber-950 mb-2">انتشار اللغة العربية في العالم</h3>
+                    <p class="text-sm text-umber-800 leading-relaxed">
+                        يتحدث العربية اليوم أكثر من ٤٥٠ مليون إنسان حول العالم، وهي لغة رسمية في أكثر من ٢٢ دولة، كما أثّرت مفرداتها في عشرات اللغات العالمية كالإسبانية والتركية والفارسية والإنجليزية.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ثالثًا: قسم «هل تعلم؟» التفاعلي -->
+        <!-- ========================================================= -->
+        <section id="did-you-know" class="reveal-section bg-gradient-to-br from-umber-900 via-umber-950 to-[#241209] text-cream-50 rounded-3xl p-6 sm:p-10 shadow-2xl border-2 border-gold-500/50 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-500 text-umber-950 flex items-center justify-center text-2xl shadow-lg">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-calligraphy text-2xl sm:text-3xl font-bold text-gold-300">هل تعلم؟</h2>
+                        <p class="text-xs sm:text-sm text-umber-200">حقائق مدهشة وأسرار لغوية من كنوز العربية</p>
+                    </div>
+                </div>
+                <span id="factCounterBadge" class="px-4 py-1.5 rounded-full bg-umber-800/90 border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-bold">
+                    معلومة ١ من ٨
+                </span>
+            </div>
+
+            <!-- بطاقة عرض المعلومة التفاعلية -->
+            <div class="bg-umber-900/70 backdrop-blur-sm border border-gold-400/30 rounded-2xl p-6 sm:p-8 min-h-[150px] flex flex-col justify-center items-center text-center transition-all duration-300">
+                <i id="factIcon" class="fa-solid fa-star-and-crescent text-gold-400 text-2xl mb-3"></i>
+                <p id="factText" class="font-serif text-xl sm:text-2xl text-cream-50 leading-relaxed max-w-2xl">
+                    هل تعلم أن للأسد في اللغة العربية أكثر من ٣٠٠ اسمٍ وصفة، ولكل اسمٍ معنىً يصف حالته أو قوته مثل: الغضنفر، الليث، والضرغام؟
+                </p>
+            </div>
+
+            <!-- أزرار التنقل بين الحقائق -->
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" id="prevFactBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-umber-800 hover:bg-umber-700 text-cream-100 text-xs sm:text-sm font-bold border border-gold-500/30 transition-all cursor-pointer">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>المعلومة السابقة</span>
+                </button>
+
+                <!-- مؤشرات النقاط -->
+                <div id="factDots" class="flex items-center gap-1.5"></div>
+
+                <button type="button" id="nextFactBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-umber-950 text-xs sm:text-sm font-extrabold shadow transition-all cursor-pointer">
+                    <span>معلومة أخرى</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- رابعًا: قسم «اختبر معلوماتك» (مسابقة تفاعلية) -->
+        <!-- ========================================================= -->
+        <section id="quiz-section" class="reveal-section bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-umber-200">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-cream-200">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-umber-900 text-gold-400 flex items-center justify-center text-2xl shadow">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-calligraphy text-2xl sm:text-3xl font-bold text-umber-950">اختبر معلوماتك في اللغة العربية</h2>
+                        <p class="text-xs sm:text-sm text-umber-700">تحدٍّ تفاعلي ممتع لقياس معرفتكِ بأسرار لغة الضاد</p>
+                    </div>
+                </div>
+                <div id="quizProgressBadge" class="px-4 py-1.5 rounded-full bg-cream-100 border border-umber-200 text-umber-900 text-xs sm:text-sm font-bold">
+                    السؤال ١ من ٦
+                </div>
+            </div>
+
+            <!-- شريط التقدم -->
+            <div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden mb-6">
+                <div id="quizProgressBar" class="h-full bg-gradient-to-l from-gold-500 to-umber-800 transition-all duration-300" style="width: 16.6%;"></div>
+            </div>
+
+            <!-- منطقة الأسئلة -->
+            <div id="quizContainer" class="space-y-5">
+                <h3 id="quizQuestionText" class="font-serif text-xl sm:text-2xl font-bold text-umber-950 leading-relaxed">
+                    جاري تحميل السؤال...
+                </h3>
+
+                <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- الخيارات تُدرج تلقائياً -->
+                </div>
+
+                <!-- تغذية راجعة للإجابة -->
+                <div id="quizFeedbackBox" class="hidden p-4 rounded-2xl border text-sm leading-relaxed">
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button type="button" id="nextQuestionBtn" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-umber-900 hover:bg-umber-800 text-gold-300 font-bold text-sm shadow transition-all cursor-pointer">
+                        <span>السؤال التالي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة النتيجة النهائية -->
+            <div id="quizResultBox" class="hidden text-center py-6 space-y-4">
+                <div class="w-20 h-20 mx-auto rounded-full bg-gold-500/20 border-2 border-gold-500 text-gold-600 flex items-center justify-center text-4xl shadow-inner">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h3 class="font-calligraphy text-3xl font-bold text-umber-950" id="quizResultTitle">أحسنتِ يا سفيرة الضاد!</h3>
+                <p class="text-lg font-bold text-umber-800">
+                    نتيجتكِ النهائية: <span id="quizScoreDisplay" class="text-gold-600 text-2xl">6 / 6</span>
+                </p>
+                <p id="quizResultMessage" class="text-sm text-umber-700 max-w-md mx-auto leading-relaxed"></p>
+                <button type="button" id="restartQuizBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-l from-umber-900 to-umber-800 hover:from-umber-800 hover:to-umber-700 text-gold-300 font-bold text-sm shadow-lg cursor-pointer">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>إعادة الاختبار مرة أخرى</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- خامسًا: قسم المشاركات (النموذج + حائط المشاركات السحابي) -->
+        <!-- ========================================================= -->
+        <div id="participation-wall" class="space-y-10 pt-2">
+            <!-- تنبيه إغلاق استقبال المشاركات للطالبات -->
+            <div id="submissionsClosedBanner" class="hidden bg-cream-100 border-2 border-gold-500 rounded-3xl p-6 sm:p-8 text-center shadow-md">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gold-500/20 text-umber-900 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="text-xl font-bold text-umber-950 mb-2">تم إيقاف استقبال المشاركات الجديدة حالياً</h2>
+                <p class="text-sm text-umber-700 max-w-md mx-auto">
+                    أغلقت المعلمة باب إضافة المشاركات في الوقت الحالي. يمكنكِ تصفح ومشاهدة جميع مشاركات الطالبات الرائعة بالأسفل.
+                </p>
+            </div>
+
+            <!-- بطاقة إضافة مشاركة جديدة -->
+            <section id="submissionFormSection" aria-labelledby="form-heading" class="reveal-section bg-white rounded-3xl shadow-xl border border-gold-400/50 p-5 sm:p-8">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-cream-200">
+                    <div class="w-12 h-12 rounded-2xl bg-umber-900 text-gold-400 flex items-center justify-center text-xl shadow-md shrink-0">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <div>
+                        <h2 id="form-heading" class="font-calligraphy text-2xl sm:text-3xl font-bold text-umber-950">أضيفي رسالتكِ إلى حائط الضاد</h2>
+                        <p class="text-xs sm:text-sm text-umber-700">تُحفظ مشاركتكِ فوراً وتظهر لجميع الطالبات والزائرات في هذه الصفحة</p>
+                    </div>
+                </div>
+
+                <!-- رسالة شكر فاخرة تظهر بعد إرسال المشاركة -->
+                <div id="thankYouBanner" class="hidden mb-6 p-5 rounded-2xl bg-gradient-to-l from-umber-900 to-umber-950 text-cream-50 border border-gold-400 shadow-lg flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-gold-500 text-umber-950 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gold-300 text-base">شكراً لبوحكِ الجميل ووفائكِ للغة العربية!</h3>
+                            <p class="text-xs sm:text-sm text-cream-100">تم نشر مشاركتكِ بنجاح على الحائط التفاعلي لتراها جميع الزائرات.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="closeThankYouBtn" class="text-gold-300 hover:text-white text-sm px-2 py-1 cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form id="contributionForm" class="space-y-5">
+                    <div>
+                        <label for="participantName" class="block text-sm font-bold text-umber-950 mb-2">
+                            اسم الطالبة / المشاركة <span class="text-rose-700">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-umber-500 pointer-events-none">
+                                <i class="fa-regular fa-user"></i>
+                            </span>
+                            <input type="text" id="participantName" required maxlength="60" placeholder="اكتبي اسمكِ الثلاثي أو لقبكِ..." 
+                                class="w-full pr-10 pl-4 py-3 bg-cream-50 border border-umber-200 rounded-2xl text-umber-950 placeholder-umber-400 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-umber-950 mb-2">نوع المشاركة</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="tablist">
+                            <button type="button" data-type="text" class="type-btn active flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border-2 border-umber-900 bg-umber-900 text-gold-300 font-bold text-sm transition-all cursor-pointer">
+                                <i class="fa-solid fa-quote-right"></i>
+                                <span>عبارة / خاطرة</span>
+                            </button>
+                            <button type="button" data-type="image" class="type-btn flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border-2 border-umber-200 bg-cream-50 text-umber-800 hover:border-gold-500 font-bold text-sm transition-all cursor-pointer">
+                                <i class="fa-regular fa-image"></i>
+                                <span>صورة / لوحة</span>
+                            </button>
+                            <button type="button" data-type="video" class="type-btn flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border-2 border-umber-200 bg-cream-50 text-umber-800 hover:border-gold-500 font-bold text-sm transition-all cursor-pointer">
+                                <i class="fa-solid fa-video"></i>
+                                <span>مقطع فيديو</span>
+                            </button>
+                            <button type="button" data-type="audio" class="type-btn flex items-center justify-center gap-2 py-3 px-3 rounded-2xl border-2 border-umber-200 bg-cream-50 text-umber-800 hover:border-gold-500 font-bold text-sm transition-all cursor-pointer">
+                                <i class="fa-solid fa-microphone"></i>
+                                <span>تسجيل صوتي</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="textInputContainer">
+                        <label for="messageText" id="messageTextLabel" class="block text-sm font-bold text-umber-950 mb-2">
+                            رسالتكِ إلى اللغة العربية <span class="text-rose-700">*</span>
+                        </label>
+                        <textarea id="messageText" rows="4" maxlength="1000" placeholder="اكتبي هنا عبارة حب، بيتاً شعرياً، أو خاطرة تعبّر عن اعتزازكِ بلغتنا العربية..." 
+                            class="w-full p-4 bg-cream-50 border border-umber-200 rounded-2xl text-umber-950 placeholder-umber-400 font-serif text-lg leading-relaxed focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white transition-all resize-y"></textarea>
+                        <div class="flex justify-end mt-1">
+                            <span id="charCount" class="text-xs text-umber-500">0 / 1000</span>
+                        </div>
+                    </div>
+
+                    <div id="imageInputContainer" class="hidden space-y-3">
+                        <label class="block text-sm font-bold text-umber-950">اختاري صورة أو تصميم خط عربي</label>
+                        <label for="imageFile" class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-gold-500 rounded-2xl bg-cream-100/70 hover:bg-cream-100 cursor-pointer transition-all">
+                            <i class="fa-solid fa-cloud-arrow-up text-3xl text-gold-600 mb-2"></i>
+                            <span class="text-sm font-bold text-umber-950">اضغطي هنا لاختيار صورة من جهازكِ</span>
+                            <span class="text-xs text-umber-600 mt-1">يتم ضغط الصورة تلقائياً لضمان سرعة العرض والحفظ</span>
+                            <input type="file" id="imageFile" accept="image/*" class="hidden">
+                        </label>
+                        <div id="imagePreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-umber-200 bg-cream-100 max-h-72 flex items-center justify-center">
+                            <img id="imagePreview" src="" alt="معاينة الصورة" class="max-h-72 w-auto object-contain">
+                            <button type="button" id="removeImageBtn" class="absolute top-2 left-2 bg-rose-700 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center hover:bg-rose-800 cursor-pointer">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="videoInputContainer" class="hidden space-y-3">
+                        <label class="block text-sm font-bold text-umber-950">اختاري مقطع فيديو قصير</label>
+                        <label for="videoFile" class="flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-umber-600/70 rounded-2xl bg-cream-100/70 hover:bg-cream-100 cursor-pointer transition-all">
+                            <i class="fa-solid fa-film text-3xl text-umber-800 mb-2"></i>
+                            <span class="text-sm font-bold text-umber-950">اضغطي لاختيار فيديو (إلقاء شعري أو تهنئة)</span>
+                            <span class="text-xs text-umber-600 mt-1">يفضل أن يكون المقطع قصيراً وخفيفاً لسهولة التحميل لجميع الزائرات</span>
+                            <input type="file" id="videoFile" accept="video/*" class="hidden">
+                        </label>
+                        <div id="videoPreviewBox" class="hidden relative rounded-2xl overflow-hidden border border-umber-200 bg-black">
+                            <video id="videoPreview" controls class="w-full max-h-72"></video>
+                            <button type="button" id="removeVideoBtn" class="absolute top-2 left-2 bg-rose-700 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center hover:bg-rose-800 cursor-pointer">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="audioInputContainer" class="hidden space-y-4">
+                        <div class="p-5 rounded-2xl bg-gradient-to-br from-cream-100 to-umber-100/70 border border-umber-200 text-center space-y-3">
+                            <p class="text-sm font-bold text-umber-950">سجّلي صوتكِ مباشرة بإلقاء قصيدة أو كلمة للغة العربية</p>
+                            
+                            <div class="flex flex-wrap items-center justify-center gap-3">
+                                <button type="button" id="startRecordBtn" class="flex items-center gap-2 bg-rose-700 hover:bg-rose-800 text-white font-bold px-5 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+                                    <i class="fa-solid fa-microphone"></i>
+                                    <span>بدء التسجيل الصوتي</span>
+                                </button>
+                                <button type="button" id="stopRecordBtn" class="hidden flex items-center gap-2 bg-umber-950 hover:bg-umber-900 text-gold-300 font-bold px-5 py-2.5 rounded-full shadow-md transition-all cursor-pointer">
+                                    <i class="fa-solid fa-stop"></i>
+                                    <span>إيقاف التسجيل (<span id="recordTimer">00:00</span>)</span>
+                                </button>
+                            </div>
+
+                            <div class="text-xs text-umber-600">أو يمكنكِ رفع ملف صوتي جاهز من جهازكِ:</div>
+                            <div>
+                                <label for="audioFile" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-umber-300 rounded-full text-xs font-bold text-umber-900 hover:bg-cream-100 cursor-pointer transition-all">
+                                    <i class="fa-solid fa-upload"></i>
+                                    <span>رفع ملف صوتي</span>
+                                    <input type="file" id="audioFile" accept="audio/*" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="audioPreviewBox" class="hidden flex items-center justify-between gap-3 p-3 bg-cream-100 rounded-2xl border border-umber-200">
+                            <audio id="audioPreview" controls class="w-full h-10"></audio>
+                            <button type="button" id="removeAudioBtn" class="bg-rose-700 text-white w-9 h-9 rounded-full shrink-0 flex items-center justify-center hover:bg-rose-800 cursor-pointer" title="حذف الصوت">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" id="submitBtn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-umber-950 via-umber-900 to-umber-800 hover:from-umber-900 hover:to-umber-700 text-gold-300 font-bold text-base sm:text-lg shadow-lg hover:shadow-xl border border-gold-500/40 transition-all duration-200 flex items-center justify-center gap-3 active:scale-[0.99] cursor-pointer">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span id="submitBtnText">إرسال المشاركة ونشرها للجميع</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- قسم عرض جميع المشاركات -->
+            <section aria-labelledby="wall-heading" class="reveal-section">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gold-500/20 border border-gold-500/40 text-umber-900 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <div>
+                            <h2 id="wall-heading" class="font-calligraphy text-2xl sm:text-3xl font-bold text-umber-950">حائط رسائل المحبين</h2>
+                            <p class="text-xs sm:text-sm text-umber-700">تحديث مباشر وفوري لجميع المشاركات الخاصة بهذا الرابط</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-umber-200 shadow-sm text-sm font-bold text-umber-950">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gold-500 animate-pulse"></span>
+                        <span>عدد المشاركات: <span id="contributionsCount">0</span></span>
+                    </div>
+                </div>
+
+                <!-- أزرار تصفية المشاركات -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-umber-900 text-gold-300 whitespace-nowrap cursor-pointer transition-all">الكل</button>
+                    <button type="button" data-filter="text" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-umber-800 border border-umber-200 hover:border-gold-500 whitespace-nowrap cursor-pointer transition-all">عبارات وخواطر</button>
+                    <button type="button" data-filter="image" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-umber-800 border border-umber-200 hover:border-gold-500 whitespace-nowrap cursor-pointer transition-all">صور ولوحات</button>
+                    <button type="button" data-filter="video" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-umber-800 border border-umber-200 hover:border-gold-500 whitespace-nowrap cursor-pointer transition-all">فيديوهات</button>
+                    <button type="button" data-filter="audio" class="filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-umber-800 border border-umber-200 hover:border-gold-500 whitespace-nowrap cursor-pointer transition-all">تسجيلات صوتية</button>
+                </div>
+
+                <div id="loadingState" class="text-center py-16 bg-white rounded-3xl border border-umber-200">
+                    <div class="inline-block w-10 h-10 border-4 border-umber-800 border-t-gold-500 rounded-full animate-spin mb-3"></div>
+                    <p class="text-umber-800 font-medium">جاري تحميل رسائل المحبين للغة العربية...</p>
+                </div>
+
+                <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-umber-200">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-cream-100 text-gold-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-feather"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-umber-950 mb-1">لا توجد مشاركات في هذا القسم بعد</h3>
+                    <p class="text-sm text-umber-700">كوني أول من يخطّ رسالة وفاء للغتنا العربية الجميلة!</p>
+                </div>
+
+                <div id="contributionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- سادسًا: قسم «جمال لغتي» (عبارات أدبية وأبيات شعرية) -->
+        <!-- ========================================================= -->
+        <section id="beauty-of-arabic" class="reveal-section pt-4">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1 rounded-full bg-umber-100 text-umber-800 border border-umber-200 text-xs sm:text-sm font-bold mb-2">
+                    درر البيان والشعر
+                </span>
+                <h2 class="font-calligraphy text-3xl sm:text-4xl font-bold text-umber-900 mb-3">
+                    جمال لغتي في عيون الشعراء والأدباء
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-l from-transparent via-gold-500 to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- بيت شعري 1 -->
+                <div class="bg-gradient-to-br from-white to-cream-100 rounded-3xl p-6 sm:p-8 border border-gold-400/50 shadow-md relative overflow-hidden">
+                    <i class="fa-solid fa-quote-right text-4xl text-gold-500/20 absolute top-4 right-5"></i>
+                    <p class="font-serif text-xl sm:text-2xl text-umber-950 leading-loose text-center my-3">
+                        أَنَا البَحْرُ فِي أَحْشَائِهِ الدُّرُّ كَامِنٌ<br>
+                        فَهَلْ سَأَلُوا الغَوَّاصَ عَنْ صَدَفَاتِي
+                    </p>
+                    <div class="text-center mt-4 pt-3 border-t border-umber-200/70">
+                        <span class="text-xs sm:text-sm font-bold text-gold-700">— شاعر النيل حافظ إبراهيم</span>
+                    </div>
+                </div>
+
+                <!-- بيت شعري 2 -->
+                <div class="bg-gradient-to-br from-white to-cream-100 rounded-3xl p-6 sm:p-8 border border-gold-400/50 shadow-md relative overflow-hidden">
+                    <i class="fa-solid fa-quote-right text-4xl text-gold-500/20 absolute top-4 right-5"></i>
+                    <p class="font-serif text-xl sm:text-2xl text-umber-950 leading-loose text-center my-3">
+                        لَا تَلُمْنِي فِي هَوَاهَا<br>
+                        أَنَا لَا أَهْوَى سِوَاهَا<br>
+                        لَسْتُ وَحْدِي أَفْتَدِيهَا<br>
+                        كُلُّنَا اليَوْمَ فِدَاهَا
+                    </p>
+                    <div class="text-center mt-4 pt-3 border-t border-umber-200/70">
+                        <span class="text-xs sm:text-sm font-bold text-gold-700">— من روائع الشعر العربي</span>
+                    </div>
+                </div>
+
+                <!-- عبارة أدبية 1 -->
+                <div class="bg-umber-900 text-cream-50 rounded-3xl p-6 sm:p-8 border border-gold-500/40 shadow-lg flex flex-col justify-between">
+                    <p class="font-serif text-lg sm:text-xl text-cream-100 leading-relaxed">
+                        «اللغة العربية ليست مجرد وسيلة للتخاطب، بل هي وطنٌ يسكن فينا، وذاكرةٌ تحفظ أمجادنا، وجسرٌ يربط حاضرنا المشرق بماضينا العريق.»
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-umber-800 flex items-center justify-between text-xs text-gold-300">
+                        <span>إشراقة أدبية</span>
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                </div>
+
+                <!-- عبارة أدبية 2 -->
+                <div class="bg-umber-900 text-cream-50 rounded-3xl p-6 sm:p-8 border border-gold-500/40 shadow-lg flex flex-col justify-between">
+                    <p class="font-serif text-lg sm:text-xl text-cream-100 leading-relaxed">
+                        «ما أوسع العربية وما أرقّ بيانها! تمنح الشاعر جناحين من خيال، وتمنح العالم دقّة البرهان، وتبقى فتيةً متجددةً على مرّ الأزمان.»
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-umber-800 flex items-center justify-between text-xs text-gold-300">
+                        <span>في رحاب الضاد</span>
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- سابعًا: خاتمة فاخرة تحمل رسالة اعتزاز باللغة العربية -->
+    <!-- ========================================================= -->
+    <footer class="relative bg-gradient-to-t from-[#1f0f08] via-umber-950 to-umber-900 text-cream-100 py-14 px-4 text-center border-t-4 border-gold-500/70 overflow-hidden">
+        <div class="max-w-3xl mx-auto relative z-10 space-y-5">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold-500/15 border border-gold-400/50 text-gold-400 text-2xl mb-1">
+                <i class="fa-solid fa-feather-pointed"></i>
+            </div>
+            <h2 class="font-calligraphy text-3xl sm:text-4xl text-gold-300">
+                «لغتي هويتي.. وفخر انتمائي»
+            </h2>
+            <p class="font-serif text-lg sm:text-xl text-cream-100/90 leading-relaxed">
+                إن الاعتزاز بلغتنا العربية الفصحى والمحافظة عليها نطقاً وكتابةً وإبداعاً هو وفاءٌ لهويتنا ورسالتنا الحضارية. فلنجعل حروفها نابضةً بالجمال في أقلامنا وألسنتنا كل يوم.
+            </p>
+            <div class="w-32 h-0.5 bg-gradient-to-l from-transparent via-gold-500 to-transparent mx-auto"></div>
+            <p class="text-xs sm:text-sm text-umber-300">
+                مبادرة تفاعلية للاحتفاء باليوم العالمي للغة العربية • جميع الحقوق محفوظة
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- النوافذ المنبثقة (تسجيل الدخول، تأكيد الحذف، المشاركة، الإشعارات) -->
+    <!-- ========================================================= -->
+    <!-- نافذة تسجيل الدخول -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold-400">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-umber-950 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-gold-600"></i>
+                    <span>بوابة الصلاحيات والإشراف</span>
+                </h3>
+                <button type="button" id="closeAuthModal" class="w-8 h-8 rounded-full bg-cream-100 text-umber-800 hover:bg-cream-200 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 p-1 bg-cream-100 rounded-2xl mb-5">
+                <button type="button" id="tabTeacherLogin" class="py-2 rounded-xl text-xs sm:text-sm font-bold bg-umber-900 text-gold-300 transition-all cursor-pointer">
+                    دخول المعلمة (صاحبة الرابط)
+                </button>
+                <button type="button" id="tabAdminLogin" class="py-2 rounded-xl text-xs sm:text-sm font-bold text-umber-700 hover:text-umber-950 transition-all cursor-pointer">
+                    دخول المسؤولة العامة
+                </button>
+            </div>
+
+            <form id="teacherLoginForm" class="space-y-4">
+                <p class="text-xs text-umber-700 leading-relaxed">
+                    أدخلي رمز الدخول الخاص برابطكِ للتحكم في استقبال المشاركات، حذف غير المناسب، وتحميل ملفات الطالبات.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-umber-950 mb-1">رمز المعلمة السري</label>
+                    <input type="password" id="teacherPinInput" required placeholder="أدخلي الرمز السري..." class="w-full px-4 py-3 bg-cream-50 border border-umber-200 rounded-2xl text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+                <button type="submit" id="verifyTeacherBtn" class="w-full py-3 rounded-2xl bg-umber-900 hover:bg-umber-800 text-gold-300 font-bold text-sm shadow-md cursor-pointer">
+                    تحقق ودخول لوحة المعلمة
+                </button>
+            </form>
+
+            <form id="adminLoginForm" class="hidden space-y-4">
+                <p class="text-xs text-umber-700 leading-relaxed">
+                    أدخلي الرمز السري للمسؤولة العامة لإنشاء روابط مستقلة للمعلمات وإدارة جميع المواقع.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-umber-950 mb-1">رمز المسؤولة العامة</label>
+                    <input type="password" id="adminPinInput" required placeholder="أدخلي الرمز الرئيسي..." class="w-full px-4 py-3 bg-cream-50 border border-umber-200 rounded-2xl text-center font-mono text-lg tracking-widest focus:outline-none focus:ring-2 focus:ring-gold-500">
+                </div>
+                <button type="submit" id="verifyAdminBtn" class="w-full py-3 rounded-2xl bg-umber-950 hover:bg-umber-900 text-gold-400 font-bold text-sm shadow-md cursor-pointer">
+                    دخول المسؤولة العامة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف المخصصة -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-rose-200 text-center">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-lg font-bold text-umber-950 mb-1">تأكيد حذف المشاركة</h3>
+            <p class="text-xs sm:text-sm text-umber-700 mb-5">
+                هل أنتِ متأكدة من حذف هذه المشاركة نهائياً من قاعدة البيانات؟ لا يمكن التراجع عن هذا الإجراء.
+            </p>
+            <div class="flex items-center gap-3">
+                <button type="button" id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-bold text-sm cursor-pointer">
+                    نعم، احذف المشاركة
+                </button>
+                <button type="button" id="cancelDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-umber-800 font-bold text-sm cursor-pointer">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة مشاركة الرابط -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-gold-400">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-umber-950 flex items-center gap-2">
+                    <i class="fa-solid fa-share-nodes text-gold-600"></i>
+                    <span>مشاركة رابط الموقع</span>
+                </h3>
+                <button type="button" id="closeShareModal" class="w-8 h-8 rounded-full bg-cream-100 text-umber-800 hover:bg-cream-200 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-sm text-umber-700 mb-4 leading-relaxed">
+                انسخي الرابط أدناه وشاركيه مع الطالبات ليتمكنّ من إضافة رسائلهن ومشاهدة مشاركات زميلاتهن:
+            </p>
+            <div class="flex items-center gap-2 bg-cream-50 p-2 rounded-2xl border border-umber-200 mb-4">
+                <input type="text" id="shareUrlInput" readonly class="w-full bg-transparent text-xs sm:text-sm text-umber-900 px-2 focus:outline-none text-left" dir="ltr">
+                <button type="button" id="copyUrlBtn" class="bg-umber-900 hover:bg-umber-800 text-gold-300 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shrink-0 transition-all cursor-pointer">
+                    نسخ الرابط
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إشعارات مخصصة -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toastCard" class="bg-umber-950 text-cream-50 px-5 py-4 rounded-2xl shadow-2xl border border-gold-400/60 flex items-center gap-3">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-gold-400 text-xl shrink-0"></i>
+            <p id="toastMessage" class="text-sm font-medium leading-snug"></p>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- سكريبت الأقسام التفاعلية (هل تعلم + اختبر معلوماتك + الحركات) -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. تفعيل حركات الظهور الناعمة عند التمرير
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-section').forEach(sec => revealObserver.observe(sec));
+
+        // 2. بيانات قسم «هل تعلم؟» التفاعلي
+        const arabicFacts = [
+            {
+                icon: 'fa-crown',
+                text: 'هل تعلم أن للأسد في اللغة العربية أكثر من ٣٠٠ اسمٍ وصفة، ولكل اسمٍ معنىً يصف حالته أو قوته مثل: الغضنفر، الليث، والضرغام؟'
+            },
+            {
+                icon: 'fa-book-open',
+                text: 'هل تعلم أن اللغة العربية تضم أكثر من ١٢ مليون كلمة بدون تكرار، وهو رقم يفوق مفردات اللغة الإنجليزية بأكثر من عشرين ضعفاً؟'
+            },
+            {
+                icon: 'fa-globe',
+                text: 'هل تعلم أن منظمة اليونسكو اعتمدت يوم ١٨ ديسمبر يوماً عالمياً للغة العربية؛ لأنه اليوم الذي أُقرت فيه العربية لغةً رسميةً في الأمم المتحدة عام ١٩٧٣م؟'
+            },
+            {
+                icon: 'fa-feather-pointed',
+                text: 'هل تعلم أن في اللغة العربية كلمات تُقرأ من اليمين إلى اليسار ومن اليسار إلى اليمين باللفظ نفسه، مثل: «خوخ»، «توت»، و«ربك فكبر»؟'
+            },
+            {
+                icon: 'fa-pen-nib',
+                text: 'هل تعلم أن علامات التشكيل والنقاط على الحروف العربية لم تكن موجودة قديماً، وقد وضعها أبو الأسود الدؤلي ونصر بن عاصم حفاظاً على سلامة النطق؟'
+            },
+            {
+                icon: 'fa-water',
+                text: 'هل تعلم أن العرب خصّصوا أسماءً دقيقة لكل ساعة من ساعات النهار والليل؛ فـ«الشروق» أول النهار، و«الهاجرة» شدة الحر، و«الغسق» أول ظلمة الليل؟'
+            },
+            {
+                icon: 'fa-sparkles',
+                text: 'هل تعلم أن هناك كلمات عربية انتقلت إلى اللغات الأوروبية بلفظها الأصلي، مثل: السكر (Sugar)، القطن (Cotton)، القهوة (Coffee)، والخوارزمية (Algorithm)؟'
+            },
+            {
+                icon: 'fa-heart',
+                text: 'هل تعلم أن للعرب تدرجاً دقيقاً في درجات الحب يبدأ بـ«الهوى» ثم «المودة» ثم «الشغف» ثم «العشق» ويصل إلى «الهيام»؟'
+            }
+        ];
+
+        let currentFactIndex = 0;
+        const factTextEl = document.getElementById('factText');
+        const factIconEl = document.getElementById('factIcon');
+        const factCounterBadge = document.getElementById('factCounterBadge');
+        const factDotsContainer = document.getElementById('factDots');
+
+        function toArabicDigits(num) {
+            return String(num).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+        }
+
+        function renderFact() {
+            const fact = arabicFacts[currentFactIndex];
+            factTextEl.style.opacity = '0';
+            setTimeout(() => {
+                factTextEl.textContent = fact.text;
+                factIconEl.className = `fa-solid ${fact.icon} text-gold-400 text-2xl mb-3`;
+                factCounterBadge.textContent = `معلومة ${toArabicDigits(currentFactIndex + 1)} من ${toArabicDigits(arabicFacts.length)}`;
+                factTextEl.style.opacity = '1';
+            }, 150);
+
+            factDotsContainer.innerHTML = '';
+            arabicFacts.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.ariaLabel = `معلومة ${idx + 1}`;
+                dot.className = idx === currentFactIndex 
+                    ? 'w-6 h-2 rounded-full bg-gold-400 transition-all cursor-pointer'
+                    : 'w-2 h-2 rounded-full bg-umber-700 hover:bg-gold-500/60 transition-all cursor-pointer';
+                dot.addEventListener('click', () => {
+                    currentFactIndex = idx;
+                    renderFact();
+                });
+                factDotsContainer.appendChild(dot);
+            });
+        }
+
+        document.getElementById('nextFactBtn').addEventListener('click', () => {
+            currentFactIndex = (currentFactIndex + 1) % arabicFacts.length;
+            renderFact();
+        });
+
+        document.getElementById('prevFactBtn').addEventListener('click', () => {
+            currentFactIndex = (currentFactIndex - 1 + arabicFacts.length) % arabicFacts.length;
+            renderFact();
+        });
+
+        renderFact();
+
+        // 3. بيانات ومنطق قسم «اختبر معلوماتك» التفاعلي
+        const quizQuestions = [
+            {
+                question: '١. متى يُحتفى باليوم العالمي للغة العربية في كل عام؟',
+                options: ['١٨ ديسمبر', '١٠ نوفمبر', '٢١ مارس', '١٥ أكتوبر'],
+                correctIndex: 0,
+                explanation: 'إجابة صحيحة! يُحتفى باليوم العالمي للغة العربية في ١٨ ديسمبر من كل عام.'
+            },
+            {
+                question: '٢. ما الحرف الذي انفردت به اللغة العربية فسُمّيت باسمه؟',
+                options: ['حرف العين', 'حرف الضاد', 'حرف القاف', 'حرف الظاء'],
+                correctIndex: 1,
+                explanation: 'أحسنتِ! سُمّيت اللغة العربية «لغة الضاد» لانفرادها بمخرج حرف الضاد.'
+            },
+            {
+                question: '٣. من هو الشاعر الملقب بشاعر النيل وقائل: «أنا البحر في أحشائه الدر كامن»؟',
+                options: ['أحمد شوقي', 'المتنبي', 'حافظ إبراهيم', 'إيليا أبو ماضي'],
+                correctIndex: 2,
+                explanation: 'رائع! القائل هو الشاعر حافظ إبراهيم في قصيدته الشهيرة على لسان اللغة العربية.'
+            },
+            {
+                question: '٤. كم يبلغ عدد حروف الهجاء في اللغة العربية؟',
+                options: ['٢٦ حرفاً', '٢٨ حرفاً', '٣٠ حرفاً', '٢٤ حرفاً'],
+                correctIndex: 1,
+                explanation: 'صحيح! تتكون حروف الهجاء في اللغة العربية من ٢٨ حرفاً.'
+            },
+            {
+                question: '٥. من العالم الجليل الذي وضع نقاط الإعراب والتشكيل للحفاظ على سلامة النطق؟',
+                options: ['سيبويه', 'الخليل بن أحمد الفراهيدي', 'أبو الأسود الدؤلي', 'ابن جني'],
+                correctIndex: 2,
+                explanation: 'ممتاز! أبو الأسود الدؤلي هو أول من وضع نقط الإعراب بتوجيه من الإمام علي بن أبي طالب رضي الله عنه.'
+            },
+            {
+                question: '٦. ما معنى كلمة «العَسْجَد» في اللغة العربية؟',
+                options: ['الفضة الخالصة', 'الذهب', 'المطر الخفيف', 'السيف القاطع'],
+                correctIndex: 1,
+                explanation: 'أبدعتِ! «العَسْجَد» هو اسم من أسماء الذهب في اللغة العربية.'
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        const quizQuestionText = document.getElementById('quizQuestionText');
+        const quizOptionsGrid = document.getElementById('quizOptionsGrid');
+        const quizFeedbackBox = document.getElementById('quizFeedbackBox');
+        const nextQuestionBtn = document.getElementById('nextQuestionBtn');
+        const quizProgressBadge = document.getElementById('quizProgressBadge');
+        const quizProgressBar = document.getElementById('quizProgressBar');
+        const quizContainer = document.getElementById('quizContainer');
+        const quizResultBox = document.getElementById('quizResultBox');
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            quizFeedbackBox.classList.add('hidden');
+            nextQuestionBtn.classList.add('hidden');
+
+            const q = quizQuestions[currentQuizIndex];
+            quizProgressBadge.textContent = `السؤال ${toArabicDigits(currentQuizIndex + 1)} من ${toArabicDigits(quizQuestions.length)}`;
+            quizProgressBar.style.width = `${((currentQuizIndex + 1) / quizQuestions.length) * 100}%`;
+            quizQuestionText.textContent = q.question;
+
+            quizOptionsGrid.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-opt-btn text-right p-4 rounded-2xl border-2 border-umber-200 bg-cream-50 hover:bg-cream-100 hover:border-gold-500 text-umber-950 font-bold text-sm sm:text-base transition-all cursor-pointer flex items-center justify-between gap-2';
+                btn.innerHTML = `<span>${opt}</span><span class="opt-status-icon"></span>`;
+                btn.addEventListener('click', () => handleQuizAnswer(index, btn));
+                quizOptionsGrid.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedIndex, clickedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[currentQuizIndex];
+            const allBtns = quizOptionsGrid.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-cream-100', 'hover:border-gold-500', 'cursor-pointer');
+                if (idx === q.correctIndex) {
+                    btn.className = 'quiz-opt-btn text-right p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-bold text-sm sm:text-base flex items-center justify-between gap-2';
+                    btn.querySelector('.opt-status-icon').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>';
+                } else if (idx === selectedIndex) {
+                    btn.className = 'quiz-opt-btn text-right p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-950 font-bold text-sm sm:text-base flex items-center justify-between gap-2';
+                    btn.querySelector('.opt-status-icon').innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>';
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            if (selectedIndex === q.correctIndex) {
+                quizScore++;
+                quizFeedbackBox.className = 'p-4 rounded-2xl border border-emerald-300 bg-emerald-50/80 text-emerald-950 text-sm font-medium';
+                quizFeedbackBox.innerHTML = `<i class="fa-solid fa-sparkles text-emerald-600 ml-1.5"></i> ${q.explanation}`;
+            } else {
+                quizFeedbackBox.className = 'p-4 rounded-2xl border border-amber-300 bg-amber-50/80 text-umber-950 text-sm font-medium';
+                quizFeedbackBox.innerHTML = `<i class="fa-solid fa-circle-info text-gold-600 ml-1.5"></i> الإجابة الصحيحة هي: <strong>${q.options[q.correctIndex]}</strong>. ${q.explanation}`;
+            }
+
+            quizFeedbackBox.classList.remove('hidden');
+            nextQuestionBtn.classList.remove('hidden');
+            nextQuestionBtn.querySelector('span').textContent = 
+                currentQuizIndex < quizQuestions.length - 1 ? 'السؤال التالي' : 'عرض النتيجة النهائية';
+        }
+
+        nextQuestionBtn.addEventListener('click', () => {
+            if (currentQuizIndex < quizQuestions.length - 1) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        });
+
+        function showQuizResult() {
+            quizContainer.classList.add('hidden');
+            quizResultBox.classList.remove('hidden');
+            document.getElementById('quizScoreDisplay').textContent = `${toArabicDigits(quizScore)} / ${toArabicDigits(quizQuestions.length)}`;
+
+            const titleEl = document.getElementById('quizResultTitle');
+            const msgEl = document.getElementById('quizResultMessage');
+
+            if (quizScore === quizQuestions.length) {
+                titleEl.textContent = 'مذهلة! أنتِ سفيرة اللغة العربية بامتياز';
+                msgEl.textContent = 'حصلتِ على الدرجة الكاملة! ثقافتكِ اللغوية ومعرفتكِ بأسرار لغة الضاد تدعو للفخر والاعتزاز.';
+            } else if (quizScore >= 4) {
+                titleEl.textContent = 'أحسنتِ يا محبّة الضاد!';
+                msgEl.textContent = 'نتيجة رائعة تدل على شغفكِ واهتمامكِ بلغتنا العربية الجميلة.';
+            } else {
+                titleEl.textContent = 'محاولة جميلة وخطوة نحو المعرفة!';
+                msgEl.textContent = 'يمكنكِ قراءة القسم التعريفي وقسم «هل تعلم؟» ثم إعادة الاختبار لتحقيق الدرجة الكاملة.';
+            }
+        }
+
+        document.getElementById('restartQuizBtn').addEventListener('click', () => {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            quizResultBox.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            renderQuizQuestion();
+        });
+
+        renderQuizQuestion();
+    </script>
+
+    <!-- ========================================================= -->
+    <!-- سكريبت التطبيق السحابي وقاعدة البيانات (محفوظ بدون أي تغيير في المسارات) -->
+    <!-- ========================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // نفس إعدادات Firebase الأصلية للحفاظ على جميع المشاركات السابقة
+        const firebaseConfig = {
+            apiKey: "AIzaSyDoslRE7UMprupqMkRAEfNot3lHupftFfs",
+            authDomain: "arabic-language-day.firebaseapp.com",
+            projectId: "arabic-language-day",
+            storageBucket: "arabic-language-day.firebasestorage.app",
+            messagingSenderId: "270591857441",
+            appId: "1:270591857441:web:b6f0e2ec256ae37cd3e460"
+        };
+        const appId = 'arabic-language-day-prod';
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const siteId = (urlParams.get('site') || 'default').replace(/[^a-zA-Z0-9_-]/g, '');
+
+        const MASTER_ADMIN_PIN = 'admin2026';
+
+        let currentUser = null;
+        let currentRole = 'student';
+        let verifiedTeacherPin = null;
+        let siteConfig = {
+            schoolName: 'المتوسطة / الثانوية للبنات',
+            teacherName: 'معلمة اللغة العربية',
+            principalName: 'مديرة المدرسة',
+            isOpen: true,
+            teacherPin: '1234'
+        };
+
+        let selectedType = 'text';
+        let currentFilter = 'all';
+        let allContributions = [];
+        let pendingDeleteId = null;
+
+        let preparedMediaData = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordInterval = null;
+        let recordSeconds = 0;
+
+        const roleBadge = document.getElementById('roleBadge');
+        const roleBadgeText = document.getElementById('roleBadgeText');
+        const authBtnLabel = document.getElementById('authBtnLabel');
+        const superAdminPanel = document.getElementById('superAdminPanel');
+        const teacherControlBar = document.getElementById('teacherControlBar');
+        const submissionsClosedBanner = document.getElementById('submissionsClosedBanner');
+        const submissionFormSection = document.getElementById('submissionFormSection');
+        const thankYouBanner = document.getElementById('thankYouBanner');
+
+        const displaySchoolName = document.getElementById('displaySchoolName');
+        const displayTeacherName = document.getElementById('displayTeacherName');
+        const displayPrincipalName = document.getElementById('displayPrincipalName');
+
+        const toggleSubmissionsBtn = document.getElementById('toggleSubmissionsBtn');
+        const toggleSubmissionsIcon = document.getElementById('toggleSubmissionsIcon');
+        const toggleSubmissionsText = document.getElementById('toggleSubmissionsText');
+
+        const form = document.getElementById('contributionForm');
+        const participantNameInput = document.getElementById('participantName');
+        const messageTextInput = document.getElementById('messageText');
+        const messageTextLabel = document.getElementById('messageTextLabel');
+        const charCount = document.getElementById('charCount');
+        const typeBtns = document.querySelectorAll('.type-btn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        const imageInputContainer = document.getElementById('imageInputContainer');
+        const videoInputContainer = document.getElementById('videoInputContainer');
+        const audioInputContainer = document.getElementById('audioInputContainer');
+        const imageFileInput = document.getElementById('imageFile');
+        const imagePreviewBox = document.getElementById('imagePreviewBox');
+        const imagePreview = document.getElementById('imagePreview');
+        const removeImageBtn = document.getElementById('removeImageBtn');
+        const videoFileInput = document.getElementById('videoFile');
+        const videoPreviewBox = document.getElementById('videoPreviewBox');
+        const videoPreview = document.getElementById('videoPreview');
+        const removeVideoBtn = document.getElementById('removeVideoBtn');
+        const startRecordBtn = document.getElementById('startRecordBtn');
+        const stopRecordBtn = document.getElementById('stopRecordBtn');
+        const recordTimer = document.getElementById('recordTimer');
+        const audioFileInput = document.getElementById('audioFile');
+        const audioPreviewBox = document.getElementById('audioPreviewBox');
+        const audioPreview = document.getElementById('audioPreview');
+        const removeAudioBtn = document.getElementById('removeAudioBtn');
+
+        const submitBtn = document.getElementById('submitBtn');
+        const submitBtnText = document.getElementById('submitBtnText');
+        const contributionsGrid = document.getElementById('contributionsGrid');
+        const contributionsCount = document.getElementById('contributionsCount');
+        const loadingState = document.getElementById('loadingState');
+        const emptyState = document.getElementById('emptyState');
+
+        document.getElementById('closeThankYouBtn').addEventListener('click', () => {
+            thankYouBanner.classList.add('hidden');
+        });
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastNotification');
+            const toastCard = document.getElementById('toastCard');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMsg = document.getElementById('toastMessage');
+
+            toastMsg.textContent = message;
+            if (isError) {
+                toastCard.className = 'bg-rose-950 text-white px-5 py-4 rounded-2xl shadow-2xl border border-rose-500/50 flex items-center gap-3';
+                toastIcon.className = 'fa-solid fa-circle-exclamation text-rose-400 text-xl shrink-0';
+            } else {
+                toastCard.className = 'bg-umber-950 text-cream-50 px-5 py-4 rounded-2xl shadow-2xl border border-gold-400/60 flex items-center gap-3';
+                toastIcon.className = 'fa-solid fa-circle-check text-gold-400 text-xl shrink-0';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4500);
+        }
+
+        function updateRoleUI() {
+            superAdminPanel.classList.add('hidden');
+            teacherControlBar.classList.add('hidden');
+
+            if (currentRole === 'super_admin') {
+                roleBadge.classList.remove('hidden');
+                roleBadge.classList.add('inline-flex');
+                roleBadgeText.textContent = 'المسؤولة العامة';
+                authBtnLabel.textContent = 'لوحة الإدارة مفعّلة';
+                superAdminPanel.classList.remove('hidden');
+                loadAllTeachersForAdmin();
+            } else if (currentRole === 'teacher') {
+                roleBadge.classList.remove('hidden');
+                roleBadge.classList.add('inline-flex');
+                roleBadgeText.textContent = 'المعلمة (صاحبة الرابط)';
+                authBtnLabel.textContent = 'وضع إشراف المعلمة';
+                teacherControlBar.classList.remove('hidden');
+            } else {
+                roleBadge.classList.add('hidden');
+                roleBadge.classList.remove('inline-flex');
+                authBtnLabel.textContent = 'دخول المعلمة / الإدارة';
+            }
+
+            updateSubmissionAvailabilityUI();
+            renderContributions();
+        }
+
+        function updateSubmissionAvailabilityUI() {
+            const isOpen = siteConfig.isOpen !== false;
+
+            if (isOpen) {
+                toggleSubmissionsBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer bg-gold-500 text-umber-950 hover:bg-gold-400';
+                toggleSubmissionsIcon.className = 'fa-solid fa-lock';
+                toggleSubmissionsText.textContent = 'إيقاف استقبال المشاركات';
+            } else {
+                toggleSubmissionsBtn.className = 'flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer bg-emerald-600 text-white hover:bg-emerald-500';
+                toggleSubmissionsIcon.className = 'fa-solid fa-lock-open';
+                toggleSubmissionsText.textContent = 'إعادة فتح استقبال المشاركات';
+            }
+
+            if (!isOpen && currentRole === 'student') {
+                submissionFormSection.classList.add('hidden');
+                submissionsClosedBanner.classList.remove('hidden');
+            } else {
+                submissionFormSection.classList.remove('hidden');
+                submissionsClosedBanner.classList.add('hidden');
+            }
+        }
+
+        async function initAuthAndDatabase() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("خطأ في المصادقة:", error);
+                showToast("حدث خطأ أثناء الاتصال بالخادم، يرجى تحديث الصفحة.", true);
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                await ensureSiteConfigExists();
+                listenToSiteConfig();
+                listenToSiteContributions();
+            }
+        });
+
+        async function ensureSiteConfigExists() {
+            if (!currentUser) return;
+            const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+            try {
+                const snap = await getDoc(siteDocRef);
+                if (!snap.exists() && siteId === 'default') {
+                    await setDoc(siteDocRef, {
+                        siteId: 'default',
+                        schoolName: 'مدرسة اللغة العربية النموذجية',
+                        teacherName: 'معلمة اللغة العربية',
+                        principalName: 'مديرة المدرسة',
+                        teacherPin: '1234',
+                        isOpen: true,
+                        createdAtMillis: Date.now()
+                    });
+                }
+            } catch (err) {
+                console.error("خطأ في تهيئة إعدادات الموقع:", err);
+            }
+        }
+
+        function listenToSiteConfig() {
+            if (!currentUser) return;
+            const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+
+            onSnapshot(siteDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    siteConfig = docSnap.data();
+                    displaySchoolName.textContent = siteConfig.schoolName || 'مدرسة اللغة العربية';
+                    displayTeacherName.textContent = siteConfig.teacherName || 'معلمة اللغة العربية';
+                    displayPrincipalName.textContent = siteConfig.principalName || 'مديرة المدرسة';
+
+                    if (currentRole === 'teacher' && verifiedTeacherPin !== siteConfig.teacherPin) {
+                        currentRole = 'student';
+                        verifiedTeacherPin = null;
+                    }
+                    updateRoleUI();
+                } else if (siteId !== 'default') {
+                    showToast('عذراً، رابط المعلمة المطلوب غير موجود أو تم حذفه.', true);
+                }
+            }, (error) => {
+                console.error("خطأ في قراءة إعدادات الموقع:", error);
+            });
+        }
+
+        function listenToSiteContributions() {
+            if (!currentUser) return;
+            const siteCollectionName = `contributions_${siteId}`;
+            const contributionsRef = collection(db, 'artifacts', appId, 'public', 'data', siteCollectionName);
+
+            onSnapshot(contributionsRef, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docItem) => {
+                    items.push({ id: docItem.id, ...docItem.data() });
+                });
+
+                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                allContributions = items;
+                loadingState.classList.add('hidden');
+                renderContributions();
+            }, (error) => {
+                console.error("خطأ في جلب المشاركات:", error);
+                loadingState.classList.add('hidden');
+                showToast("تعذّر تحميل المشاركات حالياً.", true);
+            });
+        }
+
+        const authModal = document.getElementById('authModal');
+        const openAuthModalBtn = document.getElementById('openAuthModalBtn');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const tabTeacherLogin = document.getElementById('tabTeacherLogin');
+        const tabAdminLogin = document.getElementById('tabAdminLogin');
+        const teacherLoginForm = document.getElementById('teacherLoginForm');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+
+        openAuthModalBtn.addEventListener('click', () => {
+            authModal.classList.remove('hidden');
+            authModal.classList.add('flex');
+        });
+
+        closeAuthModal.addEventListener('click', () => {
+            authModal.classList.add('hidden');
+            authModal.classList.remove('flex');
+        });
+
+        tabTeacherLogin.addEventListener('click', () => {
+            tabTeacherLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-umber-900 text-gold-300 transition-all cursor-pointer';
+            tabAdminLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-umber-700 hover:text-umber-950 transition-all cursor-pointer';
+            teacherLoginForm.classList.remove('hidden');
+            adminLoginForm.classList.add('hidden');
+        });
+
+        tabAdminLogin.addEventListener('click', () => {
+            tabAdminLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-umber-950 text-gold-400 transition-all cursor-pointer';
+            tabTeacherLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-umber-700 hover:text-umber-950 transition-all cursor-pointer';
+            adminLoginForm.classList.remove('hidden');
+            teacherLoginForm.classList.add('hidden');
+        });
+
+        teacherLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const enteredPin = document.getElementById('teacherPinInput').value.trim();
+            const verifyBtn = document.getElementById('verifyTeacherBtn');
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'جاري التحقق من قاعدة البيانات...';
+
+            try {
+                const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+                const snap = await getDoc(siteDocRef);
+
+                if (snap.exists() && snap.data().teacherPin === enteredPin) {
+                    currentRole = 'teacher';
+                    verifiedTeacherPin = enteredPin;
+                    document.getElementById('teacherPinInput').value = '';
+                    authModal.classList.add('hidden');
+                    authModal.classList.remove('flex');
+                    updateRoleUI();
+                    showToast(`أهلاً بكِ أستاذة ${snap.data().teacherName}، تم تفعيل صلاحيات الإشراف.`);
+                } else {
+                    showToast('رمز المعلمة غير صحيح لهذا الرابط! لا يمكنكِ الوصول للوحة تحكم معلمة أخرى.', true);
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء التحقق من الصلاحيات.', true);
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'تحقق ودخول لوحة المعلمة';
+            }
+        });
+
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const enteredAdminPin = document.getElementById('adminPinInput').value.trim();
+
+            if (enteredAdminPin === MASTER_ADMIN_PIN) {
+                currentRole = 'super_admin';
+                verifiedTeacherPin = null;
+                document.getElementById('adminPinInput').value = '';
+                authModal.classList.add('hidden');
+                authModal.classList.remove('flex');
+                updateRoleUI();
+                showToast('مرحباً بكِ في لوحة تحكم المسؤولة العامة.');
+            } else {
+                showToast('رمز المسؤولة العامة غير صحيح!', true);
+            }
+        });
+
+        document.getElementById('teacherLogoutBtn').addEventListener('click', () => {
+            currentRole = 'student';
+            verifiedTeacherPin = null;
+            updateRoleUI();
+            showToast('تم الخروج من وضع إشراف المعلمة.');
+        });
+
+        document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+            currentRole = 'student';
+            updateRoleUI();
+            showToast('تم الخروج من لوحة المسؤولة العامة.');
+        });
+
+        toggleSubmissionsBtn.addEventListener('click', async () => {
+            if (!currentUser) return;
+            if (currentRole !== 'teacher' && currentRole !== 'super_admin') {
+                showToast('صلاحية مرفوضة: هذا الإجراء متاح للمعلمة صاحبة الرابط فقط.', true);
+                return;
+            }
+
+            try {
+                const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+                const snap = await getDoc(siteDocRef);
+                
+                if (!snap.exists()) return;
+                if (currentRole === 'teacher' && snap.data().teacherPin !== verifiedTeacherPin) {
+                    showToast('فشل التحقق من هوية المعلمة صاحبة الرابط.', true);
+                    return;
+                }
+
+                const newStatus = !(snap.data().isOpen !== false);
+                await updateDoc(siteDocRef, {
+                    isOpen: newStatus,
+                    updatedAtMillis: Date.now()
+                });
+
+                showToast(newStatus ? 'تم إعادة فتح استقبال مشاركات الطالبات.' : 'تم إيقاف استقبال المشاركات بنجاح.');
+            } catch (err) {
+                console.error(err);
+                showToast('تعذّر تحديث حالة استقبال المشاركات.', true);
+            }
+        });
+
+        const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+
+        window.requestDeleteContribution = function(docId) {
+            if (currentRole !== 'teacher' && currentRole !== 'super_admin') {
+                showToast('عذراً، الطالبات لا يملكن صلاحية حذف المشاركات.', true);
+                return;
+            }
+            pendingDeleteId = docId;
+            deleteConfirmModal.classList.remove('hidden');
+            deleteConfirmModal.classList.add('flex');
+        };
+
+        cancelDeleteBtn.addEventListener('click', () => {
+            pendingDeleteId = null;
+            deleteConfirmModal.classList.add('hidden');
+            deleteConfirmModal.classList.remove('flex');
+        });
+
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (!pendingDeleteId || !currentUser) return;
+            if (currentRole !== 'teacher' && currentRole !== 'super_admin') return;
+
+            confirmDeleteBtn.disabled = true;
+            confirmDeleteBtn.textContent = 'جاري الحذف...';
+
+            try {
+                const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+                const snap = await getDoc(siteDocRef);
+                if (currentRole === 'teacher' && (!snap.exists() || snap.data().teacherPin !== verifiedTeacherPin)) {
+                    showToast('غير مصرح لكِ بالحذف في هذا الرابط.', true);
+                    return;
+                }
+
+                const siteCollectionName = `contributions_${siteId}`;
+                const targetDocRef = doc(db, 'artifacts', appId, 'public', 'data', siteCollectionName, pendingDeleteId);
+                await deleteDoc(targetDocRef);
+
+                showToast('تم حذف المشاركة من قاعدة البيانات بنجاح.');
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء حذف المشاركة.', true);
+            } finally {
+                confirmDeleteBtn.disabled = false;
+                confirmDeleteBtn.textContent = 'نعم، احذف المشاركة';
+                pendingDeleteId = null;
+                deleteConfirmModal.classList.add('hidden');
+                deleteConfirmModal.classList.remove('flex');
+            }
+        });
+
+        window.downloadMediaFile = function(dataUrl, participantName, type) {
+            if (currentRole !== 'teacher' && currentRole !== 'super_admin') return;
+            const extMap = { image: 'jpg', video: 'mp4', audio: 'webm' };
+            const ext = extMap[type] || 'file';
+            const cleanName = (participantName || 'مشاركة').replace(/\s+/g, '_');
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `مشاركة_${cleanName}.${ext}`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('بدأ تحميل الملف إلى جهازكِ.');
+        };
+
+        const createTeacherForm = document.getElementById('createTeacherForm');
+        const teachersList = document.getElementById('teachersList');
+        const teachersCount = document.getElementById('teachersCount');
+
+        createTeacherForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (currentRole !== 'super_admin' || !currentUser) return;
+
+            const schoolName = document.getElementById('newSchoolName').value.trim();
+            const teacherName = document.getElementById('newTeacherName').value.trim();
+            const principalName = document.getElementById('newPrincipalName').value.trim();
+            const teacherPin = document.getElementById('newTeacherPin').value.trim();
+
+            const createBtn = document.getElementById('createTeacherBtn');
+            createBtn.disabled = true;
+
+            try {
+                const newSiteId = 't_' + Math.random().toString(36).substring(2, 9);
+                const newSiteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', newSiteId);
+
+                await setDoc(newSiteDocRef, {
+                    siteId: newSiteId,
+                    schoolName,
+                    teacherName,
+                    principalName,
+                    teacherPin,
+                    isOpen: true,
+                    createdAtMillis: Date.now()
+                });
+
+                createTeacherForm.reset();
+                showToast(`تم إنشاء رابط مستقل خاص بالمعلمة (${teacherName}) بنجاح!`);
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء إنشاء رابط المعلمة.', true);
+            } finally {
+                createBtn.disabled = false;
+            }
+        });
+
+        function loadAllTeachersForAdmin() {
+            if (currentRole !== 'super_admin' || !currentUser) return;
+            const sitesRef = collection(db, 'artifacts', appId, 'public', 'data', 'teacher_sites');
+
+            onSnapshot(sitesRef, (snapshot) => {
+                if (currentRole !== 'super_admin') return;
+                const sites = [];
+                snapshot.forEach(d => sites.push(d.data()));
+                sites.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+
+                teachersCount.textContent = sites.length;
+                teachersList.innerHTML = '';
+
+                const baseUrl = window.location.origin + window.location.pathname;
+
+                sites.forEach(site => {
+                    const fullTeacherUrl = `${baseUrl}?site=${site.siteId}`;
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'p-4 rounded-2xl bg-umber-900 border border-umber-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    itemDiv.innerHTML = `
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-gold-300 text-sm">${escapeHTML(site.teacherName)}</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full bg-umber-800 text-umber-200">${escapeHTML(site.schoolName)}</span>
+                            </div>
+                            <div class="text-xs text-umber-300">
+                                المديرة: ${escapeHTML(site.principalName)} • رمز المعلمة: <span class="font-mono text-gold-400 font-bold">${escapeHTML(site.teacherPin)}</span>
+                            </div>
+                            <div class="text-[11px] font-mono text-cream-100 bg-umber-950 px-2.5 py-1 rounded-lg truncate max-w-md" dir="ltr">
+                                ${fullTeacherUrl}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="copySpecificLink('${fullTeacherUrl}')" class="px-3 py-2 rounded-xl bg-umber-700 hover:bg-umber-600 text-cream-50 text-xs font-bold cursor-pointer">
+                                <i class="fa-solid fa-copy ml-1"></i> نسخ الرابط
+                            </button>
+                            <a href="${fullTeacherUrl}" class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-umber-950 text-xs font-bold">
+                                فتح الموقع
+                            </a>
+                        </div>
+                    `;
+                    teachersList.appendChild(itemDiv);
+                });
+            }, (err) => {
+                console.error(err);
+            });
+        }
+
+        window.copySpecificLink = function(url) {
+            const tempInput = document.createElement('input');
+            tempInput.value = url;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('تم نسخ رابط المعلمة المستقل بنجاح!');
+        };
+
+        messageTextInput.addEventListener('input', () => {
+            charCount.textContent = `${messageTextInput.value.length} / 1000`;
+        });
+
+        typeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                typeBtns.forEach(b => {
+                    b.classList.remove('active', 'border-umber-900', 'bg-umber-900', 'text-gold-300');
+                    b.classList.add('border-umber-200', 'bg-cream-50', 'text-umber-800');
+                });
+                btn.classList.add('active', 'border-umber-900', 'bg-umber-900', 'text-gold-300');
+                btn.classList.remove('border-umber-200', 'bg-cream-50', 'text-umber-800');
+
+                selectedType = btn.dataset.type;
+                resetMediaStates();
+
+                imageInputContainer.classList.add('hidden');
+                videoInputContainer.classList.add('hidden');
+                audioInputContainer.classList.add('hidden');
+
+                if (selectedType === 'text') {
+                    messageTextLabel.innerHTML = 'رسالتكِ إلى اللغة العربية <span class="text-rose-700">*</span>';
+                    messageTextInput.placeholder = 'اكتبي هنا عبارة حب، بيتاً شعرياً، أو خاطرة تعبّر عن اعتزازكِ بلغتنا العربية...';
+                } else {
+                    messageTextLabel.innerHTML = 'تعليق أو وصف مرفق (اختياري)';
+                    messageTextInput.placeholder = 'أضيفي تعليقاً جميلاً يرافق مشاركتكِ...';
+                    if (selectedType === 'image') imageInputContainer.classList.remove('hidden');
+                    if (selectedType === 'video') videoInputContainer.classList.remove('hidden');
+                    if (selectedType === 'audio') audioInputContainer.classList.remove('hidden');
+                }
+            });
+        });
+
+        function resetMediaStates() {
+            preparedMediaData = null;
+            imageFileInput.value = '';
+            imagePreviewBox.classList.add('hidden');
+            imagePreview.src = '';
+            videoFileInput.value = '';
+            videoPreviewBox.classList.add('hidden');
+            videoPreview.src = '';
+            audioFileInput.value = '';
+            audioPreviewBox.classList.add('hidden');
+            audioPreview.src = '';
+            stopRecordingIfActive();
+        }
+
+        imageFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_SIZE = 900;
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > height && width > MAX_SIZE) {
+                        height *= MAX_SIZE / width;
+                        width = MAX_SIZE;
+                    } else if (height > MAX_SIZE) {
+                        width *= MAX_SIZE / height;
+                        height = MAX_SIZE;
+                    }
+                    canvas.width = width;
+                    canvas.height = height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.72);
+                    if (compressed.length > 950000) {
+                        showToast('حجم الصورة كبير جداً، يرجى اختيار صورة أصغر.', true);
+                        return;
+                    }
+                    preparedMediaData = compressed;
+                    imagePreview.src = compressed;
+                    imagePreviewBox.classList.remove('hidden');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removeImageBtn.addEventListener('click', () => {
+            preparedMediaData = null;
+            imageFileInput.value = '';
+            imagePreviewBox.classList.add('hidden');
+        });
+
+        videoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 750 * 1024) {
+                showToast('يرجى اختيار مقطع فيديو خفيف (أقل من 750 كيلوبايت) لضمان حفظه وعرضه لجميع الزائرات.', true);
+                videoFileInput.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                preparedMediaData = event.target.result;
+                videoPreview.src = preparedMediaData;
+                videoPreviewBox.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removeVideoBtn.addEventListener('click', () => {
+            preparedMediaData = null;
+            videoFileInput.value = '';
+            videoPreviewBox.classList.add('hidden');
+        });
+
+        startRecordBtn.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                const options = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') 
+                    ? { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 32000 }
+                    : { audioBitsPerSecond: 32000 };
+                mediaRecorder = new MediaRecorder(stream, options);
+                mediaRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) audioChunks.push(ev.data); };
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    stream.getTracks().forEach(t => t.stop());
+                    if (audioBlob.size > 850 * 1024) {
+                        showToast('التسجيل الصوتي طويل جداً، يرجى التسجيل لمدة أقصر.', true);
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        preparedMediaData = e.target.result;
+                        audioPreview.src = preparedMediaData;
+                        audioPreviewBox.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(audioBlob);
+                };
+                mediaRecorder.start();
+                startRecordBtn.classList.add('hidden');
+                stopRecordBtn.classList.remove('hidden');
+                recordSeconds = 0;
+                recordTimer.textContent = '00:00';
+                recordInterval = setInterval(() => {
+                    recordSeconds++;
+                    const mins = String(Math.floor(recordSeconds / 60)).padStart(2, '0');
+                    const secs = String(recordSeconds % 60).padStart(2, '0');
+                    recordTimer.textContent = `${mins}:${secs}`;
+                    if (recordSeconds >= 60) stopRecordingIfActive();
+                }, 1000);
+            } catch {
+                showToast('تعذّر الوصول إلى الميكروفون. يمكنكِ رفع ملف صوتي جاهز بدلاً من ذلك.', true);
+            }
+        });
+
+        function stopRecordingIfActive() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+            if (recordInterval) { clearInterval(recordInterval); recordInterval = null; }
+            startRecordBtn.classList.remove('hidden');
+            stopRecordBtn.classList.add('hidden');
+        }
+
+        stopRecordBtn.addEventListener('click', stopRecordingIfActive);
+
+        audioFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 800 * 1024) {
+                showToast('حجم الملف الصوتي كبير، يرجى اختيار ملف أقل من 800 كيلوبايت.', true);
+                audioFileInput.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                preparedMediaData = event.target.result;
+                audioPreview.src = preparedMediaData;
+                audioPreviewBox.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removeAudioBtn.addEventListener('click', () => {
+            preparedMediaData = null;
+            audioFileInput.value = '';
+            audioPreviewBox.classList.add('hidden');
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) {
+                showToast('جاري تهيئة الاتصال، يرجى الانتظار ثوانٍ ثم المحاولة.', true);
+                return;
+            }
+
+            const name = participantNameInput.value.trim();
+            const text = messageTextInput.value.trim();
+
+            if (!name) {
+                showToast('يرجى كتابة اسم الطالبة أولاً.', true);
+                participantNameInput.focus();
+                return;
+            }
+            if (selectedType === 'text' && !text) {
+                showToast('يرجى كتابة رسالتكِ إلى اللغة العربية.', true);
+                messageTextInput.focus();
+                return;
+            }
+            if (selectedType !== 'text' && !preparedMediaData) {
+                const typeNames = { image: 'صورة', video: 'فيديو', audio: 'تسجيل صوتي' };
+                showToast(`يرجى إرفاق ${typeNames[selectedType]} قبل الإرسال.`, true);
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            submitBtnText.textContent = 'جاري التحقق والحفظ...';
+
+            try {
+                const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'teacher_sites', siteId);
+                const siteSnap = await getDoc(siteDocRef);
+                if (siteSnap.exists() && siteSnap.data().isOpen === false && currentRole === 'student') {
+                    showToast('عذراً، أوقفت المعلمة استقبال المشاركات الجديدة حالياً.', true);
+                    updateSubmissionAvailabilityUI();
+                    return;
+                }
+
+                const siteCollectionName = `contributions_${siteId}`;
+                const contributionsRef = collection(db, 'artifacts', appId, 'public', 'data', siteCollectionName);
+                
+                await addDoc(contributionsRef, {
+                    siteId: siteId,
+                    name: name,
+                    type: selectedType,
+                    text: text,
+                    mediaUrl: preparedMediaData || null,
+                    createdAt: serverTimestamp(),
+                    createdAtMillis: Date.now(),
+                    authorId: currentUser.uid
+                });
+
+                messageTextInput.value = '';
+                charCount.textContent = '0 / 1000';
+                resetMediaStates();
+
+                // إظهار رسالة الشكر الدائمة في أعلى النموذج + الإشعار المنبثق
+                thankYouBanner.classList.remove('hidden');
+                showToast('تم إرسال مشاركتكِ بنجاح! شكراً لوفائكِ للغة العربية.');
+            } catch (error) {
+                console.error("خطأ أثناء الحفظ:", error);
+                showToast('حدث خطأ أثناء حفظ المشاركة. تأكدي من أن حجم الملف المرفق مناسب.', true);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                submitBtnText.textContent = 'إرسال المشاركة ونشرها للجميع';
+            }
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-umber-900', 'text-gold-300');
+                    b.classList.add('bg-white', 'text-umber-800', 'border', 'border-umber-200');
+                });
+                btn.classList.add('active', 'bg-umber-900', 'text-gold-300');
+                btn.classList.remove('bg-white', 'text-umber-800', 'border', 'border-umber-200');
+
+                currentFilter = btn.dataset.filter;
+                renderContributions();
+            });
+        });
+
+        function formatArabicDate(millis) {
+            if (!millis) return 'الآن';
+            try {
+                return new Intl.DateTimeFormat('ar-SA', {
+                    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                }).format(new Date(millis));
+            } catch {
+                return '';
+            }
+        }
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function renderContributions() {
+            const filtered = currentFilter === 'all' 
+                ? allContributions 
+                : allContributions.filter(item => item.type === currentFilter);
+
+            contributionsCount.textContent = filtered.length;
+            contributionsGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const isModerator = (currentRole === 'teacher' || currentRole === 'super_admin');
+
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-md hover:shadow-xl border border-umber-200/90 flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5';
+
+                const typeBadges = {
+                    text: { label: 'رسالة خطية', icon: 'fa-quote-right', color: 'bg-gold-500/20 text-umber-900 border border-gold-500/30' },
+                    image: { label: 'صورة ولوحة', icon: 'fa-image', color: 'bg-umber-100 text-umber-900 border border-umber-300' },
+                    video: { label: 'مقطع مرئي', icon: 'fa-video', color: 'bg-amber-100 text-amber-900 border border-amber-300' },
+                    audio: { label: 'بوح صوتي', icon: 'fa-microphone', color: 'bg-orange-100 text-orange-950 border border-orange-300' }
+                };
+
+                const badge = typeBadges[item.type] || typeBadges.text;
+                const firstLetter = item.name ? item.name.trim().charAt(0) : 'ض';
+
+                let mediaHtml = '';
+                if (item.type === 'image' && item.mediaUrl) {
+                    mediaHtml = `
+                        <div class="my-3 rounded-2xl overflow-hidden bg-cream-100 border border-umber-200 flex items-center justify-center">
+                            <img src="${item.mediaUrl}" alt="مشاركة ${escapeHTML(item.name)}" loading="lazy" class="w-full max-h-80 object-contain">
+                        </div>
+                    `;
+                } else if (item.type === 'video' && item.mediaUrl) {
+                    mediaHtml = `
+                        <div class="my-3 rounded-2xl overflow-hidden bg-black border border-umber-200">
+                            <video src="${item.mediaUrl}" controls preload="metadata" class="w-full max-h-72"></video>
+                        </div>
+                    `;
+                } else if (item.type === 'audio' && item.mediaUrl) {
+                    mediaHtml = `
+                        <div class="my-3 p-3 rounded-2xl bg-gradient-to-l from-cream-100 to-umber-100/70 border border-umber-200">
+                            <audio src="${item.mediaUrl}" controls class="w-full h-10"></audio>
+                        </div>
+                    `;
+                }
+
+                const textHtml = item.text 
+                    ? `<p class="font-serif text-lg sm:text-xl text-umber-950 leading-relaxed whitespace-pre-line my-2">${escapeHTML(item.text)}</p>` 
+                    : '';
+
+                let moderatorActionsHtml = '';
+                if (isModerator) {
+                    const downloadBtn = (item.mediaUrl && item.type !== 'text')
+                        ? `<button type="button" onclick="downloadMediaFile('${item.mediaUrl}', '${escapeHTML(item.name)}', '${item.type}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-umber-900 border border-umber-300 text-xs font-bold transition-all cursor-pointer">
+                            <i class="fa-solid fa-download"></i>
+                            <span>تحميل الملف</span>
+                           </button>`
+                        : '';
+
+                    const deleteBtn = `
+                        <button type="button" onclick="requestDeleteContribution('${item.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-bold transition-all cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>حذف</span>
+                        </button>
+                    `;
+
+                    moderatorActionsHtml = `
+                        <div class="flex items-center gap-2">
+                            ${downloadBtn}
+                            ${deleteBtn}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-cream-200">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-umber-950 to-umber-800 text-gold-300 font-bold flex items-center justify-center text-lg shrink-0 shadow-sm border border-gold-500/40">
+                                    ${escapeHTML(firstLetter)}
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="font-bold text-umber-950 text-base truncate">${escapeHTML(item.name)}</h3>
+                                    <span class="text-xs text-umber-500 block">${formatArabicDate(item.createdAtMillis)}</span>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold shrink-0 ${badge.color}">
+                                <i class="fa-solid ${badge.icon}"></i>
+                                <span>${badge.label}</span>
+                            </span>
+                        </div>
+                        ${mediaHtml}
+                        ${textHtml}
+                    </div>
+                    <div class="pt-3 mt-2 border-t border-cream-200/80 flex items-center justify-between">
+                        ${moderatorActionsHtml}
+                        <span class="text-gold-600/70 text-xs mr-auto">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </span>
+                    </div>
+                `;
+
+                contributionsGrid.appendChild(card);
+            });
+        }
+
+        const shareSiteBtn = document.getElementById('shareSiteBtn');
+        const shareModal = document.getElementById('shareModal');
+        const closeShareModal = document.getElementById('closeShareModal');
+        const shareUrlInput = document.getElementById('shareUrlInput');
+        const copyUrlBtn = document.getElementById('copyUrlBtn');
+
+        shareSiteBtn.addEventListener('click', () => {
+            const currentUrl = window.location.href;
+            shareUrlInput.value = currentUrl;
+            if (navigator.share) {
+                navigator.share({
+                    title: `رسالة إلى لغتي العربية - ${siteConfig.schoolName}`,
+                    text: 'شاركينا رسالتكِ وصوتكِ احتفاءً باليوم العالمي للغة العربية',
+                    url: currentUrl
+                }).catch(() => {
+                    shareModal.classList.remove('hidden');
+                    shareModal.classList.add('flex');
+                });
+            } else {
+                shareModal.classList.remove('hidden');
+                shareModal.classList.add('flex');
+            }
+        });
+
+        closeShareModal.addEventListener('click', () => {
+            shareModal.classList.add('hidden');
+            shareModal.classList.remove('flex');
+        });
+
+        copyUrlBtn.addEventListener('click', () => {
+            shareUrlInput.select();
+            shareUrlInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast('تم نسخ رابط الموقع بنجاح! يمكنكِ مشاركته مع الطالبات الآن.');
+            shareModal.classList.add('hidden');
+            shareModal.classList.remove('flex');
+        });
+
+        initAuthAndDatabase();
+    </script>
+</body>
+</html>
