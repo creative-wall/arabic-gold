@@ -153,7 +153,7 @@
 
         <!-- القسم الترحيبي الرئيسي -->
         <div class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-14 text-center">
-            <!-- شعار المدرسة أو الجهة (يظهر فقط عند إضافته ولا يترك فراغاً عند عدم وجوده) -->
+            <!-- شعار المدرسة أو الجهة -->
             <div id="schoolLogoContainer" class="hidden mb-4 justify-center">
                 <div class="p-2 rounded-2xl bg-umber-950/75 border border-gold-400/50 shadow-xl backdrop-blur-md">
                     <img id="displaySchoolLogo" src="" alt="شعار المدرسة أو الجهة" class="h-16 sm:h-20 w-auto max-w-[180px] object-contain rounded-xl">
@@ -174,7 +174,7 @@
                 «إِنَّ الَّذِي مَلَأَ اللُّغَاتِ مَحَاسِنًا ... جَعَلَ الجَمَالَ وَسِرَّهُ فِي الضَّادِ»
             </p>
 
-            <!-- بطاقة بيانات المدرسة والمسميات المخصصة (تخفي أي حقل فارغ تلقائياً دون ترك مساحة فارغة) -->
+            <!-- بطاقة بيانات المدرسة والمسميات المخصصة -->
             <div id="schoolInfoBanner" class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 bg-umber-950/80 backdrop-blur-md border border-gold-500/40 px-6 py-3.5 rounded-2xl text-xs sm:text-sm text-cream-100 shadow-xl">
                 <div id="schoolNameBlock" class="flex items-center gap-2">
                     <i class="fa-solid fa-school text-gold-400"></i>
@@ -222,7 +222,7 @@
     <main class="flex-grow max-w-5xl w-full mx-auto px-4 -mt-3 sm:-mt-5 pb-16 relative z-20 space-y-16">
         
         <!-- ========================================================= -->
-        <!-- لوحة تحكم المسؤولة العامة (موحدة ومحمية بكلمة مرور) -->
+        <!-- لوحة تحكم المسؤولة العامة -->
         <!-- ========================================================= -->
         <section id="superAdminPanel" class="hidden bg-umber-950 text-cream-50 rounded-3xl shadow-2xl border-2 border-gold-400 p-5 sm:p-8 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-umber-800">
@@ -258,7 +258,7 @@
                     </span>
                 </div>
 
-                <!-- رفع الشعار الاختياري (حصري للمسؤولة العامة ويظهر في جميع الروابط) -->
+                <!-- رفع الشعار الاختياري -->
                 <div class="bg-umber-950/70 p-4 rounded-2xl border border-umber-700 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div id="adminLogoPreviewWrap" class="w-14 h-14 rounded-xl bg-umber-900 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
@@ -368,7 +368,7 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- لوحة تحكم المعلمة صاحبة الرابط (محفوظة + تعديل بيانات رابطها فقط) -->
+        <!-- لوحة تحكم المعلمة صاحبة الرابط -->
         <!-- ========================================================= -->
         <section id="teacherControlBar" class="hidden bg-umber-900 text-cream-50 rounded-3xl shadow-xl border-2 border-gold-400/80 p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-4">
@@ -587,7 +587,7 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- رابعًا: قسم الأسئلة التفاعلية عن اللغة العربية (اختبار ممتع) -->
+        <!-- رابعًا: قسم الأسئلة التفاعلية عن اللغة العربية -->
         <!-- ========================================================= -->
         <section id="quiz-section" class="reveal-section">
             <div class="bg-white rounded-3xl shadow-xl border border-umber-200/90 overflow-hidden">
@@ -661,7 +661,6 @@
         <!-- خامسًا: القسم التفاعلي الأساسي – حائط المشاركات -->
         <!-- ========================================================= -->
         <section id="participation-wall" class="reveal-section space-y-8">
-            <!-- بطاقة نموذج إرسال رسالة (تُخفى تلقائياً عند إغلاق استقبال المشاركات) -->
             <div id="submissionFormCard" class="bg-white rounded-3xl shadow-xl border border-umber-200/90 overflow-hidden">
                 <div class="bg-gradient-to-l from-umber-100 via-cream-100 to-umber-100 px-6 py-5 border-b border-umber-200 flex items-center justify-between">
                     <div class="flex items-center gap-3">
@@ -679,7 +678,6 @@
                     </span>
                 </div>
 
-                <!-- تنبيه إيقاف استقبال المشاركات -->
                 <div id="submissionsClosedBanner" class="hidden p-8 text-center bg-umber-50">
                     <div class="w-14 h-14 rounded-2xl bg-umber-200 text-umber-800 mx-auto flex items-center justify-center text-2xl mb-3">
                         <i class="fa-solid fa-lock"></i>
@@ -688,7 +686,6 @@
                     <p class="text-sm text-umber-600">يمكنكِ الاستمتاع بقراءة ومشاهدة المشاركات المنشورة على الحائط أدناه.</p>
                 </div>
 
-                <!-- نموذج الإدخال -->
                 <form id="messageForm" class="p-6 sm:p-8 space-y-5">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
@@ -732,14 +729,13 @@
                             class="w-full px-4 py-3 rounded-2xl bg-cream-50 border border-umber-200 text-umber-950 placeholder-umber-400 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-transparent transition-all resize-none leading-relaxed"></textarea>
                     </div>
 
-                    <!-- شريط إرفاق الوسائط (صورة / صوت / فيديو) -->
                     <div class="bg-cream-100/70 p-4 rounded-2xl border border-umber-200/80">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <span class="text-xs sm:text-sm font-bold text-umber-800 flex items-center gap-1.5">
                                 <i class="fa-solid fa-paperclip text-gold-600"></i>
                                 <span>إرفاق وسائط إبداعية <span class="text-umber-500 font-normal">(اختياري)</span></span>
                             </span>
-                            <span class="text-[11px] text-umber-500">صورة (٤ ميجا) • صوت (٤ ميجا) • فيديو قصير (٦ ميجا)</span>
+                            <span class="text-[11px] text-umber-500">صورة (٥ ميجا) • صوت (١٥ ميجا) • فيديو قصير (٥٠ ميجا)</span>
                         </div>
 
                         <div class="flex flex-wrap gap-2.5">
@@ -762,7 +758,6 @@
                             </label>
                         </div>
 
-                        <!-- معاينة الملف المرفق -->
                         <div id="mediaPreviewContainer" class="hidden mt-4 p-3 bg-white rounded-xl border border-gold-400/60 relative">
                             <div class="flex items-center justify-between mb-2">
                                 <span id="mediaFileName" class="text-xs font-bold text-umber-800 truncate max-w-[80%]">اسم الملف</span>
@@ -789,7 +784,6 @@
                 </form>
             </div>
 
-            <!-- شريط أدوات وتصفية الحائط التفاعلي -->
             <div>
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                     <div class="flex items-center gap-2.5">
@@ -802,7 +796,6 @@
                         </span>
                     </div>
 
-                    <!-- أزرار تصفية المشاركات -->
                     <div id="wallFilterBtns" class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
                         <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-full bg-umber-900 text-gold-300 transition-all cursor-pointer">الكل</button>
                         <button type="button" data-filter="text" class="filter-btn px-3.5 py-1.5 rounded-full bg-white text-umber-700 border border-umber-200 hover:bg-umber-100 transition-all cursor-pointer">نصوص</button>
@@ -812,7 +805,6 @@
                     </div>
                 </div>
 
-                <!-- حالة الفراغ -->
                 <div id="emptyState" class="hidden text-center py-14 px-4 bg-white/80 rounded-3xl border-2 border-dashed border-umber-200">
                     <div class="w-16 h-16 bg-umber-100 text-umber-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
                         <i class="fa-solid fa-book-open"></i>
@@ -821,7 +813,6 @@
                     <p class="text-sm text-umber-500">كوني أول من يخطّ رسالة حب وفخر للغتنا العربية!</p>
                 </div>
 
-                <!-- شبكة بطاقات الرسائل -->
                 <div id="messagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <!-- البطاقات تُضاف ديناميكياً عبر JS -->
                 </div>
@@ -829,7 +820,7 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- سادسًا: قسم جمال اللغة العربية (اقتباسات، أبيات، أمثال) -->
+        <!-- سادسًا: قسم جمال اللغة العربية -->
         <!-- ========================================================= -->
         <section id="beauty-of-arabic" class="reveal-section">
             <div class="text-center max-w-2xl mx-auto mb-10">
@@ -843,7 +834,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- بطاقة ١: أبيات شعرية خالدة -->
                 <div class="bg-white rounded-3xl p-6 shadow-md border border-umber-200/80 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -861,7 +851,6 @@
                     </div>
                 </div>
 
-                <!-- بطاقة ٢: اقتباسات عن العربية -->
                 <div class="bg-gradient-to-b from-umber-900 to-umber-950 text-cream-50 rounded-3xl p-6 shadow-xl border border-gold-500/40 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -878,7 +867,6 @@
                     </div>
                 </div>
 
-                <!-- بطاقة ٣: أمثال وحكم عربية -->
                 <div class="bg-white rounded-3xl p-6 shadow-md border border-umber-200/80 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -917,7 +905,7 @@
     </footer>
 
     <!-- ========================================================= -->
-    <!-- نافذة تسجيل الدخول (المعلمة / المسؤولة العامة) -->
+    <!-- نافذة تسجيل الدخول -->
     <!-- ========================================================= -->
     <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-gold-400 relative">
@@ -933,7 +921,6 @@
                 <p class="text-xs text-umber-600 mt-1">مخصصة للمعلمة صاحبة الرابط أو المسؤولة العامة فقط</p>
             </div>
 
-            <!-- تبويبات اختيار الدور -->
             <div class="grid grid-cols-2 gap-2 p-1 bg-umber-100 rounded-2xl mb-5">
                 <button type="button" id="tabTeacherLogin" class="py-2 rounded-xl text-xs sm:text-sm font-bold bg-umber-900 text-gold-300 shadow cursor-pointer transition-all">
                     دخول المعلمة
@@ -943,7 +930,6 @@
                 </button>
             </div>
 
-            <!-- نموذج دخول المعلمة -->
             <form id="teacherLoginForm" class="space-y-4">
                 <div id="teacherLoginHint" class="bg-cream-100 p-3 rounded-xl text-xs text-umber-800 border border-umber-200">
                     <i class="fa-solid fa-circle-info text-gold-600 ml-1"></i>
@@ -958,7 +944,6 @@
                 </button>
             </form>
 
-            <!-- نموذج دخول المسؤولة العامة -->
             <form id="adminLoginForm" class="hidden space-y-4">
                 <div class="bg-cream-100 p-3 rounded-xl text-xs text-umber-800 border border-umber-200">
                     <i class="fa-solid fa-crown text-gold-600 ml-1"></i>
@@ -998,7 +983,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- نافذة تعديل بيانات معلمة (للمسؤولة العامة) -->
+    <!-- نافذة تعديل بيانات معلمة -->
     <!-- ========================================================= -->
     <div id="editTeacherModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
         <div class="bg-umber-950 text-cream-50 rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-gold-400 relative space-y-4">
@@ -1041,7 +1026,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- نافذة معاينة وإدارة مشاركات معلمة (للمسؤولة العامة) -->
+    <!-- نافذة معاينة وإدارة مشاركات معلمة -->
     <!-- ========================================================= -->
     <div id="adminInspectSpaceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
         <div class="bg-umber-950 text-cream-50 rounded-3xl max-w-3xl w-full p-6 shadow-2xl border-2 border-gold-400 relative space-y-4 max-h-[88vh] flex flex-col">
@@ -1087,18 +1072,25 @@
     <div id="toastContainer" class="fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ========================================================= -->
-    <!-- البرمجة والتفاعلات (JavaScript) -->
+    <!-- البرمجة والتفاعلات السحابية الفورية (Firebase + التوافق مع الروابط القديمة) -->
     <!-- ========================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. الثوابت ومفاتيح التخزين المحلي
+            const firebaseConfig = {
+                apiKey: "AIzaSyDoslRE7UMprupqMkRAEfNot3lHupftFfs",
+                authDomain: "arabic-language-day.firebaseapp.com",
+                projectId: "arabic-language-day",
+                storageBucket: "arabic-language-day.firebasestorage.app",
+                messagingSenderId: "270591857441",
+                appId: "1:270591857441:web:b6f0e2ec256ae37cd3e460"
+            };
+            const appId = 'arabic-gold-blue-prod';
+
+            let fbApp = null, fbAuthMod = null, fbFsMod = null, auth = null, db = null, currentUser = null;
+
             const STORAGE_KEYS = {
-                ADMIN_PASSWORD: 'arabic_gold_admin_pass_v2',
-                GLOBAL_SETTINGS: 'arabic_gold_global_settings_v2',
-                TEACHERS_LIST: 'arabic_gold_teachers_list_v2',
-                MESSAGES_PREFIX: 'arabic_gold_messages_space_v2_',
-                LIKED_MESSAGES: 'arabic_gold_liked_msgs_v2',
-                AUTH_SESSION: 'arabic_gold_auth_session_v2'
+                LIKED_MESSAGES: 'arabic_blue_liked_msgs_v1',
+                AUTH_SESSION: 'arabic_blue_auth_session_v1'
             };
 
             const DEFAULT_ADMIN_PASS = 'admin1234';
@@ -1110,7 +1102,8 @@
                 teacherName: 'معلمة اللغة العربية',
                 principalName: 'مديرة المدرسة',
                 isOpen: true,
-                logoDataUrl: ''
+                logoDataUrl: '',
+                adminPassword: DEFAULT_ADMIN_PASS
             };
 
             const DEFAULT_MAIN_MESSAGES = [
@@ -1140,44 +1133,48 @@
                 }
             ];
 
-            // تحديد معرف المساحة الحالية من الرابط (?space=...) وفك تشفير بياناتها المدمجة
-            const urlParams = new URLSearchParams(window.location.search);
-            const currentSpaceId = urlParams.get('space') || 'main';
-            const encodedSpaceData = urlParams.get('d') || '';
-
-            function encodeSpacePayload(obj) {
+            // فك تشفير بيانات الرابط القديم (&d=...) إن وجد لدعم الروابط السابقة تلقائياً
+            function decodeLegacySpacePayload(encoded) {
+                if (!encoded) return null;
                 try {
-                    const jsonStr = JSON.stringify(obj);
-                    const bytes = new TextEncoder().encode(jsonStr);
-                    let bin = '';
-                    bytes.forEach(b => { bin += String.fromCharCode(b); });
-                    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-                } catch (e) {
-                    return '';
-                }
-            }
-
-            function decodeSpacePayload(token) {
-                try {
-                    if (!token) return null;
-                    let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+                    let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
                     while (b64.length % 4) b64 += '=';
-                    const bin = atob(b64);
-                    const bytes = new Uint8Array(bin.length);
-                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    const binStr = atob(b64);
+                    const bytes = new Uint8Array(binStr.length);
+                    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
                     const jsonStr = new TextDecoder().decode(bytes);
-                    return JSON.parse(jsonStr);
+                    const obj = JSON.parse(jsonStr);
+                    if (!obj || typeof obj !== 'object') return null;
+                    return {
+                        schoolName: obj.s || '',
+                        roleLabel: obj.r || 'إشراف المعلمة',
+                        teacherName: obj.t || '',
+                        principalName: obj.p || '',
+                        pin: obj.k || DEFAULT_TEACHER_PIN,
+                        isOpen: obj.o !== false
+                    };
                 } catch (e) {
                     return null;
                 }
             }
 
-            let activeRole = 'guest'; // 'guest' | 'teacher' | 'admin'
+            const urlParams = new URLSearchParams(window.location.search);
+            const currentSpaceId = (urlParams.get('space') || 'main').replace(/[^a-zA-Z0-9_-]/g, '');
+            const legacyDecodedPayload = (currentSpaceId !== 'main') ? decodeLegacySpacePayload(urlParams.get('d')) : null;
+
+            let cloudGlobalSettings = { ...DEFAULT_GLOBAL_SETTINGS };
+            let cloudTeachersList = [];
+            let cloudCurrentTeacherWorkspace = legacyDecodedPayload
+                ? { id: currentSpaceId, ...legacyDecodedPayload }
+                : null;
+            let cloudSpaceMessages = currentSpaceId === 'main' ? [...DEFAULT_MAIN_MESSAGES] : [];
+            let isWorkspaceLoaded = (currentSpaceId === 'main' || Boolean(legacyDecodedPayload));
+
+            let activeRole = 'guest';
             let currentFilter = 'all';
             let pendingMedia = null;
             let pendingAdminLogoDataUrl = '';
 
-            // 2. دوال مساعدة للتخزين الآمن
             function safeGetJSON(key, fallback) {
                 try {
                     const raw = localStorage.getItem(key);
@@ -1192,69 +1189,29 @@
                     localStorage.setItem(key, JSON.stringify(value));
                     return true;
                 } catch (e) {
-                    showToast('تعذر الحفظ: مساحة التخزين في المتصفح ممتلئة، يرجى تقليل حجم الملفات المرفقة.', 'error');
                     return false;
                 }
             }
 
             function getAdminPassword() {
-                return localStorage.getItem(STORAGE_KEYS.ADMIN_PASSWORD) || DEFAULT_ADMIN_PASS;
+                return cloudGlobalSettings.adminPassword || DEFAULT_ADMIN_PASS;
             }
 
             function getGlobalSettings() {
-                return { ...DEFAULT_GLOBAL_SETTINGS, ...safeGetJSON(STORAGE_KEYS.GLOBAL_SETTINGS, {}) };
+                return { ...DEFAULT_GLOBAL_SETTINGS, ...cloudGlobalSettings };
             }
 
             function getTeachersList() {
-                return safeGetJSON(STORAGE_KEYS.TEACHERS_LIST, []);
-            }
-
-            // مزامنة بيانات الرابط المدمجة تلقائياً عند فتحه على أي جهاز جديد
-            function syncEmbeddedWorkspaceIfNeeded() {
-                if (currentSpaceId === 'main' || !encodedSpaceData) return;
-                const decoded = decodeSpacePayload(encodedSpaceData);
-                if (!decoded || !decoded.t) return;
-
-                const list = getTeachersList();
-                const existingIdx = list.findIndex(t => t.id === currentSpaceId);
-                if (existingIdx === -1) {
-                    list.push({
-                        id: currentSpaceId,
-                        schoolName: decoded.s || '',
-                        roleLabel: decoded.r || 'إشراف المعلمة',
-                        teacherName: decoded.t || '',
-                        principalName: decoded.p || '',
-                        pin: decoded.k || '',
-                        isOpen: decoded.o !== false,
-                        createdAt: new Date().toLocaleDateString('ar-SA')
-                    });
-                    safeSetJSON(STORAGE_KEYS.TEACHERS_LIST, list);
-                }
+                return cloudTeachersList;
             }
 
             function getCurrentTeacherWorkspace() {
                 if (currentSpaceId === 'main') return null;
-                return getTeachersList().find(t => t.id === currentSpaceId) || null;
+                return cloudCurrentTeacherWorkspace || cloudTeachersList.find(t => t.id === currentSpaceId) || null;
             }
 
-            function getSpaceMessagesKey(spaceId = currentSpaceId) {
-                return STORAGE_KEYS.MESSAGES_PREFIX + spaceId;
-            }
-
-            function getSpaceMessages(spaceId = currentSpaceId) {
-                const raw = localStorage.getItem(getSpaceMessagesKey(spaceId));
-                if (raw === null) {
-                    if (spaceId === 'main') {
-                        safeSetJSON(getSpaceMessagesKey('main'), DEFAULT_MAIN_MESSAGES);
-                        return [...DEFAULT_MAIN_MESSAGES];
-                    }
-                    return [];
-                }
-                return safeGetJSON(getSpaceMessagesKey(spaceId), []);
-            }
-
-            function saveSpaceMessages(messages, spaceId = currentSpaceId) {
-                return safeSetJSON(getSpaceMessagesKey(spaceId), messages);
+            function getSpaceMessages() {
+                return cloudSpaceMessages;
             }
 
             function getLikedIds() {
@@ -1296,6 +1253,16 @@
             }
 
             function copyToClipboardFallback(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        showToast('تم نسخ الرابط بنجاح!');
+                    }).catch(() => fallbackExecCopy(text));
+                } else {
+                    fallbackExecCopy(text);
+                }
+            }
+
+            function fallbackExecCopy(text) {
                 const temp = document.createElement('textarea');
                 temp.value = text;
                 temp.style.position = 'fixed';
@@ -1311,7 +1278,181 @@
                 document.body.removeChild(temp);
             }
 
-            // 3. إدارة الجلسات والصلاحيات (عزل تام بين المساحات)
+            async function saveMediaChunksIfNeeded(spaceId, dataUrl) {
+                if (!dataUrl || dataUrl.length <= 700000 || !db || !fbFsMod) {
+                    return { mediaData: dataUrl || '', mediaChunkIds: [] };
+                }
+                const chunkSize = 680000;
+                const totalChunks = Math.ceil(dataUrl.length / chunkSize);
+                const chunksRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `chunks_${spaceId}`);
+                const chunkIds = [];
+
+                for (let i = 0; i < totalChunks; i++) {
+                    const slice = dataUrl.slice(i * chunkSize, (i + 1) * chunkSize);
+                    const chunkDoc = await fbFsMod.addDoc(chunksRef, {
+                        index: i,
+                        data: slice,
+                        createdAtMillis: Date.now()
+                    });
+                    chunkIds.push(chunkDoc.id);
+                }
+                return { mediaData: '', mediaChunkIds: chunkIds };
+            }
+
+            async function loadChunkedMediaForElement(spaceId, chunkIds, mediaEl, downloadAnchor) {
+                if (!db || !fbFsMod || !Array.isArray(chunkIds) || chunkIds.length === 0) return;
+                try {
+                    const chunksRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `chunks_${spaceId}`);
+                    const parts = await Promise.all(
+                        chunkIds.map(async (cid) => {
+                            const snap = await fbFsMod.getDoc(fbFsMod.doc(chunksRef, cid));
+                            return snap.exists() ? snap.data().data : '';
+                        })
+                    );
+                    const fullDataUrl = parts.join('');
+                    if (fullDataUrl) {
+                        if (mediaEl) mediaEl.src = fullDataUrl;
+                        if (downloadAnchor) downloadAnchor.href = fullDataUrl;
+                    }
+                } catch (err) {
+                    console.error('تعذر تحميل أجزاء الوسائط:', err);
+                }
+            }
+
+            async function initCloudSync() {
+                try {
+                    const [appMod, authMod, fsMod] = await Promise.all([
+                        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                    ]);
+                    fbAuthMod = authMod;
+                    fbFsMod = fsMod;
+                    fbApp = appMod.initializeApp(firebaseConfig);
+                    auth = authMod.getAuth(fbApp);
+                    db = fsMod.getFirestore(fbApp);
+
+                    authMod.onAuthStateChanged(auth, async (user) => {
+                        if (user) {
+                            currentUser = user;
+                            await ensureGlobalSettingsExist();
+                            await migrateLegacySpaceIfNeeded();
+                            startRealtimeListeners();
+                        }
+                    });
+
+                    await authMod.signInAnonymously(auth);
+                } catch (err) {
+                    console.error('خطأ في الاتصال بالسحابة:', err);
+                    isWorkspaceLoaded = true;
+                    applyRolePermissions();
+                }
+            }
+
+            async function ensureActiveUser() {
+                if (currentUser && db && fbFsMod) return currentUser;
+                if (!auth || !fbAuthMod) return null;
+                try {
+                    const cred = await fbAuthMod.signInAnonymously(auth);
+                    currentUser = cred.user;
+                    return currentUser;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            async function ensureGlobalSettingsExist() {
+                if (!db || !fbFsMod) return;
+                const globalRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'global');
+                try {
+                    const snap = await fbFsMod.getDoc(globalRef);
+                    if (!snap.exists()) {
+                        await fbFsMod.setDoc(globalRef, {
+                            ...DEFAULT_GLOBAL_SETTINGS,
+                            updatedAtMillis: Date.now()
+                        });
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            // تسجيل بيانات الرابط القديم (&d=...) تلقائياً في السحابة عند أول فتح له
+            async function migrateLegacySpaceIfNeeded() {
+                if (!db || !fbFsMod || currentSpaceId === 'main' || !legacyDecodedPayload) return;
+                const wsRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', currentSpaceId);
+                try {
+                    const snap = await fbFsMod.getDoc(wsRef);
+                    if (!snap.exists()) {
+                        await fbFsMod.setDoc(wsRef, {
+                            id: currentSpaceId,
+                            schoolName: legacyDecodedPayload.schoolName,
+                            roleLabel: legacyDecodedPayload.roleLabel,
+                            teacherName: legacyDecodedPayload.teacherName,
+                            principalName: legacyDecodedPayload.principalName,
+                            pin: legacyDecodedPayload.pin,
+                            isOpen: legacyDecodedPayload.isOpen,
+                            createdAt: new Date().toLocaleDateString('ar-SA'),
+                            createdAtMillis: Date.now()
+                        });
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            function startRealtimeListeners() {
+                if (!db || !fbFsMod) return;
+
+                const globalRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'global');
+                fbFsMod.onSnapshot(globalRef, (snap) => {
+                    if (snap.exists()) {
+                        cloudGlobalSettings = { ...DEFAULT_GLOBAL_SETTINGS, ...snap.data() };
+                    }
+                    if (activeRole === 'admin') populateAdminCustomizationForm();
+                    renderHeaderAndWorkspaceInfo();
+                });
+
+                const teachersRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', 'teachers');
+                fbFsMod.onSnapshot(teachersRef, (snapshot) => {
+                    const list = [];
+                    snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                    cloudTeachersList = list;
+                    if (activeRole === 'admin') renderTeachersListForAdmin();
+                });
+
+                if (currentSpaceId !== 'main') {
+                    const wsRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', currentSpaceId);
+                    fbFsMod.onSnapshot(wsRef, (snap) => {
+                        isWorkspaceLoaded = true;
+                        if (snap.exists()) {
+                            cloudCurrentTeacherWorkspace = { id: snap.id, ...snap.data() };
+                        } else if (legacyDecodedPayload) {
+                            cloudCurrentTeacherWorkspace = { id: currentSpaceId, ...legacyDecodedPayload };
+                        } else {
+                            cloudCurrentTeacherWorkspace = null;
+                        }
+                        if (activeRole === 'teacher') populateTeacherSelfSettingsForm();
+                        renderHeaderAndWorkspaceInfo();
+                    });
+                }
+
+                const msgsRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `messages_${currentSpaceId}`);
+                fbFsMod.onSnapshot(msgsRef, (snapshot) => {
+                    const msgs = [];
+                    snapshot.forEach(d => msgs.push({ id: d.id, ...d.data() }));
+                    msgs.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+
+                    if (currentSpaceId === 'main' && msgs.length === 0) {
+                        cloudSpaceMessages = [...DEFAULT_MAIN_MESSAGES];
+                    } else {
+                        cloudSpaceMessages = msgs;
+                    }
+                    renderMessagesWall();
+                });
+            }
+
             function getAuthSession() {
                 return safeGetJSON(STORAGE_KEYS.AUTH_SESSION, { role: 'guest', spaceId: null });
             }
@@ -1361,12 +1502,10 @@
                 renderMessagesWall();
             }
 
-            // 4. تحديث بيانات الواجهة والشعار دون ترك أي فراغات عند إخفاء الحقول
             function renderHeaderAndWorkspaceInfo() {
                 const globalSettings = getGlobalSettings();
                 const teacherWs = getCurrentTeacherWorkspace();
 
-                // الشعار حصري للمسؤولة العامة ويظهر إذا كان مرفوعاً فقط
                 const logoContainer = document.getElementById('schoolLogoContainer');
                 const logoImg = document.getElementById('displaySchoolLogo');
                 if (globalSettings.logoDataUrl) {
@@ -1379,7 +1518,6 @@
                     logoContainer.classList.remove('flex');
                 }
 
-                // تحديد البيانات المعروضة حسب المساحة (رئيسية أو رابط معلمة)
                 const schoolName = teacherWs ? (teacherWs.schoolName || '') : (globalSettings.schoolName || '');
                 const roleLabel = teacherWs ? (teacherWs.roleLabel || '') : (globalSettings.roleLabel || '');
                 const teacherName = teacherWs ? (teacherWs.teacherName || '') : (globalSettings.teacherName || '');
@@ -1426,22 +1564,19 @@
                     principalBlock.classList.add('hidden');
                 }
 
-                // إدارة الفواصل العمودية بذكاء
                 sep1.classList.toggle('hidden', !(hasSchool && (hasTeacher || hasPrincipal)));
                 sep1.classList.toggle('sm:inline', (hasSchool && (hasTeacher || hasPrincipal)));
                 sep2.classList.toggle('hidden', !(hasTeacher && hasPrincipal));
                 sep2.classList.toggle('sm:inline', (hasTeacher && hasPrincipal));
 
-                // إخفاء البطاقة بالكامل إذا كانت جميع الحقول فارغة
                 if (!hasSchool && !hasTeacher && !hasPrincipal) {
                     banner.classList.add('hidden');
                 } else {
                     banner.classList.remove('hidden');
                 }
 
-                // تذييل الصفحة وحالة الرابط
                 const footerNote = document.getElementById('footerWorkspaceNote');
-                const isInvalidSpace = (currentSpaceId !== 'main' && !teacherWs);
+                const isInvalidSpace = (currentSpaceId !== 'main' && isWorkspaceLoaded && !teacherWs);
                 if (teacherWs) {
                     footerNote.textContent = `مساحة خاصة ومستقلة بإشراف: ${teacherWs.teacherName}`;
                 } else if (isInvalidSpace) {
@@ -1488,7 +1623,6 @@
                 }
             }
 
-            // 5. لوحة تحكم المسؤولة العامة: تخصيص الشعار والإعدادات
             function populateAdminCustomizationForm() {
                 const s = getGlobalSettings();
                 document.getElementById('customSchoolName').value = s.schoolName || '';
@@ -1519,7 +1653,6 @@
                 }
             }
 
-            // ضغط الشعار تلقائياً للحفاظ على سرعة الموقع ومساحة التخزين
             document.getElementById('adminLogoInput').addEventListener('change', function(e) {
                 const file = e.target.files[0];
                 if (!file) return;
@@ -1564,50 +1697,49 @@
                 showToast('تمت إزالة الشعار من المعاينة، اضغطي حفظ لاعتماد الإزالة.', 'info');
             });
 
-            document.getElementById('siteCustomizationForm').addEventListener('submit', function(e) {
+            document.getElementById('siteCustomizationForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 if (activeRole !== 'admin') return;
 
-                const updated = {
-                    schoolName: document.getElementById('customSchoolName').value.trim(),
-                    principalName: document.getElementById('customPrincipalName').value.trim(),
-                    roleLabel: document.getElementById('customRoleLabel').value.trim(),
-                    teacherName: document.getElementById('customTeacherName').value.trim(),
-                    isOpen: document.getElementById('customIsOpen').checked,
-                    logoDataUrl: pendingAdminLogoDataUrl
-                };
+                const user = await ensureActiveUser();
+                if (!user || !db || !fbFsMod) {
+                    showToast('تعذر الاتصال بقاعدة البيانات السحابية.', 'error');
+                    return;
+                }
 
-                if (safeSetJSON(STORAGE_KEYS.GLOBAL_SETTINGS, updated)) {
-                    renderHeaderAndWorkspaceInfo();
-                    showToast('تم حفظ الشعار والإعدادات العامة بنجاح!');
+                const btn = document.getElementById('saveCustomizationBtn');
+                btn.disabled = true;
+
+                try {
+                    const globalRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'global');
+                    const updated = {
+                        schoolName: document.getElementById('customSchoolName').value.trim(),
+                        principalName: document.getElementById('customPrincipalName').value.trim(),
+                        roleLabel: document.getElementById('customRoleLabel').value.trim(),
+                        teacherName: document.getElementById('customTeacherName').value.trim(),
+                        isOpen: document.getElementById('customIsOpen').checked,
+                        logoDataUrl: pendingAdminLogoDataUrl,
+                        updatedAtMillis: Date.now()
+                    };
+                    await fbFsMod.setDoc(globalRef, updated, { merge: true });
+                    showToast('تم حفظ الشعار والإعدادات العامة في السحابة بنجاح!');
+                } catch (err) {
+                    console.error(err);
+                    showToast('حدث خطأ أثناء حفظ الإعدادات.', 'error');
+                } finally {
+                    btn.disabled = false;
                 }
             });
 
-            // 6. لوحة تحكم المسؤولة العامة: إنشاء وإدارة روابط المعلمات المستقلة
             function buildTeacherSpaceUrl(spaceId) {
-                const url = new URL(window.location.href);
-                if (!spaceId || spaceId === 'main') {
-                    url.searchParams.delete('space');
-                    url.searchParams.delete('d');
-                    return url.toString();
-                }
-                url.searchParams.set('space', spaceId);
-                const teacher = getTeachersList().find(t => t.id === spaceId);
-                if (teacher) {
-                    const payload = encodeSpacePayload({
-                        s: teacher.schoolName || '',
-                        r: teacher.roleLabel || '',
-                        t: teacher.teacherName || '',
-                        p: teacher.principalName || '',
-                        k: teacher.pin || '',
-                        o: teacher.isOpen !== false
-                    });
-                    if (payload) url.searchParams.set('d', payload);
+                const url = new URL(window.location.origin + window.location.pathname);
+                if (spaceId && spaceId !== 'main') {
+                    url.searchParams.set('space', spaceId);
                 }
                 return url.toString();
             }
 
-            document.getElementById('createTeacherForm').addEventListener('submit', function(e) {
+            document.getElementById('createTeacherForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 if (activeRole !== 'admin') return;
 
@@ -1618,28 +1750,40 @@
                     return;
                 }
 
-                const newId = 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-                const newTeacher = {
-                    id: newId,
-                    schoolName: document.getElementById('newSchoolName').value.trim(),
-                    roleLabel: document.getElementById('newRoleLabel').value.trim() || 'إشراف المعلمة',
-                    teacherName: teacherName,
-                    principalName: document.getElementById('newPrincipalName').value.trim(),
-                    pin: pin,
-                    isOpen: true,
-                    createdAt: new Date().toLocaleDateString('ar-SA')
-                };
+                const user = await ensureActiveUser();
+                if (!user || !db || !fbFsMod) {
+                    showToast('تعذر الاتصال بقاعدة البيانات السحابية.', 'error');
+                    return;
+                }
 
-                const list = getTeachersList();
-                list.unshift(newTeacher);
-                if (safeSetJSON(STORAGE_KEYS.TEACHERS_LIST, list)) {
-                    saveSpaceMessages([], newId); // تهيئة مساحة فارغة ومعزولة تماماً للمعلمة
+                const createBtn = document.getElementById('createTeacherBtn');
+                createBtn.disabled = true;
+
+                try {
+                    const newId = 't_' + Math.random().toString(36).substring(2, 9);
+                    const wsRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', newId);
+                    await fbFsMod.setDoc(wsRef, {
+                        id: newId,
+                        schoolName: document.getElementById('newSchoolName').value.trim(),
+                        roleLabel: document.getElementById('newRoleLabel').value.trim() || 'إشراف المعلمة',
+                        teacherName: teacherName,
+                        principalName: document.getElementById('newPrincipalName').value.trim(),
+                        pin: pin,
+                        isOpen: true,
+                        createdAt: new Date().toLocaleDateString('ar-SA'),
+                        createdAtMillis: Date.now()
+                    });
+
                     this.reset();
                     document.getElementById('newRoleLabel').value = 'إشراف المعلمة';
-                    renderTeachersListForAdmin();
                     const spaceUrl = buildTeacherSpaceUrl(newId);
                     copyToClipboardFallback(spaceUrl);
-                    showToast(`تم إنشاء الرابط المستقل للمعلمة (${teacherName}) ونسخه!`);
+                    showToast(`تم إنشاء الرابط القصير المستقل للمعلمة (${teacherName}) ونسخه!`);
+                } catch (err) {
+                    console.error(err);
+                    showToast('حدث خطأ أثناء إنشاء رابط المعلمة.', 'error');
+                } finally {
+                    createBtn.disabled = false;
                 }
             });
 
@@ -1654,16 +1798,12 @@
                 }
 
                 container.innerHTML = list.map(t => {
-                    const msgCount = getSpaceMessages(t.id).length;
                     const spaceUrl = buildTeacherSpaceUrl(t.id);
                     return `
                         <div class="bg-umber-900/90 border border-umber-700 hover:border-gold-500/60 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
                             <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="font-bold text-gold-300 text-sm sm:text-base">${escapeHTML(t.teacherName)}</span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-umber-950 text-gold-200 border border-gold-500/30">
-                                        ${msgCount} مشاركة
-                                    </span>
                                     <span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-umber-800 text-sky-300">
                                         الرمز: ${escapeHTML(t.pin)}
                                     </span>
@@ -1672,6 +1812,7 @@
                                     ${t.schoolName ? `المدرسة: ${escapeHTML(t.schoolName)} • ` : ''}
                                     ${t.principalName ? `المديرة: ${escapeHTML(t.principalName)}` : ''}
                                 </p>
+                                <p class="text-[11px] font-mono text-sky-300/90 truncate max-w-md" dir="ltr">${escapeHTML(spaceUrl)}</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                                 <button type="button" data-copy-space="${escapeHTML(spaceUrl)}" class="px-3 py-1.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-umber-950 font-bold text-xs cursor-pointer">
@@ -1695,8 +1836,7 @@
                 }).join('');
             }
 
-            // أحداث قائمة المعلمات في لوحة المسؤولة
-            document.getElementById('teachersList').addEventListener('click', function(e) {
+            document.getElementById('teachersList').addEventListener('click', async function(e) {
                 const copyBtn = e.target.closest('button[data-copy-space]');
                 if (copyBtn) {
                     copyToClipboardFallback(copyBtn.dataset.copySpace);
@@ -1726,64 +1866,61 @@
                 }
 
                 const delBtn = e.target.closest('button[data-delete-teacher]');
-                if (delBtn) {
+                if (delBtn && activeRole === 'admin' && db && fbFsMod) {
                     const id = delBtn.dataset.deleteTeacher;
-                    const updated = getTeachersList().filter(x => x.id !== id);
-                    safeSetJSON(STORAGE_KEYS.TEACHERS_LIST, updated);
-                    localStorage.removeItem(getSpaceMessagesKey(id));
-                    renderTeachersListForAdmin();
-                    if (currentSpaceId === id) {
-                        renderHeaderAndWorkspaceInfo();
-                        renderMessagesWall();
+                    try {
+                        await fbFsMod.deleteDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', id));
+                        showToast('تم حذف رابط المعلمة من السحابة بنجاح.', 'info');
+                    } catch (err) {
+                        showToast('تعذر حذف المساحة.', 'error');
                     }
-                    showToast('تم حذف رابط المعلمة ومساحتها بالكامل.', 'info');
                 }
             });
 
-            // حفظ تعديل بيانات المعلمة من قبل المسؤولة
-            document.getElementById('editTeacherForm').addEventListener('submit', function(e) {
+            document.getElementById('editTeacherForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
-                if (activeRole !== 'admin') return;
+                if (activeRole !== 'admin' || !db || !fbFsMod) return;
                 const id = document.getElementById('editTeacherId').value;
-                const list = getTeachersList();
-                const idx = list.findIndex(x => x.id === id);
-                if (idx === -1) return;
-
-                list[idx] = {
-                    ...list[idx],
-                    teacherName: document.getElementById('editTeacherName').value.trim(),
-                    roleLabel: document.getElementById('editTeacherRoleLabel').value.trim(),
-                    schoolName: document.getElementById('editTeacherSchool').value.trim(),
-                    principalName: document.getElementById('editTeacherPrincipal').value.trim(),
-                    pin: document.getElementById('editTeacherPin').value.trim()
-                };
-
-                safeSetJSON(STORAGE_KEYS.TEACHERS_LIST, list);
-                document.getElementById('editTeacherModal').classList.add('hidden');
-                document.getElementById('editTeacherModal').classList.remove('flex');
-                renderTeachersListForAdmin();
-                if (currentSpaceId === id) {
-                    window.history.replaceState({}, '', buildTeacherSpaceUrl(id));
-                    renderHeaderAndWorkspaceInfo();
+                try {
+                    await fbFsMod.updateDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', id), {
+                        teacherName: document.getElementById('editTeacherName').value.trim(),
+                        roleLabel: document.getElementById('editTeacherRoleLabel').value.trim(),
+                        schoolName: document.getElementById('editTeacherSchool').value.trim(),
+                        principalName: document.getElementById('editTeacherPrincipal').value.trim(),
+                        pin: document.getElementById('editTeacherPin').value.trim()
+                    });
+                    document.getElementById('editTeacherModal').classList.add('hidden');
+                    document.getElementById('editTeacherModal').classList.remove('flex');
+                    showToast('تم تحديث بيانات المعلمة في السحابة بنجاح!');
+                } catch (err) {
+                    showToast('حدث خطأ أثناء التحديث.', 'error');
                 }
-                showToast('تم تحديث بيانات المعلمة بنجاح!');
             });
 
-            // معاينة وحذف مشاركات أي مساحة من لوحة المسؤولة
             let currentlyInspectedSpaceId = null;
+            let unsubscribeInspect = null;
+
             function openAdminInspectSpaceModal(spaceId) {
                 currentlyInspectedSpaceId = spaceId;
                 const t = getTeachersList().find(x => x.id === spaceId);
                 document.getElementById('inspectSpaceTitle').textContent = t ? `مشاركات مساحة: ${t.teacherName}` : 'مشاركات المساحة';
-                renderInspectedSpaceMessages();
                 const modal = document.getElementById('adminInspectSpaceModal');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
+
+                if (unsubscribeInspect) unsubscribeInspect();
+                if (db && fbFsMod) {
+                    const msgsRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `messages_${spaceId}`);
+                    unsubscribeInspect = fbFsMod.onSnapshot(msgsRef, (snap) => {
+                        const msgs = [];
+                        snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
+                        msgs.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                        renderInspectedSpaceMessages(msgs);
+                    });
+                }
             }
 
-            function renderInspectedSpaceMessages() {
-                if (!currentlyInspectedSpaceId) return;
-                const msgs = getSpaceMessages(currentlyInspectedSpaceId);
+            function renderInspectedSpaceMessages(msgs) {
                 const container = document.getElementById('inspectSpaceMessagesList');
                 document.getElementById('inspectSpaceSubtitle').textContent = `إجمالي المشاركات في هذه المساحة: ${msgs.length}`;
 
@@ -1810,19 +1947,18 @@
                 `).join('');
             }
 
-            document.getElementById('inspectSpaceMessagesList').addEventListener('click', function(e) {
+            document.getElementById('inspectSpaceMessagesList').addEventListener('click', async function(e) {
                 const btn = e.target.closest('button[data-admin-del-space-msg]');
-                if (!btn || !currentlyInspectedSpaceId || activeRole !== 'admin') return;
+                if (!btn || !currentlyInspectedSpaceId || activeRole !== 'admin' || !db || !fbFsMod) return;
                 const msgId = btn.dataset.adminDelSpaceMsg;
-                const updated = getSpaceMessages(currentlyInspectedSpaceId).filter(m => m.id !== msgId);
-                saveSpaceMessages(updated, currentlyInspectedSpaceId);
-                renderInspectedSpaceMessages();
-                renderTeachersListForAdmin();
-                if (currentSpaceId === currentlyInspectedSpaceId) renderMessagesWall();
-                showToast('تم حذف المشاركة من مساحة المعلمة.', 'info');
+                try {
+                    await fbFsMod.deleteDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', `messages_${currentlyInspectedSpaceId}`, msgId));
+                    showToast('تم حذف المشاركة من مساحة المعلمة.', 'info');
+                } catch (err) {
+                    showToast('تعذر حذف المشاركة.', 'error');
+                }
             });
 
-            // 7. لوحة تحكم المعلمة: تعديل بيانات رابطها الخاص فقط + إيقاف/فتح المشاركات
             function populateTeacherSelfSettingsForm() {
                 const ws = getCurrentTeacherWorkspace();
                 if (ws) {
@@ -1839,68 +1975,70 @@
                 }
             }
 
-            document.getElementById('teacherSelfSettingsForm').addEventListener('submit', function(e) {
+            document.getElementById('teacherSelfSettingsForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const session = getAuthSession();
                 const isAuthorizedTeacher = (activeRole === 'teacher' && session.spaceId === currentSpaceId);
-                if (!isAuthorizedTeacher && activeRole !== 'admin') return;
+                if ((!isAuthorizedTeacher && activeRole !== 'admin') || !db || !fbFsMod) return;
 
                 const newName = document.getElementById('teacherSelfNameInput').value.trim();
                 const newRoleLabel = document.getElementById('teacherSelfRoleLabelInput').value.trim();
                 const newPrincipal = document.getElementById('teacherSelfPrincipalInput').value.trim();
                 const newSchool = document.getElementById('teacherSelfSchoolInput').value.trim();
 
-                if (currentSpaceId === 'main') {
-                    const g = getGlobalSettings();
-                    g.teacherName = newName;
-                    g.roleLabel = newRoleLabel;
-                    g.principalName = newPrincipal;
-                    g.schoolName = newSchool;
-                    safeSetJSON(STORAGE_KEYS.GLOBAL_SETTINGS, g);
-                } else {
-                    const list = getTeachersList();
-                    const idx = list.findIndex(x => x.id === currentSpaceId);
-                    if (idx === -1) return;
-                    list[idx] = {
-                        ...list[idx],
-                        teacherName: newName || list[idx].teacherName,
-                        roleLabel: newRoleLabel,
-                        principalName: newPrincipal,
-                        schoolName: newSchool
-                    };
-                    safeSetJSON(STORAGE_KEYS.TEACHERS_LIST, list);
-                    document.getElementById('roleBadgeText').textContent = `إشراف: ${list[idx].teacherName}`;
-                    window.history.replaceState({}, '', buildTeacherSpaceUrl(currentSpaceId));
+                try {
+                    if (currentSpaceId === 'main') {
+                        await fbFsMod.setDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'global'), {
+                            teacherName: newName,
+                            roleLabel: newRoleLabel,
+                            principalName: newPrincipal,
+                            schoolName: newSchool
+                        }, { merge: true });
+                    } else {
+                        const ws = getCurrentTeacherWorkspace();
+                        await fbFsMod.setDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', currentSpaceId), {
+                            id: currentSpaceId,
+                            teacherName: newName || (ws ? ws.teacherName : ''),
+                            roleLabel: newRoleLabel,
+                            principalName: newPrincipal,
+                            schoolName: newSchool,
+                            pin: ws ? ws.pin : DEFAULT_TEACHER_PIN,
+                            isOpen: ws ? (ws.isOpen !== false) : true
+                        }, { merge: true });
+                        document.getElementById('roleBadgeText').textContent = `إشراف: ${newName || (ws ? ws.teacherName : '')}`;
+                    }
+                    showToast('تم حفظ وتحديث بيانات رابطكِ الخاص في السحابة بنجاح!');
+                } catch (err) {
+                    showToast('تعذر حفظ التعديلات.', 'error');
                 }
-
-                renderHeaderAndWorkspaceInfo();
-                showToast('تم حفظ وتحديث بيانات رابطكِ الخاص بنجاح!');
             });
 
-            document.getElementById('toggleSubmissionsBtn').addEventListener('click', function() {
+            document.getElementById('toggleSubmissionsBtn').addEventListener('click', async function() {
                 const session = getAuthSession();
                 const isAuthorizedTeacher = (activeRole === 'teacher' && session.spaceId === currentSpaceId);
-                if (!isAuthorizedTeacher && activeRole !== 'admin') return;
+                if ((!isAuthorizedTeacher && activeRole !== 'admin') || !db || !fbFsMod) return;
 
-                if (currentSpaceId === 'main') {
-                    const s = getGlobalSettings();
-                    s.isOpen = !(s.isOpen !== false);
-                    safeSetJSON(STORAGE_KEYS.GLOBAL_SETTINGS, s);
-                    renderHeaderAndWorkspaceInfo();
-                    showToast(s.isOpen ? 'تم فتح استقبال المشاركات.' : 'تم إيقاف استقبال المشاركات.', 'info');
-                } else {
-                    const list = getTeachersList();
-                    const idx = list.findIndex(x => x.id === currentSpaceId);
-                    if (idx === -1) return;
-                    list[idx].isOpen = !(list[idx].isOpen !== false);
-                    safeSetJSON(STORAGE_KEYS.TEACHERS_LIST, list);
-                    window.history.replaceState({}, '', buildTeacherSpaceUrl(currentSpaceId));
-                    renderHeaderAndWorkspaceInfo();
-                    showToast(list[idx].isOpen ? 'تم فتح استقبال المشاركات في رابطكِ.' : 'تم إيقاف استقبال المشاركات في رابطكِ.', 'info');
+                try {
+                    if (currentSpaceId === 'main') {
+                        const s = getGlobalSettings();
+                        const nextOpen = !(s.isOpen !== false);
+                        await fbFsMod.setDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'global'), { isOpen: nextOpen }, { merge: true });
+                        showToast(nextOpen ? 'تم فتح استقبال المشاركات.' : 'تم إيقاف استقبال المشاركات.', 'info');
+                    } else {
+                        const ws = getCurrentTeacherWorkspace();
+                        if (!ws) return;
+                        const nextOpen = !(ws.isOpen !== false);
+                        await fbFsMod.setDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', currentSpaceId), {
+                            ...ws,
+                            isOpen: nextOpen
+                        }, { merge: true });
+                        showToast(nextOpen ? 'تم فتح استقبال المشاركات في رابطكِ.' : 'تم إيقاف استقبال المشاركات في رابطكِ.', 'info');
+                    }
+                } catch (err) {
+                    showToast('تعذر تغيير حالة استقبال المشاركات.', 'error');
                 }
             });
 
-            // 8. نوافذ الدخول وتسجيل الخروج وتغيير كلمة المرور
             const authModal = document.getElementById('authModal');
             document.getElementById('openAuthModalBtn').addEventListener('click', () => {
                 if (activeRole === 'admin') {
@@ -1915,7 +2053,7 @@
                 const hintEl = document.getElementById('teacherLoginHint');
                 const pinInput = document.getElementById('teacherPinInput');
                 const submitBtn = document.getElementById('teacherLoginSubmitBtn');
-                if (currentSpaceId !== 'main' && !getCurrentTeacherWorkspace()) {
+                if (currentSpaceId !== 'main' && isWorkspaceLoaded && !getCurrentTeacherWorkspace()) {
                     hintEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-600 ml-1"></i>تنبيه: رابط هذه المساحة غير صالح أو تم حذفه.`;
                     pinInput.disabled = true;
                     submitBtn.disabled = true;
@@ -1950,7 +2088,7 @@
                 document.getElementById('tabTeacherLogin').className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-umber-800 hover:bg-white/60 cursor-pointer transition-all';
             });
 
-            document.getElementById('teacherLoginForm').addEventListener('submit', function(e) {
+            document.getElementById('teacherLoginForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 const enteredPin = document.getElementById('teacherPinInput').value.trim();
 
@@ -1967,7 +2105,15 @@
                     return;
                 }
 
-                const ws = getCurrentTeacherWorkspace();
+                let ws = getCurrentTeacherWorkspace();
+                if (!ws && db && fbFsMod) {
+                    const snap = await fbFsMod.getDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', currentSpaceId));
+                    if (snap.exists()) {
+                        ws = { id: snap.id, ...snap.data() };
+                        cloudCurrentTeacherWorkspace = ws;
+                    }
+                }
+
                 if (!ws) {
                     showToast('عذراً، هذا الرابط غير مسجل أو تم حذفه.', 'error');
                     return;
@@ -2008,7 +2154,6 @@
                 showToast('تم الخروج من لوحة إشراف المعلمة.', 'info');
             });
 
-            // تغيير كلمة مرور المسؤولة العامة
             document.getElementById('openChangeAdminPassBtn').addEventListener('click', () => {
                 const m = document.getElementById('changeAdminPassModal');
                 m.classList.remove('hidden');
@@ -2021,33 +2166,38 @@
                 m.classList.remove('flex');
             });
 
-            document.getElementById('changeAdminPassForm').addEventListener('submit', function(e) {
+            document.getElementById('changeAdminPassForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
-                if (activeRole !== 'admin') return;
+                if (activeRole !== 'admin' || !db || !fbFsMod) return;
                 const newPass = document.getElementById('newAdminPassInput').value.trim();
                 if (newPass.length < 4) {
                     showToast('يجب أن تكون كلمة المرور ٤ أحرف على الأقل.', 'error');
                     return;
                 }
-                localStorage.setItem(STORAGE_KEYS.ADMIN_PASSWORD, newPass);
-                this.reset();
-                document.getElementById('changeAdminPassModal').classList.add('hidden');
-                document.getElementById('changeAdminPassModal').classList.remove('flex');
-                showToast('تم تحديث كلمة مرور المسؤولة العامة بنجاح!');
+                try {
+                    await fbFsMod.setDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'global'), {
+                        adminPassword: newPass
+                    }, { merge: true });
+                    this.reset();
+                    document.getElementById('changeAdminPassModal').classList.add('hidden');
+                    document.getElementById('changeAdminPassModal').classList.remove('flex');
+                    showToast('تم تحديث كلمة مرور المسؤولة العامة في السحابة بنجاح!');
+                } catch (err) {
+                    showToast('تعذر تحديث كلمة المرور.', 'error');
+                }
             });
 
-            // إغلاق النوافذ الثانوية
             document.getElementById('closeEditTeacherModalBtn').addEventListener('click', () => {
                 document.getElementById('editTeacherModal').classList.add('hidden');
                 document.getElementById('editTeacherModal').classList.remove('flex');
             });
 
             document.getElementById('closeInspectSpaceModalBtn').addEventListener('click', () => {
+                if (unsubscribeInspect) { unsubscribeInspect(); unsubscribeInspect = null; }
                 document.getElementById('adminInspectSpaceModal').classList.add('hidden');
                 document.getElementById('adminInspectSpaceModal').classList.remove('flex');
             });
 
-            // نافذة مشاركة الرابط
             const shareModal = document.getElementById('shareModal');
             document.getElementById('shareSiteBtn').addEventListener('click', () => {
                 document.getElementById('shareUrlInput').value = buildTeacherSpaceUrl(currentSpaceId);
@@ -2064,7 +2214,6 @@
                 copyToClipboardFallback(document.getElementById('shareUrlInput').value);
             });
 
-            // 9. قسم إرفاق الوسائط وإرسال الرسائل في الحائط التفاعلي
             const messageText = document.getElementById('messageText');
             const charCounter = document.getElementById('charCounter');
             messageText.addEventListener('input', () => {
@@ -2072,13 +2221,18 @@
             });
 
             const mediaConfig = {
-                image: { input: document.getElementById('imageInput'), maxBytes: 4 * 1024 * 1024, label: 'الصورة' },
-                audio: { input: document.getElementById('audioInput'), maxBytes: 4 * 1024 * 1024, label: 'الملف الصوتي' },
-                video: { input: document.getElementById('videoInput'), maxBytes: 6 * 1024 * 1024, label: 'مقطع الفيديو' }
+                image: { input: document.getElementById('imageInput'), maxBytes: 5 * 1024 * 1024, label: 'الصورة' },
+                audio: { input: document.getElementById('audioInput'), maxBytes: 15 * 1024 * 1024, label: 'الملف الصوتي' },
+                video: { input: document.getElementById('videoInput'), maxBytes: 50 * 1024 * 1024, label: 'مقطع الفيديو' }
             };
 
+            let activePreviewUrl = null;
             function clearPendingMedia() {
                 pendingMedia = null;
+                if (activePreviewUrl) {
+                    URL.revokeObjectURL(activePreviewUrl);
+                    activePreviewUrl = null;
+                }
                 Object.values(mediaConfig).forEach(cfg => { cfg.input.value = ''; });
                 document.getElementById('mediaPreviewContainer').classList.add('hidden');
                 document.getElementById('mediaPreviewContent').innerHTML = '';
@@ -2097,6 +2251,20 @@
                         return;
                     }
 
+                    if (activePreviewUrl) URL.revokeObjectURL(activePreviewUrl);
+                    activePreviewUrl = URL.createObjectURL(file);
+
+                    document.getElementById('mediaFileName').textContent = file.name;
+                    const previewBox = document.getElementById('mediaPreviewContent');
+                    if (type === 'image') {
+                        previewBox.innerHTML = `<img src="${activePreviewUrl}" alt="معاينة" class="max-h-44 rounded-xl object-contain">`;
+                    } else if (type === 'audio') {
+                        previewBox.innerHTML = `<audio controls src="${activePreviewUrl}" class="w-full max-w-md"></audio>`;
+                    } else if (type === 'video') {
+                        previewBox.innerHTML = `<video controls playsinline preload="metadata" src="${activePreviewUrl}" class="max-h-48 rounded-xl"></video>`;
+                    }
+                    document.getElementById('mediaPreviewContainer').classList.remove('hidden');
+
                     const reader = new FileReader();
                     reader.onload = function(ev) {
                         pendingMedia = {
@@ -2104,25 +2272,15 @@
                             data: ev.target.result,
                             name: file.name
                         };
-                        document.getElementById('mediaFileName').textContent = file.name;
-                        const previewBox = document.getElementById('mediaPreviewContent');
-                        if (type === 'image') {
-                            previewBox.innerHTML = `<img src="${ev.target.result}" alt="معاينة" class="max-h-44 rounded-xl object-contain">`;
-                        } else if (type === 'audio') {
-                            previewBox.innerHTML = `<audio controls src="${ev.target.result}" class="w-full max-w-md"></audio>`;
-                        } else if (type === 'video') {
-                            previewBox.innerHTML = `<video controls src="${ev.target.result}" class="max-h-48 rounded-xl"></video>`;
-                        }
-                        document.getElementById('mediaPreviewContainer').classList.remove('hidden');
                     };
                     reader.readAsDataURL(file);
                 });
             });
 
-            document.getElementById('messageForm').addEventListener('submit', function(e) {
+            document.getElementById('messageForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
 
-                if (currentSpaceId !== 'main' && !getCurrentTeacherWorkspace()) {
+                if (currentSpaceId !== 'main' && isWorkspaceLoaded && !getCurrentTeacherWorkspace()) {
                     showToast('عذراً، رابط هذه المساحة غير موجود أو تم حذفه', 'error');
                     return;
                 }
@@ -2146,31 +2304,49 @@
                     return;
                 }
 
-                const newMsg = {
-                    id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    name,
-                    role,
-                    grade,
-                    text,
-                    mediaType: pendingMedia ? pendingMedia.type : 'none',
-                    mediaData: pendingMedia ? pendingMedia.data : '',
-                    mediaName: pendingMedia ? pendingMedia.name : '',
-                    likes: 0,
-                    timestamp: new Date().toLocaleDateString('ar-SA', { day: 'numeric', month: 'long' })
-                };
+                const user = await ensureActiveUser();
+                if (!user || !db || !fbFsMod) {
+                    showToast('تعذر الاتصال بقاعدة البيانات، يرجى المحاولة مرة أخرى.', 'error');
+                    return;
+                }
 
-                const messages = getSpaceMessages();
-                messages.unshift(newMsg);
-                if (saveSpaceMessages(messages)) {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-70');
+
+                try {
+                    const mediaPayload = pendingMedia
+                        ? await saveMediaChunksIfNeeded(currentSpaceId, pendingMedia.data)
+                        : { mediaData: '', mediaChunkIds: [] };
+
+                    const msgsRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `messages_${currentSpaceId}`);
+                    await fbFsMod.addDoc(msgsRef, {
+                        name,
+                        role,
+                        grade,
+                        text,
+                        mediaType: pendingMedia ? pendingMedia.type : 'none',
+                        mediaData: mediaPayload.mediaData,
+                        mediaChunkIds: mediaPayload.mediaChunkIds,
+                        mediaName: pendingMedia ? pendingMedia.name : '',
+                        likes: 0,
+                        timestamp: new Date().toLocaleDateString('ar-SA', { day: 'numeric', month: 'long' }),
+                        createdAtMillis: Date.now()
+                    });
+
                     this.reset();
                     charCounter.textContent = '٠ / ٥٠٠ حرف';
                     clearPendingMedia();
-                    renderMessagesWall();
-                    showToast('تم نشر رسالتكِ على الحائط بنجاح!');
+                    showToast('تم نشر رسالتكِ على الحائط السحابي بنجاح!');
+                } catch (err) {
+                    console.error(err);
+                    showToast('حدث خطأ أثناء إرسال المشاركة.', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-70');
                 }
             });
 
-            // 10. عرض وتصفية بطاقات المشاركات (مع صلاحيات الحذف والتحميل للمعلمة والمسؤولة فقط)
             document.getElementById('wallFilterBtns').addEventListener('click', function(e) {
                 const btn = e.target.closest('button[data-filter]');
                 if (!btn) return;
@@ -2209,100 +2385,120 @@
 
                 emptyState.classList.add('hidden');
                 const likedIds = getLikedIds();
+                grid.innerHTML = '';
 
-                grid.innerHTML = filtered.map(msg => {
+                filtered.forEach(msg => {
                     const isLiked = likedIds.includes(msg.id);
+                    const hasChunks = Array.isArray(msg.mediaChunkIds) && msg.mediaChunkIds.length > 0;
+                    const hasMedia = msg.mediaType !== 'none' && (msg.mediaData || hasChunks);
+
                     let mediaHTML = '';
-                    if (msg.mediaType === 'image' && msg.mediaData) {
-                        mediaHTML = `<div class="mt-3 rounded-2xl overflow-hidden border border-umber-200 bg-cream-50"><img src="${msg.mediaData}" alt="مشاركة مصورة" class="w-full max-h-72 object-contain mx-auto"></div>`;
-                    } else if (msg.mediaType === 'audio' && msg.mediaData) {
-                        mediaHTML = `<div class="mt-3 p-3 rounded-2xl bg-cream-100 border border-umber-200"><audio controls src="${msg.mediaData}" class="w-full"></audio></div>`;
-                    } else if (msg.mediaType === 'video' && msg.mediaData) {
-                        mediaHTML = `<div class="mt-3 rounded-2xl overflow-hidden border border-umber-200 bg-black"><video controls src="${msg.mediaData}" class="w-full max-h-72 mx-auto"></video></div>`;
+                    if (msg.mediaType === 'image' && hasMedia) {
+                        mediaHTML = `<div class="mt-3 rounded-2xl overflow-hidden border border-umber-200 bg-cream-50"><img src="${msg.mediaData || ''}" data-chunked-el="1" alt="مشاركة مصورة" class="w-full max-h-72 object-contain mx-auto"></div>`;
+                    } else if (msg.mediaType === 'audio' && hasMedia) {
+                        mediaHTML = `<div class="mt-3 p-3 rounded-2xl bg-cream-100 border border-umber-200"><audio controls src="${msg.mediaData || ''}" data-chunked-el="1" class="w-full"></audio></div>`;
+                    } else if (msg.mediaType === 'video' && hasMedia) {
+                        mediaHTML = `<div class="mt-3 rounded-2xl overflow-hidden border border-umber-200 bg-black"><video controls playsinline preload="metadata" src="${msg.mediaData || ''}" data-chunked-el="1" class="w-full max-h-72 mx-auto"></video></div>`;
                     }
 
-                    const downloadBtnHTML = (canManageSpace && msg.mediaType !== 'none' && msg.mediaData)
-                        ? `<a href="${msg.mediaData}" download="${escapeHTML(msg.mediaName || 'media_file')}" title="تحميل المرفق" class="w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center transition-colors"><i class="fa-solid fa-download text-xs"></i></a>`
+                    const downloadBtnHTML = (canManageSpace && hasMedia)
+                        ? `<a href="${msg.mediaData || '#'}" data-chunked-dl="1" download="${escapeHTML(msg.mediaName || 'media_file')}" title="تحميل المرفق" class="w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center transition-colors"><i class="fa-solid fa-download text-xs"></i></a>`
                         : '';
 
-                    const deleteBtnHTML = canManageSpace
+                    const deleteBtnHTML = (canManageSpace && !msg.id.startsWith('msg_welcome_'))
                         ? `<button type="button" data-delete-msg="${msg.id}" title="حذف المشاركة" class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition-colors cursor-pointer"><i class="fa-solid fa-trash-can text-xs"></i></button>`
                         : '';
 
-                    return `
-                        <article class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-umber-200/80 hover:border-gold-400 transition-all flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-start justify-between gap-2 mb-3">
-                                    <div class="flex items-center gap-2.5">
-                                        <div class="w-10 h-10 rounded-2xl bg-umber-900 text-gold-300 font-bold flex items-center justify-center text-base shrink-0">
-                                            ${escapeHTML(msg.name.charAt(0))}
-                                        </div>
-                                        <div>
-                                            <h4 class="font-bold text-umber-950 text-sm sm:text-base">${escapeHTML(msg.name)}</h4>
-                                            <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-umber-600">
-                                                <span class="px-2 py-0.5 rounded-full bg-umber-100 text-umber-800 font-bold">${escapeHTML(msg.role)}</span>
-                                                ${msg.grade ? `<span>• ${escapeHTML(msg.grade)}</span>` : ''}
-                                            </div>
-                                        </div>
+                    const article = document.createElement('article');
+                    article.className = 'bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-umber-200/80 hover:border-gold-400 transition-all flex flex-col justify-between';
+                    article.innerHTML = `
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-2xl bg-umber-900 text-gold-300 font-bold flex items-center justify-center text-base shrink-0">
+                                        ${escapeHTML(msg.name.charAt(0))}
                                     </div>
-                                    <div class="flex items-center gap-1.5">
-                                        ${downloadBtnHTML}
-                                        ${deleteBtnHTML}
+                                    <div>
+                                        <h4 class="font-bold text-umber-950 text-sm sm:text-base">${escapeHTML(msg.name)}</h4>
+                                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-umber-600">
+                                            <span class="px-2 py-0.5 rounded-full bg-umber-100 text-umber-800 font-bold">${escapeHTML(msg.role)}</span>
+                                            ${msg.grade ? `<span>• ${escapeHTML(msg.grade)}</span>` : ''}
+                                        </div>
                                     </div>
                                 </div>
-
-                                <p class="font-serif text-base sm:text-lg text-umber-900 leading-relaxed whitespace-pre-line">${escapeHTML(msg.text)}</p>
-                                ${mediaHTML}
+                                <div class="flex items-center gap-1.5">
+                                    ${downloadBtnHTML}
+                                    ${deleteBtnHTML}
+                                </div>
                             </div>
 
-                            <div class="mt-4 pt-3 border-t border-umber-100 flex items-center justify-between text-xs text-umber-500">
-                                <span><i class="fa-regular fa-calendar ml-1"></i>${escapeHTML(msg.timestamp || '١٨ ديسمبر')}</span>
-                                <button type="button" data-like-msg="${msg.id}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${isLiked ? 'bg-rose-100 text-rose-700 font-bold' : 'bg-cream-100 hover:bg-rose-50 text-umber-700'} transition-all cursor-pointer">
-                                    <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart text-rose-600"></i>
-                                    <span>${msg.likes || 0}</span>
-                                </button>
-                            </div>
-                        </article>
+                            <p class="font-serif text-base sm:text-lg text-umber-900 leading-relaxed whitespace-pre-line">${escapeHTML(msg.text)}</p>
+                            ${mediaHTML}
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-umber-100 flex items-center justify-between text-xs text-umber-500">
+                            <span><i class="fa-regular fa-calendar ml-1"></i>${escapeHTML(msg.timestamp || '١٨ ديسمبر')}</span>
+                            <button type="button" data-like-msg="${msg.id}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${isLiked ? 'bg-rose-100 text-rose-700 font-bold' : 'bg-cream-100 hover:bg-rose-50 text-umber-700'} transition-all cursor-pointer">
+                                <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart text-rose-600"></i>
+                                <span>${msg.likes || 0}</span>
+                            </button>
+                        </div>
                     `;
-                }).join('');
+
+                    if (hasChunks) {
+                        const mediaEl = article.querySelector('[data-chunked-el]');
+                        const dlAnchor = article.querySelector('[data-chunked-dl]');
+                        loadChunkedMediaForElement(currentSpaceId, msg.mediaChunkIds, mediaEl, dlAnchor);
+                    }
+
+                    grid.appendChild(article);
+                });
             }
 
-            document.getElementById('messagesGrid').addEventListener('click', function(e) {
+            document.getElementById('messagesGrid').addEventListener('click', async function(e) {
                 const likeBtn = e.target.closest('button[data-like-msg]');
                 if (likeBtn) {
                     const msgId = likeBtn.dataset.likeMsg;
+                    if (msgId.startsWith('msg_welcome_') || !db || !fbFsMod) return;
+
                     const likedIds = getLikedIds();
                     const msgs = getSpaceMessages();
-                    const idx = msgs.findIndex(m => m.id === msgId);
-                    if (idx === -1) return;
+                    const item = msgs.find(m => m.id === msgId);
+                    if (!item) return;
 
-                    if (likedIds.includes(msgId)) {
-                        msgs[idx].likes = Math.max(0, (msgs[idx].likes || 1) - 1);
+                    const isAlreadyLiked = likedIds.includes(msgId);
+                    const nextLikes = isAlreadyLiked ? Math.max(0, (item.likes || 1) - 1) : (item.likes || 0) + 1;
+                    if (isAlreadyLiked) {
                         safeSetJSON(STORAGE_KEYS.LIKED_MESSAGES, likedIds.filter(id => id !== msgId));
                     } else {
-                        msgs[idx].likes = (msgs[idx].likes || 0) + 1;
                         likedIds.push(msgId);
                         safeSetJSON(STORAGE_KEYS.LIKED_MESSAGES, likedIds);
                     }
-                    saveSpaceMessages(msgs);
-                    renderMessagesWall();
+
+                    try {
+                        await fbFsMod.updateDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', `messages_${currentSpaceId}`, msgId), {
+                            likes: nextLikes
+                        });
+                    } catch (err) {
+                        console.error(err);
+                    }
                     return;
                 }
 
                 const delBtn = e.target.closest('button[data-delete-msg]');
                 const session = getAuthSession();
                 const canDeleteInSpace = (activeRole === 'admin') || (activeRole === 'teacher' && session.spaceId === currentSpaceId);
-                if (delBtn && canDeleteInSpace) {
+                if (delBtn && canDeleteInSpace && db && fbFsMod) {
                     const msgId = delBtn.dataset.deleteMsg;
-                    const updated = getSpaceMessages().filter(m => m.id !== msgId);
-                    saveSpaceMessages(updated);
-                    renderMessagesWall();
-                    if (activeRole === 'admin') renderTeachersListForAdmin();
-                    showToast('تم حذف المشاركة نهائياً.', 'info');
+                    try {
+                        await fbFsMod.deleteDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', `messages_${currentSpaceId}`, msgId));
+                        showToast('تم حذف المشاركة من السحابة نهائياً.', 'info');
+                    } catch (err) {
+                        showToast('تعذر حذف المشاركة.', 'error');
+                    }
                 }
             });
 
-            // 11. تفاعل فقرة «هل تعلم؟»
             document.getElementById('highlightRandomFactBtn').addEventListener('click', () => {
                 const cards = document.querySelectorAll('.fact-card');
                 cards.forEach(c => c.classList.remove('ring-2', 'ring-gold-400', 'bg-umber-800'));
@@ -2313,7 +2509,6 @@
                 }
             });
 
-            // 12. الاختبار التفاعلي عن اللغة العربية
             const quizData = [
                 {
                     q: 'لماذا سُمّيت اللغة العربية بـ «لغة الضاد»؟',
@@ -2429,7 +2624,6 @@
                 renderQuizQuestion();
             });
 
-            // 13. حركة الظهور الناعم للأقسام عند التمرير
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -2440,10 +2634,9 @@
 
             document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
 
-            // 14. التشغيل الأولي للتطبيق
-            syncEmbeddedWorkspaceIfNeeded();
             renderQuizQuestion();
             applyRolePermissions();
+            initCloudSync();
         });
     </script>
 </body>
