@@ -251,10 +251,10 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-base font-bold text-gold-300 flex items-center gap-2">
                         <i class="fa-solid fa-sliders"></i>
-                        <span id="customizationSectionTitle">تخصيص الشعار والأسماء والمسمّيات (للصفحة الرئيسية)</span>
+                        <span id="customizationSectionTitle">تخصيص الشعار والأسماء والمسمّيات (للرابط المفتوح حالياً)</span>
                     </h3>
                     <span class="text-[11px] px-2.5 py-1 rounded-full bg-umber-950 text-gold-200 border border-gold-500/30">
-                        اتركي أي حقل فارغاً لإخفائه تلقائياً دون ترك فراغ
+                        مستقل لكل رابط • اتركي أي حقل فارغاً لإخفائه تلقائياً
                     </span>
                 </div>
 
@@ -266,8 +266,8 @@
                             <i id="adminLogoPlaceholderIcon" class="fa-solid fa-image text-gold-400/60 text-xl"></i>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-gold-200">شعار المدرسة أو الجهة (اختياري - محمي للمسؤولة فقط)</label>
-                            <p class="text-[11px] text-umber-300 mt-0.5">يُضغط الشعار تلقائياً ليظهر بأعلى الواجهة بدقة عالية ولا تستطيع المعلمات تغييره</p>
+                            <label id="adminLogoSectionLabel" class="block text-xs font-bold text-gold-200">شعار المدرسة أو الجهة لهذا الرابط فقط (اختياري - محمي للمسؤولة فقط)</label>
+                            <p class="text-[11px] text-umber-300 mt-0.5">يظهر في هذا الرابط وحده فقط ولا يؤثر على بقية الروابط ولا تستطيع المعلمات تغييره</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
@@ -347,6 +347,31 @@
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-bold text-umber-200 mb-1">رمز دخول المعلمة السري (خاص بها فقط) *</label>
                         <input type="text" id="newTeacherPin" required minlength="4" placeholder="مثال: 4829" class="w-full px-3.5 py-2.5 rounded-xl bg-umber-950 border border-umber-700 text-gold-300 font-mono text-sm focus:border-gold-400 focus:outline-none">
+                    </div>
+
+                    <!-- رفع شعار خاص برابط هذه المعلمة أثناء الإنشاء -->
+                    <div class="sm:col-span-2 bg-umber-950/70 p-3.5 rounded-2xl border border-umber-700 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-umber-900 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
+                                <img id="newTeacherLogoPreview" src="" alt="معاينة شعار المعلمة" class="hidden w-full h-full object-contain">
+                                <i id="newTeacherLogoPlaceholderIcon" class="fa-solid fa-image text-gold-400/60 text-lg"></i>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gold-200">شعار خاص برابط هذه المعلمة فقط (اختياري)</label>
+                                <p class="text-[11px] text-umber-300 mt-0.5">يظهر في رابطها هي وحدها ولا يظهر عند غيرها</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <label for="newTeacherLogoInput" class="px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-umber-950 text-xs font-bold cursor-pointer transition-all">
+                                <i class="fa-solid fa-upload ml-1"></i>
+                                <span>رفع شعار</span>
+                                <input type="file" id="newTeacherLogoInput" accept="image/*" class="hidden">
+                            </label>
+                            <button type="button" id="removeNewTeacherLogoBtn" class="hidden px-3 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold cursor-pointer">
+                                <i class="fa-solid fa-trash-can ml-1"></i>
+                                <span>إزالة</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <button type="submit" id="createTeacherBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-umber-950 font-bold text-sm shadow-lg cursor-pointer transition-all">
@@ -986,7 +1011,7 @@
     <!-- نافذة تعديل بيانات معلمة -->
     <!-- ========================================================= -->
     <div id="editTeacherModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-umber-950 text-cream-50 rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-gold-400 relative space-y-4">
+        <div class="bg-umber-950 text-cream-50 rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-gold-400 relative space-y-4 max-h-[90vh] overflow-y-auto">
             <button type="button" id="closeEditTeacherModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-umber-800 hover:bg-umber-700 text-cream-50 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -1016,6 +1041,27 @@
                     <label class="block text-xs font-bold text-umber-200 mb-1">الرمز السري للمعلمة *</label>
                     <input type="text" id="editTeacherPin" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-umber-900 border border-umber-700 text-gold-300 font-mono text-sm focus:border-gold-400 focus:outline-none">
                 </div>
+
+                <!-- شعار خاص برابط هذه المعلمة -->
+                <div class="bg-umber-900/90 p-3 rounded-xl border border-umber-700 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-11 h-11 rounded-lg bg-umber-950 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
+                            <img id="editTeacherLogoPreview" src="" alt="شعار المعلمة" class="hidden w-full h-full object-contain">
+                            <i id="editTeacherLogoPlaceholderIcon" class="fa-solid fa-image text-gold-400/60"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gold-200">شعار رابط المعلمة (اختياري)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <label for="editTeacherLogoInput" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-umber-950 text-xs font-bold cursor-pointer">
+                            <span>رفع</span>
+                            <input type="file" id="editTeacherLogoInput" accept="image/*" class="hidden">
+                        </label>
+                        <button type="button" id="removeEditTeacherLogoBtn" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold cursor-pointer">
+                            إزالة
+                        </button>
+                    </div>
+                </div>
+
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-umber-950 font-bold text-sm cursor-pointer">
                         حفظ التعديلات
@@ -1174,6 +1220,8 @@
             let currentFilter = 'all';
             let pendingMedia = null;
             let pendingAdminLogoDataUrl = '';
+            let pendingNewTeacherLogoDataUrl = '';
+            let pendingEditTeacherLogoDataUrl = '';
 
             function safeGetJSON(key, fallback) {
                 try {
@@ -1506,10 +1554,13 @@
                 const globalSettings = getGlobalSettings();
                 const teacherWs = getCurrentTeacherWorkspace();
 
+                // الشعار مستقل لكل رابط: يظهر فقط في الرابط الذي تم رفع شعار له
+                const activeLogoUrl = teacherWs ? (teacherWs.logoDataUrl || '') : (globalSettings.logoDataUrl || '');
+
                 const logoContainer = document.getElementById('schoolLogoContainer');
                 const logoImg = document.getElementById('displaySchoolLogo');
-                if (globalSettings.logoDataUrl) {
-                    logoImg.src = globalSettings.logoDataUrl;
+                if (activeLogoUrl) {
+                    logoImg.src = activeLogoUrl;
                     logoContainer.classList.remove('hidden');
                     logoContainer.classList.add('flex');
                 } else {
@@ -1623,23 +1674,10 @@
                 }
             }
 
-            function populateAdminCustomizationForm() {
-                const s = getGlobalSettings();
-                document.getElementById('customSchoolName').value = s.schoolName || '';
-                document.getElementById('customPrincipalName').value = s.principalName || '';
-                document.getElementById('customRoleLabel').value = s.roleLabel || '';
-                document.getElementById('customTeacherName').value = s.teacherName || '';
-                document.getElementById('customIsOpen').checked = (s.isOpen !== false);
-
-                pendingAdminLogoDataUrl = s.logoDataUrl || '';
-                updateAdminLogoPreviewUI(pendingAdminLogoDataUrl);
-            }
-
             function updateAdminLogoPreviewUI(dataUrl) {
                 const img = document.getElementById('adminLogoPreview');
                 const icon = document.getElementById('adminLogoPlaceholderIcon');
                 const removeBtn = document.getElementById('removeAdminLogoBtn');
-
                 if (dataUrl) {
                     img.src = dataUrl;
                     img.classList.remove('hidden');
@@ -1653,10 +1691,42 @@
                 }
             }
 
-            document.getElementById('adminLogoInput').addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                if (!file.type.startsWith('image/')) {
+            function updateNewTeacherLogoPreviewUI(dataUrl) {
+                const img = document.getElementById('newTeacherLogoPreview');
+                const icon = document.getElementById('newTeacherLogoPlaceholderIcon');
+                const removeBtn = document.getElementById('removeNewTeacherLogoBtn');
+                if (dataUrl) {
+                    img.src = dataUrl;
+                    img.classList.remove('hidden');
+                    icon.classList.add('hidden');
+                    removeBtn.classList.remove('hidden');
+                } else {
+                    img.src = '';
+                    img.classList.add('hidden');
+                    icon.classList.remove('hidden');
+                    removeBtn.classList.add('hidden');
+                }
+            }
+
+            function updateEditTeacherLogoPreviewUI(dataUrl) {
+                const img = document.getElementById('editTeacherLogoPreview');
+                const icon = document.getElementById('editTeacherLogoPlaceholderIcon');
+                const removeBtn = document.getElementById('removeEditTeacherLogoBtn');
+                if (dataUrl) {
+                    img.src = dataUrl;
+                    img.classList.remove('hidden');
+                    icon.classList.add('hidden');
+                    removeBtn.classList.remove('hidden');
+                } else {
+                    img.src = '';
+                    img.classList.add('hidden');
+                    icon.classList.remove('hidden');
+                    removeBtn.classList.add('hidden');
+                }
+            }
+
+            function compressLogoFile(file, callback) {
+                if (!file || !file.type.startsWith('image/')) {
                     showToast('يرجى اختيار ملف صورة صالح للشعار.', 'error');
                     return;
                 }
@@ -1681,13 +1751,52 @@
                         canvas.height = h;
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0, w, h);
-                        pendingAdminLogoDataUrl = canvas.toDataURL('image/png', 0.9);
-                        updateAdminLogoPreviewUI(pendingAdminLogoDataUrl);
-                        showToast('تم تجهيز الشعار، اضغطي على حفظ التعديلات لاعتماده.', 'info');
+                        callback(canvas.toDataURL('image/png', 0.9));
                     };
                     img.src = ev.target.result;
                 };
                 reader.readAsDataURL(file);
+            }
+
+            function populateAdminCustomizationForm() {
+                const teacherWs = getCurrentTeacherWorkspace();
+                const titleEl = document.getElementById('customizationSectionTitle');
+                const logoLabelEl = document.getElementById('adminLogoSectionLabel');
+
+                if (teacherWs) {
+                    if (titleEl) titleEl.textContent = `تخصيص الشعار والأسماء (لرابط المعلمة: ${teacherWs.teacherName || 'المحددة'})`;
+                    if (logoLabelEl) logoLabelEl.textContent = `شعار خاص برابط (${teacherWs.teacherName || 'المعلمة'}) فقط - لن يظهر عند غيرها`;
+                    document.getElementById('customSchoolName').value = teacherWs.schoolName || '';
+                    document.getElementById('customPrincipalName').value = teacherWs.principalName || '';
+                    document.getElementById('customRoleLabel').value = teacherWs.roleLabel || '';
+                    document.getElementById('customTeacherName').value = teacherWs.teacherName || '';
+                    document.getElementById('customIsOpen').checked = (teacherWs.isOpen !== false);
+
+                    pendingAdminLogoDataUrl = teacherWs.logoDataUrl || '';
+                    updateAdminLogoPreviewUI(pendingAdminLogoDataUrl);
+                } else {
+                    if (titleEl) titleEl.textContent = 'تخصيص الشعار والأسماء والمسمّيات (للصفحة الرئيسية فقط)';
+                    if (logoLabelEl) logoLabelEl.textContent = 'شعار الصفحة الرئيسية فقط (اختياري - محمي للمسؤولة فقط)';
+                    const s = getGlobalSettings();
+                    document.getElementById('customSchoolName').value = s.schoolName || '';
+                    document.getElementById('customPrincipalName').value = s.principalName || '';
+                    document.getElementById('customRoleLabel').value = s.roleLabel || '';
+                    document.getElementById('customTeacherName').value = s.teacherName || '';
+                    document.getElementById('customIsOpen').checked = (s.isOpen !== false);
+
+                    pendingAdminLogoDataUrl = s.logoDataUrl || '';
+                    updateAdminLogoPreviewUI(pendingAdminLogoDataUrl);
+                }
+            }
+
+            document.getElementById('adminLogoInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                compressLogoFile(file, (dataUrl) => {
+                    pendingAdminLogoDataUrl = dataUrl;
+                    updateAdminLogoPreviewUI(pendingAdminLogoDataUrl);
+                    showToast('تم تجهيز الشعار، اضغطي على حفظ التعديلات لاعتماده.', 'info');
+                });
                 e.target.value = '';
             });
 
@@ -1695,6 +1804,37 @@
                 pendingAdminLogoDataUrl = '';
                 updateAdminLogoPreviewUI('');
                 showToast('تمت إزالة الشعار من المعاينة، اضغطي حفظ لاعتماد الإزالة.', 'info');
+            });
+
+            document.getElementById('newTeacherLogoInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                compressLogoFile(file, (dataUrl) => {
+                    pendingNewTeacherLogoDataUrl = dataUrl;
+                    updateNewTeacherLogoPreviewUI(pendingNewTeacherLogoDataUrl);
+                    showToast('تم تجهيز شعار المعلمة وسيُحفظ مع رابطها مباشرة.', 'info');
+                });
+                e.target.value = '';
+            });
+
+            document.getElementById('removeNewTeacherLogoBtn').addEventListener('click', () => {
+                pendingNewTeacherLogoDataUrl = '';
+                updateNewTeacherLogoPreviewUI('');
+            });
+
+            document.getElementById('editTeacherLogoInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                compressLogoFile(file, (dataUrl) => {
+                    pendingEditTeacherLogoDataUrl = dataUrl;
+                    updateEditTeacherLogoPreviewUI(pendingEditTeacherLogoDataUrl);
+                });
+                e.target.value = '';
+            });
+
+            document.getElementById('removeEditTeacherLogoBtn').addEventListener('click', () => {
+                pendingEditTeacherLogoDataUrl = '';
+                updateEditTeacherLogoPreviewUI('');
             });
 
             document.getElementById('siteCustomizationForm').addEventListener('submit', async function(e) {
@@ -1711,7 +1851,6 @@
                 btn.disabled = true;
 
                 try {
-                    const globalRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'global');
                     const updated = {
                         schoolName: document.getElementById('customSchoolName').value.trim(),
                         principalName: document.getElementById('customPrincipalName').value.trim(),
@@ -1721,8 +1860,16 @@
                         logoDataUrl: pendingAdminLogoDataUrl,
                         updatedAtMillis: Date.now()
                     };
-                    await fbFsMod.setDoc(globalRef, updated, { merge: true });
-                    showToast('تم حفظ الشعار والإعدادات العامة في السحابة بنجاح!');
+
+                    if (currentSpaceId !== 'main') {
+                        const wsRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', currentSpaceId);
+                        await fbFsMod.setDoc(wsRef, updated, { merge: true });
+                        showToast('تم حفظ الشعار الخاص برابط هذه المعلمة في السحابة بنجاح!');
+                    } else {
+                        const globalRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'config', 'global');
+                        await fbFsMod.setDoc(globalRef, updated, { merge: true });
+                        showToast('تم حفظ شعار وإعدادات الصفحة الرئيسية في السحابة بنجاح!');
+                    }
                 } catch (err) {
                     console.error(err);
                     showToast('حدث خطأ أثناء حفظ الإعدادات.', 'error');
@@ -1769,12 +1916,15 @@
                         teacherName: teacherName,
                         principalName: document.getElementById('newPrincipalName').value.trim(),
                         pin: pin,
+                        logoDataUrl: pendingNewTeacherLogoDataUrl,
                         isOpen: true,
                         createdAt: new Date().toLocaleDateString('ar-SA'),
                         createdAtMillis: Date.now()
                     });
 
                     this.reset();
+                    pendingNewTeacherLogoDataUrl = '';
+                    updateNewTeacherLogoPreviewUI('');
                     document.getElementById('newRoleLabel').value = 'إشراف المعلمة';
                     const spaceUrl = buildTeacherSpaceUrl(newId);
                     copyToClipboardFallback(spaceUrl);
@@ -1859,6 +2009,8 @@
                     document.getElementById('editTeacherSchool').value = t.schoolName || '';
                     document.getElementById('editTeacherPrincipal').value = t.principalName || '';
                     document.getElementById('editTeacherPin').value = t.pin || '';
+                    pendingEditTeacherLogoDataUrl = t.logoDataUrl || '';
+                    updateEditTeacherLogoPreviewUI(pendingEditTeacherLogoDataUrl);
                     const modal = document.getElementById('editTeacherModal');
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
@@ -1887,11 +2039,12 @@
                         roleLabel: document.getElementById('editTeacherRoleLabel').value.trim(),
                         schoolName: document.getElementById('editTeacherSchool').value.trim(),
                         principalName: document.getElementById('editTeacherPrincipal').value.trim(),
-                        pin: document.getElementById('editTeacherPin').value.trim()
+                        pin: document.getElementById('editTeacherPin').value.trim(),
+                        logoDataUrl: pendingEditTeacherLogoDataUrl
                     });
                     document.getElementById('editTeacherModal').classList.add('hidden');
                     document.getElementById('editTeacherModal').classList.remove('flex');
-                    showToast('تم تحديث بيانات المعلمة في السحابة بنجاح!');
+                    showToast('تم تحديث بيانات المعلمة والشعار في السحابة بنجاح!');
                 } catch (err) {
                     showToast('حدث خطأ أثناء التحديث.', 'error');
                 }
