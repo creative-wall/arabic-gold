@@ -12,6 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <!-- تحميل أيقونات Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- تحميل مكتبة jsPDF لتوليد شهادات المشاركة بصيغة PDF مباشرة -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -388,6 +390,20 @@
                 </h3>
                 <div id="teachersList" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1">
                     <!-- يتم إدراج المعلمات هنا -->
+                </div>
+            </div>
+
+            <!-- 4. سجل الشهادات الإلكترونية الصادرة للمسؤولة العامة -->
+            <div class="bg-umber-900/90 p-5 rounded-2xl border border-gold-500/40 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base font-bold text-gold-300 flex items-center gap-2">
+                        <i class="fa-solid fa-certificate"></i>
+                        <span>سجل شهادات المشاركة الصادرة (<span id="issuedCertificatesCount">0</span>)</span>
+                    </h3>
+                    <span class="text-xs text-umber-300">يتم إصدار شهادة مستقلة برقم مرجعي فريد لكل مشاركة</span>
+                </div>
+                <div id="issuedCertificatesList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                    <!-- يتم إدراج الشهادات الصادرة هنا -->
                 </div>
             </div>
         </section>
@@ -1113,6 +1129,44 @@
     </div>
 
     <!-- ========================================================= -->
+    <!-- نافذة شهادة المشاركة الإلكترونية الفورية -->
+    <!-- ========================================================= -->
+    <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl border-2 border-gold-400 relative space-y-5 my-auto">
+            <button type="button" id="closeCertificateModalBtn" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-umber-100 hover:bg-umber-200 text-umber-800 flex items-center justify-center cursor-pointer transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-2 pt-1">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-300 mx-auto flex items-center justify-center text-2xl shadow-lg border border-gold-400/50">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-umber-950 leading-relaxed">
+                    شكرًا لمشاركتك، نعتز بمساهمتك في الاحتفاء بلغتنا العربية
+                </h3>
+                <p class="text-xs sm:text-sm text-umber-600">
+                    تم إصدار شهادة شكر وتقدير إلكترونية باسمكِ (مقاس A4 أفقي) وجاهزة للتحميل الفوري
+                </p>
+            </div>
+
+            <!-- معاينة حية للشهادة -->
+            <div class="rounded-2xl overflow-hidden border-2 border-umber-200 shadow-inner bg-umber-50 p-2 flex items-center justify-center">
+                <img id="certificatePreviewImage" src="" alt="معاينة شهادة الشكر والتقدير" class="w-full h-auto rounded-xl shadow-md">
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                <button type="button" id="downloadCertificatePdfBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-umber-900 via-umber-800 to-umber-900 hover:from-umber-800 hover:to-umber-700 text-gold-300 font-extrabold text-sm sm:text-base shadow-xl transition-all active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-file-pdf text-lg text-gold-400"></i>
+                    <span>تحميل شهادة المشاركة</span>
+                </button>
+                <button type="button" id="dismissCertificateBtn" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-umber-100 hover:bg-umber-200 text-umber-800 font-bold text-xs sm:text-sm cursor-pointer transition-colors">
+                    العودة إلى الحائط
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
     <!-- حاوية الإشعارات المنبثقة (Toast) -->
     <!-- ========================================================= -->
     <div id="toastContainer" class="fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -1214,7 +1268,10 @@
                 ? { id: currentSpaceId, ...legacyDecodedPayload }
                 : null;
             let cloudSpaceMessages = currentSpaceId === 'main' ? [...DEFAULT_MAIN_MESSAGES] : [];
+            let cloudCertificatesList = [];
             let isWorkspaceLoaded = (currentSpaceId === 'main' || Boolean(legacyDecodedPayload));
+            let isSubmittingContribution = false;
+            let latestGeneratedCertificate = null;
 
             let activeRole = 'guest';
             let currentFilter = 'all';
@@ -1499,6 +1556,15 @@
                     }
                     renderMessagesWall();
                 });
+
+                const certsRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', 'certificates');
+                fbFsMod.onSnapshot(certsRef, (snapshot) => {
+                    const certs = [];
+                    snapshot.forEach(d => certs.push({ id: d.id, ...d.data() }));
+                    certs.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                    cloudCertificatesList = certs;
+                    if (activeRole === 'admin') renderCertificatesListForAdmin();
+                });
             }
 
             function getAuthSession() {
@@ -1530,6 +1596,7 @@
                     authBtnLabel.textContent = 'لوحة المسؤولة';
                     populateAdminCustomizationForm();
                     renderTeachersListForAdmin();
+                    renderCertificatesListForAdmin();
                 } else if (session.role === 'teacher' && session.spaceId === currentSpaceId) {
                     activeRole = 'teacher';
                     teacherControlBar.classList.remove('hidden');
@@ -2367,6 +2434,352 @@
                 copyToClipboardFallback(document.getElementById('shareUrlInput').value);
             });
 
+            // =========================================================
+            // نظام توليد شهادة المشاركة الإلكترونية الرسمية (A4 أفقي PDF)
+            // =========================================================
+            function loadOptionalImage(src) {
+                return new Promise((resolve) => {
+                    if (!src) { resolve(null); return; }
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous';
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(null);
+                    img.src = src;
+                });
+            }
+
+            function drawWrappedCanvasText(ctx, text, x, startY, maxWidth, lineHeight) {
+                const words = String(text || '').split(/\s+/);
+                let line = '';
+                let y = startY;
+                for (let n = 0; n < words.length; n++) {
+                    const testLine = line ? (line + ' ' + words[n]) : words[n];
+                    const metrics = ctx.measureText(testLine);
+                    if (metrics.width > maxWidth && n > 0) {
+                        ctx.fillText(line, x, y);
+                        line = words[n];
+                        y += lineHeight;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (line) {
+                    ctx.fillText(line, x, y);
+                    y += lineHeight;
+                }
+                return y;
+            }
+
+            async function renderCertificateCanvasImage(certInfo) {
+                if (document.fonts && document.fonts.ready) {
+                    try { await document.fonts.ready; } catch (e) {}
+                }
+
+                // مقاس A4 أفقي عالي الدقة (297mm x 210mm بنسبة 1.414)
+                const W = 2480;
+                const H = 1754;
+                const canvas = document.createElement('canvas');
+                canvas.width = W;
+                canvas.height = H;
+                const ctx = canvas.getContext('2d');
+
+                // 1. خلفية عاجية فاخرة بتدرج ناعم
+                const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                bgGrad.addColorStop(0, '#f8fbff');
+                bgGrad.addColorStop(0.5, '#ffffff');
+                bgGrad.addColorStop(1, '#eef5ff');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, W, H);
+
+                // 2. زخارف هندسية خفيفة في الخلفية
+                ctx.save();
+                ctx.strokeStyle = 'rgba(14, 165, 233, 0.06)';
+                ctx.lineWidth = 2;
+                for (let gx = 120; gx < W; gx += 160) {
+                    for (let gy = 120; gy < H; gy += 160) {
+                        ctx.beginPath();
+                        ctx.moveTo(gx, gy - 45);
+                        ctx.lineTo(gx + 45, gy);
+                        ctx.lineTo(gx, gy + 45);
+                        ctx.lineTo(gx - 45, gy);
+                        ctx.closePath();
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+
+                // 3. شريط جانبي ملكي كحلي وذهبي سماوي
+                const sideGrad = ctx.createLinearGradient(0, 0, 0, H);
+                sideGrad.addColorStop(0, '#051536');
+                sideGrad.addColorStop(0.5, '#0b245e');
+                sideGrad.addColorStop(1, '#051536');
+                ctx.fillStyle = sideGrad;
+                ctx.fillRect(0, 0, 74, H);
+                ctx.fillRect(W - 74, 0, 74, H);
+
+                ctx.fillStyle = '#0ea5e9';
+                ctx.fillRect(74, 0, 12, H);
+                ctx.fillRect(W - 86, 0, 12, H);
+
+                // 4. الإطار الداخلي المزدوج
+                ctx.strokeStyle = '#0b245e';
+                ctx.lineWidth = 6;
+                ctx.strokeRect(125, 88, W - 250, H - 176);
+
+                ctx.strokeStyle = '#0ea5e9';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(145, 108, W - 290, H - 216);
+
+                // زخارف الزوايا
+                const corners = [
+                    [145, 108], [W - 145, 108],
+                    [145, H - 108], [W - 145, H - 108]
+                ];
+                ctx.fillStyle = '#0b245e';
+                corners.forEach(([cx, cy]) => {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#0b245e';
+                });
+
+                ctx.direction = 'rtl';
+                ctx.textAlign = 'center';
+
+                // 5. شعار الفعالية والمدرسة في أعلى الشهادة
+                const logoImg = await loadOptionalImage(certInfo.logoDataUrl);
+                let currentY = 185;
+                if (logoImg) {
+                    const maxLogoH = 145;
+                    const ratio = Math.min(260 / logoImg.width, maxLogoH / logoImg.height);
+                    const lw = logoImg.width * ratio;
+                    const lh = logoImg.height * ratio;
+                    ctx.drawImage(logoImg, (W - lw) / 2, currentY - 35, lw, lh);
+                    currentY += lh + 25;
+                } else {
+                    // رسم شعار الفعالية الرسمي (شارة عربية ذهبية سماوية أنيقة)
+                    const badgeY = currentY + 35;
+                    ctx.save();
+                    ctx.fillStyle = '#0b245e';
+                    ctx.beginPath();
+                    ctx.arc(W / 2, badgeY, 64, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.lineWidth = 5;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#7dd3fc';
+                    ctx.font = 'bold 58px "Aref Ruqaa", "Amiri", serif';
+                    ctx.fillText('ض', W / 2, badgeY + 20);
+                    ctx.restore();
+                    currentY += 145;
+                }
+
+                // اسم المدرسة أو الجهة إن وجد
+                if (certInfo.schoolName) {
+                    ctx.fillStyle = '#12378f';
+                    ctx.font = 'bold 34px "Tajawal", sans-serif';
+                    ctx.fillText(certInfo.schoolName, W / 2, currentY);
+                    currentY += 54;
+                }
+
+                // شارة عنوان الفعالية
+                ctx.fillStyle = '#0284c7';
+                ctx.font = 'bold 34px "Tajawal", sans-serif';
+                ctx.fillText('❖  مبادرة: رسالة إلى لغتي العربية  •  اليوم العالمي للغة العربية  ❖', W / 2, currentY);
+                currentY += 110;
+
+                // 6. العنوان الرئيسي: شهادة شكر وتقدير
+                ctx.fillStyle = '#051536';
+                ctx.font = 'bold 96px "Aref Ruqaa", "Amiri", serif';
+                ctx.fillText('شهادة شكر وتقدير', W / 2, currentY);
+                currentY += 36;
+
+                // خط زخرفي أسفل العنوان
+                const lineGrad = ctx.createLinearGradient(W / 2 - 420, 0, W / 2 + 420, 0);
+                lineGrad.addColorStop(0, 'rgba(14, 165, 233, 0)');
+                lineGrad.addColorStop(0.5, '#0ea5e9');
+                lineGrad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+                ctx.fillStyle = lineGrad;
+                ctx.fillRect(W / 2 - 420, currentY, 840, 6);
+                currentY += 64;
+
+                // 7. عبارة التقديم واسم المشارك
+                ctx.fillStyle = '#1e3a8a';
+                ctx.font = 'bold 36px "Tajawal", sans-serif';
+                ctx.fillText('تتقدم إدارة مبادرة «رسالة إلى لغتي العربية» بخالص الشكر وعظيم الامتنان إلى:', W / 2, currentY);
+                currentY += 80;
+
+                // خلفية زخرفية خفيفة لاسم المشارك
+                ctx.fillStyle = 'rgba(14, 165, 233, 0.08)';
+                ctx.fillRect(W / 2 - 640, currentY - 62, 1280, 88);
+
+                ctx.fillStyle = '#0b245e';
+                ctx.font = 'bold 66px "Amiri", serif';
+                const participantDisplay = certInfo.grade
+                    ? `${certInfo.name} (${certInfo.grade})`
+                    : certInfo.name;
+                ctx.fillText(participantDisplay, W / 2, currentY);
+                currentY += 74;
+
+                // 8. نص التقدير والمشاركة المحايد للذكور والإناث
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '34px "Amiri", serif';
+                const paragraph1 = 'تقديرًا للمشاركة القيّمة والإسهام المميز في مبادرة «رسالة إلى لغتي العربية»، احتفاءً باليوم العالمي للغة العربية، وإسهامًا في إبراز مكانة لغتنا العربية وجمال مفرداتها وعمق معانيها.';
+                currentY = drawWrappedCanvasText(ctx, paragraph1, W / 2, currentY, W - 460, 52);
+                currentY += 10;
+
+                const paragraph2 = 'لقد أضافت هذه المشاركة أثرًا جميلًا للمبادرة، وعكست الاعتزاز بلغتنا العربية والاهتمام بها، وأسهمت في تعزيز حضورها ونشر محبتها بين أفراد المجتمع.';
+                currentY = drawWrappedCanvasText(ctx, paragraph2, W / 2, currentY, W - 460, 52);
+                currentY += 10;
+
+                const paragraph3 = 'شكرًا على هذه المشاركة المميزة، وعلى كل حرف كُتب حبًا واعتزازًا بلغتنا العربية، سائلين الله دوام التوفيق والنجاح، ومزيدًا من العطاء والإبداع.';
+                currentY = drawWrappedCanvasText(ctx, paragraph3, W / 2, currentY, W - 460, 52);
+                currentY += 14;
+
+                ctx.fillStyle = '#12378f';
+                ctx.font = 'bold 34px "Tajawal", sans-serif';
+                ctx.fillText('مع خالص الشكر والتقدير والاعتزاز.', W / 2, currentY);
+
+                // 9. التذييل: تاريخ المشاركة، الإشراف، والرقم المرجعي
+                const footerY = H - 220;
+                ctx.strokeStyle = 'rgba(18, 55, 143, 0.25)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(260, footerY - 55);
+                ctx.lineTo(W - 260, footerY - 55);
+                ctx.stroke();
+
+                // اليمين: تاريخ المشاركة ورقم الشهادة
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#12378f';
+                ctx.font = 'bold 30px "Tajawal", sans-serif';
+                ctx.fillText(`تاريخ المشاركة: ${certInfo.dateStr}`, W - 280, footerY);
+                ctx.fillStyle = '#475569';
+                ctx.font = '24px "Tajawal", sans-serif';
+                ctx.fillText(`رقم الشهادة: ${certInfo.certNumber}`, W - 280, footerY + 46);
+
+                // الوسط: ختم الفعالية
+                ctx.textAlign = 'center';
+                ctx.save();
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(W / 2, footerY + 12, 62, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.fillStyle = '#0b245e';
+                ctx.font = 'bold 22px "Tajawal", sans-serif';
+                ctx.fillText('رسالة إلى', W / 2, footerY + 4);
+                ctx.fillText('لغتي العربية', W / 2, footerY + 32);
+                ctx.restore();
+
+                // اليسار: المعلمة / المديرة إن وجدت
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#12378f';
+                ctx.font = 'bold 30px "Tajawal", sans-serif';
+                if (certInfo.teacherName) {
+                    const rolePrefix = certInfo.roleLabel ? `${certInfo.roleLabel}: ` : '';
+                    ctx.fillText(`${rolePrefix}${certInfo.teacherName}`, 280, footerY);
+                }
+                if (certInfo.principalName) {
+                    ctx.fillStyle = '#475569';
+                    ctx.font = 'bold 26px "Tajawal", sans-serif';
+                    ctx.fillText(`مديرة المدرسة: ${certInfo.principalName}`, 280, footerY + 46);
+                }
+
+                return canvas.toDataURL('image/png', 1.0);
+            }
+
+            function downloadCertificateAsPdf(certInfo, imageDataUrl) {
+                try {
+                    if (!window.jspdf || !window.jspdf.jsPDF) {
+                        showToast('جاري تجهيز أداة PDF، يرجى المحاولة بعد لحظة.', 'error');
+                        return;
+                    }
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF({
+                        orientation: 'landscape',
+                        unit: 'mm',
+                        format: 'a4'
+                    });
+                    pdf.addImage(imageDataUrl, 'PNG', 0, 0, 297, 210);
+                    const safeFileName = `شهادة_شكر_${(certInfo.name || 'مشاركة').replace(/\s+/g, '_')}.pdf`;
+                    pdf.save(safeFileName);
+                    showToast('تم تحميل شهادة المشاركة بصيغة PDF بنجاح!');
+                } catch (err) {
+                    console.error('خطأ في تصدير PDF:', err);
+                    showToast('حدث خطأ أثناء تحميل ملف PDF.', 'error');
+                }
+            }
+
+            async function openCertificateModalForSubmission(certInfo) {
+                const imageDataUrl = await renderCertificateCanvasImage(certInfo);
+                latestGeneratedCertificate = { info: certInfo, imageDataUrl };
+
+                document.getElementById('certificatePreviewImage').src = imageDataUrl;
+                const modal = document.getElementById('certificateModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            document.getElementById('downloadCertificatePdfBtn').addEventListener('click', () => {
+                if (latestGeneratedCertificate) {
+                    downloadCertificateAsPdf(latestGeneratedCertificate.info, latestGeneratedCertificate.imageDataUrl);
+                }
+            });
+
+            function closeCertificateModal() {
+                const modal = document.getElementById('certificateModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            document.getElementById('closeCertificateModalBtn').addEventListener('click', closeCertificateModal);
+            document.getElementById('dismissCertificateBtn').addEventListener('click', closeCertificateModal);
+
+            function renderCertificatesListForAdmin() {
+                const countEl = document.getElementById('issuedCertificatesCount');
+                const listEl = document.getElementById('issuedCertificatesList');
+                if (!countEl || !listEl) return;
+
+                countEl.textContent = cloudCertificatesList.length;
+
+                if (cloudCertificatesList.length === 0) {
+                    listEl.innerHTML = `<div class="p-4 text-center rounded-xl bg-umber-950/60 border border-dashed border-umber-700 text-xs text-umber-300">لم تُصدر أي شهادات مشاركة بعد. ستظهر هنا تلقائياً فور إرسال أي مشاركة.</div>`;
+                    return;
+                }
+
+                listEl.innerHTML = cloudCertificatesList.map(cert => `
+                    <div class="bg-umber-950/80 border border-umber-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="space-y-0.5">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-gold-300 text-xs sm:text-sm">${escapeHTML(cert.name)}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] bg-umber-800 text-sky-300 font-mono">${escapeHTML(cert.certNumber || '')}</span>
+                            </div>
+                            <p class="text-[11px] text-umber-300">
+                                التاريخ: ${escapeHTML(cert.dateStr || '')}
+                                ${cert.schoolName ? ` • ${escapeHTML(cert.schoolName)}` : ''}
+                            </p>
+                        </div>
+                        <button type="button" data-reprint-cert="${escapeHTML(cert.id)}" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-umber-950 font-bold text-xs cursor-pointer transition-colors">
+                            <i class="fa-solid fa-file-pdf ml-1"></i>معاينة / PDF
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('issuedCertificatesList').addEventListener('click', async function(e) {
+                const btn = e.target.closest('button[data-reprint-cert]');
+                if (!btn) return;
+                const cert = cloudCertificatesList.find(c => c.id === btn.dataset.reprintCert);
+                if (!cert) return;
+                await openCertificateModalForSubmission(cert);
+            });
+
             const messageText = document.getElementById('messageText');
             const charCounter = document.getElementById('charCounter');
             messageText.addEventListener('input', () => {
@@ -2432,6 +2845,7 @@
 
             document.getElementById('messageForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
+                if (isSubmittingContribution) return;
 
                 if (currentSpaceId !== 'main' && isWorkspaceLoaded && !getCurrentTeacherWorkspace()) {
                     showToast('عذراً، رابط هذه المساحة غير موجود أو تم حذفه', 'error');
@@ -2463,6 +2877,7 @@
                     return;
                 }
 
+                isSubmittingContribution = true;
                 const submitBtn = document.getElementById('submitBtn');
                 submitBtn.disabled = true;
                 submitBtn.classList.add('opacity-70');
@@ -2472,8 +2887,12 @@
                         ? await saveMediaChunksIfNeeded(currentSpaceId, pendingMedia.data)
                         : { mediaData: '', mediaChunkIds: [] };
 
+                    const nowMillis = Date.now();
+                    const dateStr = new Date().toLocaleDateString('ar-SA', { day: 'numeric', month: 'long', year: 'numeric' });
+                    const shortTimestamp = new Date().toLocaleDateString('ar-SA', { day: 'numeric', month: 'long' });
+
                     const msgsRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `messages_${currentSpaceId}`);
-                    await fbFsMod.addDoc(msgsRef, {
+                    const createdMsgRef = await fbFsMod.addDoc(msgsRef, {
                         name,
                         role,
                         grade,
@@ -2483,18 +2902,41 @@
                         mediaChunkIds: mediaPayload.mediaChunkIds,
                         mediaName: pendingMedia ? pendingMedia.name : '',
                         likes: 0,
-                        timestamp: new Date().toLocaleDateString('ar-SA', { day: 'numeric', month: 'long' }),
-                        createdAtMillis: Date.now()
+                        timestamp: shortTimestamp,
+                        createdAtMillis: nowMillis
                     });
+
+                    // إصدار شهادة مشاركة مستقلة برقم مرجعي فريد مرتبط بمعرف المشاركة لمنع التكرار
+                    const certNumber = 'AR-' + nowMillis.toString(36).toUpperCase().slice(-6);
+                    const certInfo = {
+                        submissionId: createdMsgRef.id,
+                        spaceId: currentSpaceId,
+                        certNumber,
+                        name,
+                        role,
+                        grade,
+                        dateStr,
+                        schoolName: teacherWs ? (teacherWs.schoolName || '') : (globalSettings.schoolName || ''),
+                        roleLabel: teacherWs ? (teacherWs.roleLabel || '') : (globalSettings.roleLabel || ''),
+                        teacherName: teacherWs ? (teacherWs.teacherName || '') : (globalSettings.teacherName || ''),
+                        principalName: teacherWs ? (teacherWs.principalName || '') : (globalSettings.principalName || ''),
+                        logoDataUrl: teacherWs ? (teacherWs.logoDataUrl || '') : (globalSettings.logoDataUrl || ''),
+                        createdAtMillis: nowMillis
+                    };
+
+                    const certDocRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'certificates', createdMsgRef.id);
+                    await fbFsMod.setDoc(certDocRef, certInfo);
 
                     this.reset();
                     charCounter.textContent = '٠ / ٥٠٠ حرف';
                     clearPendingMedia();
-                    showToast('تم نشر رسالتكِ على الحائط السحابي بنجاح!');
+                    showToast('شكرًا لمشاركتك، نعتز بمساهمتك في الاحتفاء بلغتنا العربية');
+                    await openCertificateModalForSubmission(certInfo);
                 } catch (err) {
                     console.error(err);
                     showToast('حدث خطأ أثناء إرسال المشاركة.', 'error');
                 } finally {
+                    isSubmittingContribution = false;
                     submitBtn.disabled = false;
                     submitBtn.classList.remove('opacity-70');
                 }
