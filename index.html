@@ -12,8 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <!-- تحميل أيقونات Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- تحميل مكتبة jsPDF لتوليد شهادات المشاركة بصيغة PDF مباشرة -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -93,7 +91,6 @@
     <!-- الواجهة الرئيسية الفاخرة (Hero Section) -->
     <!-- ========================================================= -->
     <div class="relative bg-gradient-to-bl from-umber-950 via-umber-900 to-[#030d24] text-cream-50 overflow-hidden shadow-2xl border-b-4 border-gold-500/70">
-        <!-- نقوش عربية هندسية زرقاء شفافة باستخدام SVG -->
         <div class="absolute inset-0 opacity-15 pointer-events-none">
             <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -111,7 +108,6 @@
             </svg>
         </div>
 
-        <!-- هالة إضاءة زرقاء سماوية ناعمة -->
         <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gold-500/15 blur-3xl rounded-full pointer-events-none"></div>
 
         <!-- شريط علوي للمشاركة والصلاحيات -->
@@ -122,19 +118,16 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <!-- شارة الدور الحالي -->
                 <span id="roleBadge" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-umber-800/95 text-gold-300 border border-gold-400/50 shadow">
                     <i class="fa-solid fa-shield-halved"></i>
                     <span id="roleBadgeText">زائرة</span>
                 </span>
 
-                <!-- زر دخول المعلمة / المسؤولة -->
                 <button id="openAuthModalBtn" type="button" class="flex items-center gap-1.5 bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 font-bold px-3.5 py-2 rounded-full text-xs sm:text-sm border border-gold-400/30 transition-all duration-200 cursor-pointer">
                     <i class="fa-solid fa-key text-gold-400"></i>
                     <span id="authBtnLabel">دخول المعلمة / المسؤولة</span>
                 </button>
 
-                <!-- زر مشاركة الرابط -->
                 <button id="shareSiteBtn" type="button" class="flex items-center gap-1.5 bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-umber-950 font-extrabold px-4 py-2 rounded-full text-xs sm:text-sm shadow-lg transition-all duration-200 active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-share-nodes"></i>
                     <span>مشاركة الرابط</span>
@@ -155,7 +148,6 @@
 
         <!-- القسم الترحيبي الرئيسي -->
         <div class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-14 text-center">
-            <!-- شعار المدرسة أو الجهة -->
             <div id="schoolLogoContainer" class="hidden mb-4 justify-center">
                 <div class="p-2 rounded-2xl bg-umber-950/75 border border-gold-400/50 shadow-xl backdrop-blur-md">
                     <img id="displaySchoolLogo" src="" alt="شعار المدرسة أو الجهة" class="h-16 sm:h-20 w-auto max-w-[180px] object-contain rounded-xl">
@@ -197,7 +189,6 @@
                 </div>
             </div>
 
-            <!-- أزرار انتقال سريعة -->
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a href="#participation-wall" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-umber-950 font-extrabold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all duration-200">
                     <i class="fa-solid fa-pen-nib"></i>
@@ -210,7 +201,6 @@
             </div>
         </div>
 
-        <!-- زخرفة سفلية فاخرة -->
         <div class="relative z-10 w-full overflow-hidden leading-none">
             <svg class="relative block w-full h-8 sm:h-12 text-cream-50" viewBox="0 0 1200 120" preserveAspectRatio="none">
                 <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.86,192.39,105.7,236.5,95.55,277.31,73.1,321.39,56.44Z" fill="currentColor"></path>
@@ -248,7 +238,7 @@
                 </div>
             </div>
 
-            <!-- 1. قسم تخصيص الشعار والمسمّيات والإعدادات العامة للرابط الحالي -->
+            <!-- 1. قسم تخصيص الشعار والمسمّيات -->
             <form id="siteCustomizationForm" class="bg-umber-900/90 p-5 rounded-2xl border border-gold-500/40 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-base font-bold text-gold-300 flex items-center gap-2">
@@ -260,7 +250,6 @@
                     </span>
                 </div>
 
-                <!-- رفع الشعار الاختياري -->
                 <div class="bg-umber-950/70 p-4 rounded-2xl border border-umber-700 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div id="adminLogoPreviewWrap" class="w-14 h-14 rounded-xl bg-umber-900 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
@@ -351,7 +340,6 @@
                         <input type="text" id="newTeacherPin" required minlength="4" placeholder="مثال: 4829" class="w-full px-3.5 py-2.5 rounded-xl bg-umber-950 border border-umber-700 text-gold-300 font-mono text-sm focus:border-gold-400 focus:outline-none">
                     </div>
 
-                    <!-- رفع شعار خاص برابط هذه المعلمة أثناء الإنشاء -->
                     <div class="sm:col-span-2 bg-umber-950/70 p-3.5 rounded-2xl border border-umber-700 flex flex-col sm:flex-row items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <div class="w-12 h-12 rounded-xl bg-umber-900 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
@@ -388,9 +376,7 @@
                     <span>المساحات المستقلة للمعلمات (<span id="teachersCount">0</span>)</span>
                     <span class="text-xs font-normal text-umber-300">كل مساحة معزولة تماماً عن الأخرى ويمكنكِ معاينتها أو تعديلها</span>
                 </h3>
-                <div id="teachersList" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1">
-                    <!-- يتم إدراج المعلمات هنا -->
-                </div>
+                <div id="teachersList" class="space-y-3 max-h-[28rem] overflow-y-auto pr-1"></div>
             </div>
 
             <!-- 4. سجل الشهادات الإلكترونية الصادرة للمسؤولة العامة -->
@@ -402,9 +388,7 @@
                     </h3>
                     <span class="text-xs text-umber-300">يتم إصدار شهادة مستقلة برقم مرجعي فريد لكل مشاركة</span>
                 </div>
-                <div id="issuedCertificatesList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
-                    <!-- يتم إدراج الشهادات الصادرة هنا -->
-                </div>
+                <div id="issuedCertificatesList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
             </div>
         </section>
 
@@ -440,7 +424,6 @@
                 </div>
             </div>
 
-            <!-- نموذج تعديل بيانات رابط المعلمة الخاص فقط -->
             <form id="teacherSelfSettingsForm" class="bg-umber-950/75 p-4 rounded-2xl border border-gold-500/30 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 class="text-xs sm:text-sm font-bold text-gold-300 flex items-center gap-2">
@@ -648,19 +631,14 @@
                 </div>
 
                 <div class="p-6 sm:p-8">
-                    <!-- حاوية الأسئلة -->
                     <div id="quizQuestionContainer">
                         <h3 id="quizQuestionText" class="text-lg sm:text-xl font-bold text-umber-950 mb-5 leading-relaxed">
                             جاري تحميل السؤال...
                         </h3>
 
-                        <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-                            <!-- الخيارات تُضاف برمجياً -->
-                        </div>
+                        <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
 
-                        <!-- التغذية الراجعة الفورية -->
-                        <div id="quizFeedbackBox" class="hidden p-4 rounded-2xl mb-5 text-sm leading-relaxed border">
-                        </div>
+                        <div id="quizFeedbackBox" class="hidden p-4 rounded-2xl mb-5 text-sm leading-relaxed border"></div>
 
                         <div class="flex items-center justify-between pt-2">
                             <span id="quizScoreLive" class="text-xs sm:text-sm font-bold text-umber-700">
@@ -673,7 +651,6 @@
                         </div>
                     </div>
 
-                    <!-- حاوية النتيجة النهائية -->
                     <div id="quizResultContainer" class="hidden text-center py-6 space-y-4">
                         <div id="quizResultIcon" class="w-20 h-20 rounded-3xl bg-gold-400/20 text-gold-600 border-2 border-gold-500 mx-auto flex items-center justify-center text-4xl shadow-inner">
                             <i class="fa-solid fa-trophy"></i>
@@ -854,9 +831,7 @@
                     <p class="text-sm text-umber-500">كوني أول من يخطّ رسالة حب وفخر للغتنا العربية!</p>
                 </div>
 
-                <div id="messagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <!-- البطاقات تُضاف ديناميكياً عبر JS -->
-                </div>
+                <div id="messagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
             </div>
         </section>
 
@@ -1058,7 +1033,6 @@
                     <input type="text" id="editTeacherPin" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-umber-900 border border-umber-700 text-gold-300 font-mono text-sm focus:border-gold-400 focus:outline-none">
                 </div>
 
-                <!-- شعار خاص برابط هذه المعلمة -->
                 <div class="bg-umber-900/90 p-3 rounded-xl border border-umber-700 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5">
                         <div class="w-11 h-11 rounded-lg bg-umber-950 border border-gold-500/40 flex items-center justify-center overflow-hidden shrink-0">
@@ -1101,9 +1075,7 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div id="inspectSpaceMessagesList" class="overflow-y-auto space-y-3 pr-1 flex-grow">
-                <!-- المشاركات تُعرض هنا -->
-            </div>
+            <div id="inspectSpaceMessagesList" class="overflow-y-auto space-y-3 pr-1 flex-grow"></div>
         </div>
     </div>
 
@@ -1129,7 +1101,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- نافذة شهادة المشاركة الإلكترونية الفورية -->
+    <!-- نافذة شهادة المشاركة الإلكترونية الفورية (صورة PNG فقط) -->
     <!-- ========================================================= -->
     <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl border-2 border-gold-400 relative space-y-5 my-auto">
@@ -1145,19 +1117,18 @@
                     شكرًا لمشاركتك، نعتز بمساهمتك في الاحتفاء بلغتنا العربية
                 </h3>
                 <p class="text-xs sm:text-sm text-umber-600">
-                    تم إصدار شهادة شكر وتقدير إلكترونية باسمكِ (مقاس A4 أفقي) وجاهزة للتحميل الفوري
+                    تم إصدار شهادة شكر وتقدير إلكترونية باسمكِ (مقاس A4 أفقي) وجاهزة للتحميل الفوري كصورة
                 </p>
             </div>
 
-            <!-- معاينة حية للشهادة -->
             <div class="rounded-2xl overflow-hidden border-2 border-umber-200 shadow-inner bg-umber-50 p-2 flex items-center justify-center">
                 <img id="certificatePreviewImage" src="" alt="معاينة شهادة الشكر والتقدير" class="w-full h-auto rounded-xl shadow-md">
             </div>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-                <button type="button" id="downloadCertificatePdfBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-umber-900 via-umber-800 to-umber-900 hover:from-umber-800 hover:to-umber-700 text-gold-300 font-extrabold text-sm sm:text-base shadow-xl transition-all active:scale-95 cursor-pointer">
-                    <i class="fa-solid fa-file-pdf text-lg text-gold-400"></i>
-                    <span>تحميل شهادة المشاركة</span>
+                <button type="button" id="downloadCertificateImageBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-umber-900 via-umber-800 to-umber-900 hover:from-umber-800 hover:to-umber-700 text-gold-300 font-extrabold text-sm sm:text-base shadow-xl transition-all active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-image text-lg text-gold-400"></i>
+                    <span>تحميل صورة الشهادة</span>
                 </button>
                 <button type="button" id="dismissCertificateBtn" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-umber-100 hover:bg-umber-200 text-umber-800 font-bold text-xs sm:text-sm cursor-pointer transition-colors">
                     العودة إلى الحائط
@@ -1172,7 +1143,7 @@
     <div id="toastContainer" class="fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ========================================================= -->
-    <!-- البرمجة والتفاعلات السحابية الفورية (Firebase + التوافق مع الروابط القديمة) -->
+    <!-- البرمجة والتفاعلات السحابية الفورية -->
     <!-- ========================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -1233,7 +1204,6 @@
                 }
             ];
 
-            // فك تشفير بيانات الرابط القديم (&d=...) إن وجد لدعم الروابط السابقة تلقائياً
             function decodeLegacySpacePayload(encoded) {
                 if (!encoded) return null;
                 try {
@@ -1482,7 +1452,6 @@
                 }
             }
 
-            // تسجيل بيانات الرابط القديم (&d=...) تلقائياً في السحابة عند أول فتح له
             async function migrateLegacySpaceIfNeeded() {
                 if (!db || !fbFsMod || currentSpaceId === 'main' || !legacyDecodedPayload) return;
                 const wsRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', currentSpaceId);
@@ -1621,7 +1590,6 @@
                 const globalSettings = getGlobalSettings();
                 const teacherWs = getCurrentTeacherWorkspace();
 
-                // الشعار مستقل لكل رابط: يظهر فقط في الرابط الذي تم رفع شعار له
                 const activeLogoUrl = teacherWs ? (teacherWs.logoDataUrl || '') : (globalSettings.logoDataUrl || '');
 
                 const logoContainer = document.getElementById('schoolLogoContainer');
@@ -2085,13 +2053,14 @@
                 }
 
                 const delBtn = e.target.closest('button[data-delete-teacher]');
-                if (delBtn && activeRole === 'admin' && db && fbFsMod) {
-                    const id = delBtn.dataset.deleteTeacher;
+                if (delBtn) {
+                    const tid = delBtn.dataset.deleteTeacher;
+                    if (!db || !fbFsMod) return;
                     try {
-                        await fbFsMod.deleteDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', id));
-                        showToast('تم حذف رابط المعلمة من السحابة بنجاح.', 'info');
+                        await fbFsMod.deleteDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', tid));
+                        showToast('تم حذف مساحة المعلمة.', 'info');
                     } catch (err) {
-                        showToast('تعذر حذف المساحة.', 'error');
+                        showToast('تعذر حذف مساحة المعلمة.', 'error');
                     }
                 }
             });
@@ -2099,72 +2068,72 @@
             document.getElementById('editTeacherForm').addEventListener('submit', async function(e) {
                 e.preventDefault();
                 if (activeRole !== 'admin' || !db || !fbFsMod) return;
-                const id = document.getElementById('editTeacherId').value;
+                const tid = document.getElementById('editTeacherId').value;
+                const teacherName = document.getElementById('editTeacherName').value.trim();
+                const pin = document.getElementById('editTeacherPin').value.trim();
+                if (!teacherName || pin.length < 4) {
+                    showToast('يرجى إدخال اسم المعلمة ورمز سري من ٤ خانات على الأقل.', 'error');
+                    return;
+                }
                 try {
-                    await fbFsMod.updateDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', id), {
-                        teacherName: document.getElementById('editTeacherName').value.trim(),
+                    await fbFsMod.setDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', tid), {
+                        id: tid,
+                        teacherName,
                         roleLabel: document.getElementById('editTeacherRoleLabel').value.trim(),
                         schoolName: document.getElementById('editTeacherSchool').value.trim(),
                         principalName: document.getElementById('editTeacherPrincipal').value.trim(),
-                        pin: document.getElementById('editTeacherPin').value.trim(),
+                        pin,
                         logoDataUrl: pendingEditTeacherLogoDataUrl
-                    });
+                    }, { merge: true });
                     document.getElementById('editTeacherModal').classList.add('hidden');
                     document.getElementById('editTeacherModal').classList.remove('flex');
-                    showToast('تم تحديث بيانات المعلمة والشعار في السحابة بنجاح!');
+                    showToast('تم تحديث بيانات المعلمة في السحابة بنجاح!');
                 } catch (err) {
-                    showToast('حدث خطأ أثناء التحديث.', 'error');
+                    showToast('تعذر حفظ التعديلات.', 'error');
                 }
             });
 
             let currentlyInspectedSpaceId = null;
             let unsubscribeInspect = null;
-
             function openAdminInspectSpaceModal(spaceId) {
+                if (!db || !fbFsMod) return;
                 currentlyInspectedSpaceId = spaceId;
                 const t = getTeachersList().find(x => x.id === spaceId);
                 document.getElementById('inspectSpaceTitle').textContent = t ? `مشاركات مساحة: ${t.teacherName}` : 'مشاركات المساحة';
+                const listBox = document.getElementById('inspectSpaceMessagesList');
+                listBox.innerHTML = `<div class="p-6 text-center text-xs text-umber-300">جاري تحميل المشاركات...</div>`;
+
+                if (unsubscribeInspect) unsubscribeInspect();
+                const msgsRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `messages_${spaceId}`);
+                unsubscribeInspect = fbFsMod.onSnapshot(msgsRef, (snap) => {
+                    const msgs = [];
+                    snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
+                    msgs.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+
+                    if (msgs.length === 0) {
+                        listBox.innerHTML = `<div class="p-8 text-center text-xs text-umber-300 bg-umber-900/50 rounded-2xl">لا توجد مشاركات في مساحة هذه المعلمة بعد.</div>`;
+                    } else {
+                        listBox.innerHTML = msgs.map(m => `
+                            <div class="bg-umber-900 border border-umber-700 rounded-2xl p-4 flex items-start justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="font-bold text-gold-300 text-sm">${escapeHTML(m.name)}</span>
+                                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-umber-800 text-umber-200">${escapeHTML(m.role)}</span>
+                                        ${m.grade ? `<span class="text-[11px] text-umber-400">(${escapeHTML(m.grade)})</span>` : ''}
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-cream-100 leading-relaxed">${escapeHTML(m.text)}</p>
+                                </div>
+                                <button type="button" data-admin-del-space-msg="${m.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-800 hover:bg-rose-700 text-white text-xs cursor-pointer shrink-0">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        `).join('');
+                    }
+                });
+
                 const modal = document.getElementById('adminInspectSpaceModal');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
-
-                if (unsubscribeInspect) unsubscribeInspect();
-                if (db && fbFsMod) {
-                    const msgsRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `messages_${spaceId}`);
-                    unsubscribeInspect = fbFsMod.onSnapshot(msgsRef, (snap) => {
-                        const msgs = [];
-                        snap.forEach(d => msgs.push({ id: d.id, ...d.data() }));
-                        msgs.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
-                        renderInspectedSpaceMessages(msgs);
-                    });
-                }
-            }
-
-            function renderInspectedSpaceMessages(msgs) {
-                const container = document.getElementById('inspectSpaceMessagesList');
-                document.getElementById('inspectSpaceSubtitle').textContent = `إجمالي المشاركات في هذه المساحة: ${msgs.length}`;
-
-                if (msgs.length === 0) {
-                    container.innerHTML = `<div class="p-8 text-center text-sm text-umber-300 bg-umber-900/50 rounded-2xl">لا توجد مشاركات في مساحة هذه المعلمة حتى الآن.</div>`;
-                    return;
-                }
-
-                container.innerHTML = msgs.map(m => `
-                    <div class="bg-umber-900 border border-umber-700 rounded-2xl p-4 flex items-start justify-between gap-3">
-                        <div class="space-y-1">
-                            <div class="flex items-center gap-2 text-xs">
-                                <strong class="text-gold-300">${escapeHTML(m.name)}</strong>
-                                <span class="px-2 py-0.5 rounded-full bg-umber-800 text-umber-200">${escapeHTML(m.role)}</span>
-                                ${m.grade ? `<span class="text-umber-400">(${escapeHTML(m.grade)})</span>` : ''}
-                            </div>
-                            <p class="text-sm text-cream-100 leading-relaxed">${escapeHTML(m.text)}</p>
-                            ${m.mediaType !== 'none' ? `<span class="inline-block text-[11px] text-sky-400"><i class="fa-solid fa-paperclip ml-1"></i>مرفق: ${escapeHTML(m.mediaType)}</span>` : ''}
-                        </div>
-                        <button type="button" data-admin-del-space-msg="${m.id}" class="px-3 py-1.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold shrink-0 cursor-pointer">
-                            حذف
-                        </button>
-                    </div>
-                `).join('');
             }
 
             document.getElementById('inspectSpaceMessagesList').addEventListener('click', async function(e) {
@@ -2435,13 +2404,15 @@
             });
 
             // =========================================================
-            // نظام توليد شهادة المشاركة الإلكترونية الرسمية (A4 أفقي PDF)
+            // نظام توليد شهادة المشاركة الإلكترونية الرسمية (صورة PNG عالية الجودة مقاس A4 أفقي)
             // =========================================================
             function loadOptionalImage(src) {
                 return new Promise((resolve) => {
                     if (!src) { resolve(null); return; }
                     const img = new Image();
-                    img.crossOrigin = 'anonymous';
+                    if (!src.startsWith('data:')) {
+                        img.crossOrigin = 'anonymous';
+                    }
                     img.onload = () => resolve(img);
                     img.onerror = () => resolve(null);
                     img.src = src;
@@ -2471,19 +2442,23 @@
             }
 
             async function renderCertificateCanvasImage(certInfo) {
-                if (document.fonts && document.fonts.ready) {
-                    try { await document.fonts.ready; } catch (e) {}
-                }
+                try {
+                    if (document.fonts && document.fonts.ready) {
+                        await Promise.race([
+                            document.fonts.ready,
+                            new Promise(res => setTimeout(res, 1200))
+                        ]);
+                    }
+                } catch (e) {}
 
-                // مقاس A4 أفقي عالي الدقة (297mm x 210mm بنسبة 1.414)
-                const W = 2480;
-                const H = 1754;
+                const W = 1654;
+                const H = 1170;
                 const canvas = document.createElement('canvas');
                 canvas.width = W;
                 canvas.height = H;
                 const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
 
-                // 1. خلفية عاجية فاخرة بتدرج ناعم
                 const bgGrad = ctx.createLinearGradient(0, 0, W, H);
                 bgGrad.addColorStop(0, '#f8fbff');
                 bgGrad.addColorStop(0.5, '#ffffff');
@@ -2491,244 +2466,228 @@
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, W, H);
 
-                // 2. زخارف هندسية خفيفة في الخلفية
                 ctx.save();
                 ctx.strokeStyle = 'rgba(14, 165, 233, 0.06)';
-                ctx.lineWidth = 2;
-                for (let gx = 120; gx < W; gx += 160) {
-                    for (let gy = 120; gy < H; gy += 160) {
+                ctx.lineWidth = 1.5;
+                for (let gx = 80; gx < W; gx += 110) {
+                    for (let gy = 80; gy < H; gy += 110) {
                         ctx.beginPath();
-                        ctx.moveTo(gx, gy - 45);
-                        ctx.lineTo(gx + 45, gy);
-                        ctx.lineTo(gx, gy + 45);
-                        ctx.lineTo(gx - 45, gy);
+                        ctx.moveTo(gx, gy - 30);
+                        ctx.lineTo(gx + 30, gy);
+                        ctx.lineTo(gx, gy + 30);
+                        ctx.lineTo(gx - 30, gy);
                         ctx.closePath();
                         ctx.stroke();
                     }
                 }
                 ctx.restore();
 
-                // 3. شريط جانبي ملكي كحلي وذهبي سماوي
                 const sideGrad = ctx.createLinearGradient(0, 0, 0, H);
                 sideGrad.addColorStop(0, '#051536');
                 sideGrad.addColorStop(0.5, '#0b245e');
                 sideGrad.addColorStop(1, '#051536');
                 ctx.fillStyle = sideGrad;
-                ctx.fillRect(0, 0, 74, H);
-                ctx.fillRect(W - 74, 0, 74, H);
+                ctx.fillRect(0, 0, 50, H);
+                ctx.fillRect(W - 50, 0, 50, H);
 
                 ctx.fillStyle = '#0ea5e9';
-                ctx.fillRect(74, 0, 12, H);
-                ctx.fillRect(W - 86, 0, 12, H);
+                ctx.fillRect(50, 0, 8, H);
+                ctx.fillRect(W - 58, 0, 8, H);
 
-                // 4. الإطار الداخلي المزدوج
                 ctx.strokeStyle = '#0b245e';
-                ctx.lineWidth = 6;
-                ctx.strokeRect(125, 88, W - 250, H - 176);
+                ctx.lineWidth = 4;
+                ctx.strokeRect(84, 58, W - 168, H - 116);
 
                 ctx.strokeStyle = '#0ea5e9';
-                ctx.lineWidth = 3;
-                ctx.strokeRect(145, 108, W - 290, H - 216);
+                ctx.lineWidth = 2;
+                ctx.strokeRect(98, 72, W - 196, H - 144);
 
-                // زخارف الزوايا
                 const corners = [
-                    [145, 108], [W - 145, 108],
-                    [145, H - 108], [W - 145, H - 108]
+                    [98, 72], [W - 98, 72],
+                    [98, H - 72], [W - 98, H - 72]
                 ];
                 ctx.fillStyle = '#0b245e';
                 corners.forEach(([cx, cy]) => {
                     ctx.beginPath();
-                    ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+                    ctx.arc(cx, cy, 11, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.fillStyle = '#38bdf8';
                     ctx.beginPath();
-                    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+                    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.fillStyle = '#0b245e';
                 });
 
-                ctx.direction = 'rtl';
+                if ('direction' in ctx) ctx.direction = 'rtl';
                 ctx.textAlign = 'center';
 
-                // 5. شعار الفعالية والمدرسة في أعلى الشهادة
                 const logoImg = await loadOptionalImage(certInfo.logoDataUrl);
-                let currentY = 185;
+                let currentY = 122;
                 if (logoImg) {
-                    const maxLogoH = 145;
-                    const ratio = Math.min(260 / logoImg.width, maxLogoH / logoImg.height);
+                    const maxLogoH = 96;
+                    const ratio = Math.min(175 / logoImg.width, maxLogoH / logoImg.height);
                     const lw = logoImg.width * ratio;
                     const lh = logoImg.height * ratio;
-                    ctx.drawImage(logoImg, (W - lw) / 2, currentY - 35, lw, lh);
-                    currentY += lh + 25;
+                    ctx.drawImage(logoImg, (W - lw) / 2, currentY - 24, lw, lh);
+                    currentY += lh + 18;
                 } else {
-                    // رسم شعار الفعالية الرسمي (شارة عربية ذهبية سماوية أنيقة)
-                    const badgeY = currentY + 35;
+                    const badgeY = currentY + 24;
                     ctx.save();
                     ctx.fillStyle = '#0b245e';
                     ctx.beginPath();
-                    ctx.arc(W / 2, badgeY, 64, 0, Math.PI * 2);
+                    ctx.arc(W / 2, badgeY, 42, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.strokeStyle = '#38bdf8';
-                    ctx.lineWidth = 5;
+                    ctx.lineWidth = 3.5;
                     ctx.stroke();
 
                     ctx.fillStyle = '#7dd3fc';
-                    ctx.font = 'bold 58px "Aref Ruqaa", "Amiri", serif';
-                    ctx.fillText('ض', W / 2, badgeY + 20);
+                    ctx.font = 'bold 38px "Aref Ruqaa", "Amiri", serif';
+                    ctx.fillText('ض', W / 2, badgeY + 13);
                     ctx.restore();
-                    currentY += 145;
+                    currentY += 96;
                 }
 
-                // اسم المدرسة أو الجهة إن وجد
                 if (certInfo.schoolName) {
                     ctx.fillStyle = '#12378f';
-                    ctx.font = 'bold 34px "Tajawal", sans-serif';
+                    ctx.font = 'bold 23px "Tajawal", sans-serif';
                     ctx.fillText(certInfo.schoolName, W / 2, currentY);
-                    currentY += 54;
+                    currentY += 36;
                 }
 
-                // شارة عنوان الفعالية
                 ctx.fillStyle = '#0284c7';
-                ctx.font = 'bold 34px "Tajawal", sans-serif';
+                ctx.font = 'bold 23px "Tajawal", sans-serif';
                 ctx.fillText('❖  مبادرة: رسالة إلى لغتي العربية  •  اليوم العالمي للغة العربية  ❖', W / 2, currentY);
-                currentY += 110;
+                currentY += 74;
 
-                // 6. العنوان الرئيسي: شهادة شكر وتقدير
                 ctx.fillStyle = '#051536';
-                ctx.font = 'bold 96px "Aref Ruqaa", "Amiri", serif';
+                ctx.font = 'bold 64px "Aref Ruqaa", "Amiri", serif';
                 ctx.fillText('شهادة شكر وتقدير', W / 2, currentY);
-                currentY += 36;
+                currentY += 24;
 
-                // خط زخرفي أسفل العنوان
-                const lineGrad = ctx.createLinearGradient(W / 2 - 420, 0, W / 2 + 420, 0);
+                const lineGrad = ctx.createLinearGradient(W / 2 - 280, 0, W / 2 + 280, 0);
                 lineGrad.addColorStop(0, 'rgba(14, 165, 233, 0)');
                 lineGrad.addColorStop(0.5, '#0ea5e9');
                 lineGrad.addColorStop(1, 'rgba(14, 165, 233, 0)');
                 ctx.fillStyle = lineGrad;
-                ctx.fillRect(W / 2 - 420, currentY, 840, 6);
-                currentY += 64;
+                ctx.fillRect(W / 2 - 280, currentY, 560, 4);
+                currentY += 42;
 
-                // 7. عبارة التقديم واسم المشارك
                 ctx.fillStyle = '#1e3a8a';
-                ctx.font = 'bold 36px "Tajawal", sans-serif';
+                ctx.font = 'bold 24px "Tajawal", sans-serif';
                 ctx.fillText('تتقدم إدارة مبادرة «رسالة إلى لغتي العربية» بخالص الشكر وعظيم الامتنان إلى:', W / 2, currentY);
-                currentY += 80;
+                currentY += 54;
 
-                // خلفية زخرفية خفيفة لاسم المشارك
                 ctx.fillStyle = 'rgba(14, 165, 233, 0.08)';
-                ctx.fillRect(W / 2 - 640, currentY - 62, 1280, 88);
+                ctx.fillRect(W / 2 - 430, currentY - 42, 860, 58);
 
                 ctx.fillStyle = '#0b245e';
-                ctx.font = 'bold 66px "Amiri", serif';
+                ctx.font = 'bold 44px "Amiri", serif';
                 const participantDisplay = certInfo.grade
                     ? `${certInfo.name} (${certInfo.grade})`
                     : certInfo.name;
                 ctx.fillText(participantDisplay, W / 2, currentY);
-                currentY += 74;
+                currentY += 50;
 
-                // 8. نص التقدير والمشاركة المحايد للذكور والإناث
                 ctx.fillStyle = '#0f172a';
-                ctx.font = '34px "Amiri", serif';
+                ctx.font = '23px "Amiri", serif';
                 const paragraph1 = 'تقديرًا للمشاركة القيّمة والإسهام المميز في مبادرة «رسالة إلى لغتي العربية»، احتفاءً باليوم العالمي للغة العربية، وإسهامًا في إبراز مكانة لغتنا العربية وجمال مفرداتها وعمق معانيها.';
-                currentY = drawWrappedCanvasText(ctx, paragraph1, W / 2, currentY, W - 460, 52);
-                currentY += 10;
+                currentY = drawWrappedCanvasText(ctx, paragraph1, W / 2, currentY, W - 310, 35);
+                currentY += 6;
 
                 const paragraph2 = 'لقد أضافت هذه المشاركة أثرًا جميلًا للمبادرة، وعكست الاعتزاز بلغتنا العربية والاهتمام بها، وأسهمت في تعزيز حضورها ونشر محبتها بين أفراد المجتمع.';
-                currentY = drawWrappedCanvasText(ctx, paragraph2, W / 2, currentY, W - 460, 52);
-                currentY += 10;
+                currentY = drawWrappedCanvasText(ctx, paragraph2, W / 2, currentY, W - 310, 35);
+                currentY += 6;
 
                 const paragraph3 = 'شكرًا على هذه المشاركة المميزة، وعلى كل حرف كُتب حبًا واعتزازًا بلغتنا العربية، سائلين الله دوام التوفيق والنجاح، ومزيدًا من العطاء والإبداع.';
-                currentY = drawWrappedCanvasText(ctx, paragraph3, W / 2, currentY, W - 460, 52);
-                currentY += 14;
+                currentY = drawWrappedCanvasText(ctx, paragraph3, W / 2, currentY, W - 310, 35);
+                currentY += 10;
 
                 ctx.fillStyle = '#12378f';
-                ctx.font = 'bold 34px "Tajawal", sans-serif';
+                ctx.font = 'bold 23px "Tajawal", sans-serif';
                 ctx.fillText('مع خالص الشكر والتقدير والاعتزاز.', W / 2, currentY);
 
-                // 9. التذييل: تاريخ المشاركة، الإشراف، والرقم المرجعي
-                const footerY = H - 220;
+                const footerY = H - 146;
                 ctx.strokeStyle = 'rgba(18, 55, 143, 0.25)';
-                ctx.lineWidth = 2;
+                ctx.lineWidth = 1.5;
                 ctx.beginPath();
-                ctx.moveTo(260, footerY - 55);
-                ctx.lineTo(W - 260, footerY - 55);
+                ctx.moveTo(175, footerY - 36);
+                ctx.lineTo(W - 175, footerY - 36);
                 ctx.stroke();
 
-                // اليمين: تاريخ المشاركة ورقم الشهادة
                 ctx.textAlign = 'right';
                 ctx.fillStyle = '#12378f';
-                ctx.font = 'bold 30px "Tajawal", sans-serif';
-                ctx.fillText(`تاريخ المشاركة: ${certInfo.dateStr}`, W - 280, footerY);
+                ctx.font = 'bold 20px "Tajawal", sans-serif';
+                ctx.fillText(`تاريخ المشاركة: ${certInfo.dateStr}`, W - 188, footerY);
                 ctx.fillStyle = '#475569';
-                ctx.font = '24px "Tajawal", sans-serif';
-                ctx.fillText(`رقم الشهادة: ${certInfo.certNumber}`, W - 280, footerY + 46);
+                ctx.font = '16px "Tajawal", sans-serif';
+                ctx.fillText(`رقم الشهادة: ${certInfo.certNumber}`, W - 188, footerY + 30);
 
-                // الوسط: ختم الفعالية
                 ctx.textAlign = 'center';
                 ctx.save();
                 ctx.strokeStyle = '#0284c7';
-                ctx.lineWidth = 4;
+                ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.arc(W / 2, footerY + 12, 62, 0, Math.PI * 2);
+                ctx.arc(W / 2, footerY + 8, 41, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.fillStyle = '#0b245e';
-                ctx.font = 'bold 22px "Tajawal", sans-serif';
-                ctx.fillText('رسالة إلى', W / 2, footerY + 4);
-                ctx.fillText('لغتي العربية', W / 2, footerY + 32);
+                ctx.font = 'bold 15px "Tajawal", sans-serif';
+                ctx.fillText('رسالة إلى', W / 2, footerY + 3);
+                ctx.fillText('لغتي العربية', W / 2, footerY + 21);
                 ctx.restore();
 
-                // اليسار: المعلمة / المديرة إن وجدت
                 ctx.textAlign = 'left';
                 ctx.fillStyle = '#12378f';
-                ctx.font = 'bold 30px "Tajawal", sans-serif';
+                ctx.font = 'bold 20px "Tajawal", sans-serif';
                 if (certInfo.teacherName) {
                     const rolePrefix = certInfo.roleLabel ? `${certInfo.roleLabel}: ` : '';
-                    ctx.fillText(`${rolePrefix}${certInfo.teacherName}`, 280, footerY);
+                    ctx.fillText(`${rolePrefix}${certInfo.teacherName}`, 188, footerY);
                 }
                 if (certInfo.principalName) {
                     ctx.fillStyle = '#475569';
-                    ctx.font = 'bold 26px "Tajawal", sans-serif';
-                    ctx.fillText(`مديرة المدرسة: ${certInfo.principalName}`, 280, footerY + 46);
+                    ctx.font = 'bold 17px "Tajawal", sans-serif';
+                    ctx.fillText(`مديرة المدرسة: ${certInfo.principalName}`, 188, footerY + 30);
                 }
 
-                return canvas.toDataURL('image/png', 1.0);
+                const resultDataUrl = canvas.toDataURL('image/png');
+                canvas.width = 0;
+                canvas.height = 0;
+                return resultDataUrl;
             }
 
-            function downloadCertificateAsPdf(certInfo, imageDataUrl) {
+            function downloadCertificateAsImage(certInfo, imageDataUrl) {
                 try {
-                    if (!window.jspdf || !window.jspdf.jsPDF) {
-                        showToast('جاري تجهيز أداة PDF، يرجى المحاولة بعد لحظة.', 'error');
-                        return;
-                    }
-                    const { jsPDF } = window.jspdf;
-                    const pdf = new jsPDF({
-                        orientation: 'landscape',
-                        unit: 'mm',
-                        format: 'a4'
-                    });
-                    pdf.addImage(imageDataUrl, 'PNG', 0, 0, 297, 210);
-                    const safeFileName = `شهادة_شكر_${(certInfo.name || 'مشاركة').replace(/\s+/g, '_')}.pdf`;
-                    pdf.save(safeFileName);
-                    showToast('تم تحميل شهادة المشاركة بصيغة PDF بنجاح!');
+                    const safeFileName = `شهادة_شكر_${(certInfo.name || 'مشاركة').replace(/\s+/g, '_')}.png`;
+                    const link = document.createElement('a');
+                    link.href = imageDataUrl;
+                    link.download = safeFileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    showToast('تم تحميل صورة الشهادة بنجاح!');
                 } catch (err) {
-                    console.error('خطأ في تصدير PDF:', err);
-                    showToast('حدث خطأ أثناء تحميل ملف PDF.', 'error');
+                    console.error('خطأ في تحميل صورة الشهادة:', err);
+                    showToast('حدث خطأ أثناء تحميل صورة الشهادة.', 'error');
                 }
             }
 
             async function openCertificateModalForSubmission(certInfo) {
-                const imageDataUrl = await renderCertificateCanvasImage(certInfo);
-                latestGeneratedCertificate = { info: certInfo, imageDataUrl };
+                try {
+                    const imageDataUrl = await renderCertificateCanvasImage(certInfo);
+                    latestGeneratedCertificate = { info: certInfo, imageDataUrl };
 
-                document.getElementById('certificatePreviewImage').src = imageDataUrl;
-                const modal = document.getElementById('certificateModal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+                    document.getElementById('certificatePreviewImage').src = imageDataUrl;
+                    const modal = document.getElementById('certificateModal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                } catch (err) {
+                    console.error('تعذر عرض معاينة الشهادة:', err);
+                }
             }
 
-            document.getElementById('downloadCertificatePdfBtn').addEventListener('click', () => {
+            document.getElementById('downloadCertificateImageBtn').addEventListener('click', () => {
                 if (latestGeneratedCertificate) {
-                    downloadCertificateAsPdf(latestGeneratedCertificate.info, latestGeneratedCertificate.imageDataUrl);
+                    downloadCertificateAsImage(latestGeneratedCertificate.info, latestGeneratedCertificate.imageDataUrl);
                 }
             });
 
@@ -2766,7 +2725,7 @@
                             </p>
                         </div>
                         <button type="button" data-reprint-cert="${escapeHTML(cert.id)}" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-umber-950 font-bold text-xs cursor-pointer transition-colors">
-                            <i class="fa-solid fa-file-pdf ml-1"></i>معاينة / PDF
+                            <i class="fa-solid fa-image ml-1"></i>معاينة / صورة
                         </button>
                     </div>
                 `).join('');
@@ -2906,7 +2865,6 @@
                         createdAtMillis: nowMillis
                     });
 
-                    // إصدار شهادة مشاركة مستقلة برقم مرجعي فريد مرتبط بمعرف المشاركة لمنع التكرار
                     const certNumber = 'AR-' + nowMillis.toString(36).toUpperCase().slice(-6);
                     const certInfo = {
                         submissionId: createdMsgRef.id,
