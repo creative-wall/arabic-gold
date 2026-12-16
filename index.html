@@ -9,7 +9,7 @@
     <!-- تحميل خطوط عربية تراثية وعصرية من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <!-- تحميل أيقونات Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
@@ -1111,36 +1111,36 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- نافذة شهادة المشاركة الإلكترونية الفورية (صورة PNG فقط) -->
+    <!-- نافذة شهادة المشاركة الإلكترونية الفورية (صورة PNG متناسقة) -->
     <!-- ========================================================= -->
-    <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-5 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl border-2 border-gold-400 relative space-y-5 my-auto">
-            <button type="button" id="closeCertificateModalBtn" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-umber-100 hover:bg-umber-200 text-umber-800 flex items-center justify-center cursor-pointer transition-colors">
+    <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md sm:max-w-lg w-full p-4 sm:p-5 shadow-2xl border-2 border-gold-400 relative space-y-3.5 my-auto mx-auto">
+            <button type="button" id="closeCertificateModalBtn" aria-label="إغلاق" class="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-umber-100 hover:bg-umber-200 text-umber-800 flex items-center justify-center cursor-pointer transition-colors">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="text-center space-y-2 pt-1">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-300 mx-auto flex items-center justify-center text-2xl shadow-lg border border-gold-400/50">
+            <div class="text-center space-y-1 pt-1">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-umber-900 to-umber-800 text-gold-300 mx-auto flex items-center justify-center text-lg shadow-md border border-gold-400/50">
                     <i class="fa-solid fa-award"></i>
                 </div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-umber-950 leading-relaxed">
+                <h3 class="text-sm sm:text-base font-extrabold text-umber-950 leading-snug px-6">
                     شكرًا لمشاركتك، نعتز بمساهمتك في الاحتفاء بلغتنا العربية
                 </h3>
-                <p class="text-xs sm:text-sm text-umber-600">
-                    تم إصدار شهادة شكر وتقدير إلكترونية باسمكِ (مقاس A4 أفقي) وجاهزة للتحميل الفوري كصورة
+                <p class="text-[11px] text-umber-600">
+                    تم إصدار شهادة شكر وتقدير إلكترونية باسمك بمقاس A4 أفقي وجاهزة للتحميل والطباعة
                 </p>
             </div>
 
-            <div class="rounded-2xl overflow-hidden border-2 border-umber-200 shadow-inner bg-umber-50 p-2 flex items-center justify-center">
-                <img id="certificatePreviewImage" src="" alt="معاينة شهادة الشكر والتقدير" class="w-full h-auto rounded-xl shadow-md">
+            <div class="rounded-2xl overflow-hidden border border-umber-200 shadow-inner bg-umber-50 p-2 flex items-center justify-center mx-auto">
+                <img id="certificatePreviewImage" src="" alt="معاينة شهادة الشكر والتقدير" class="w-full max-h-[38vh] sm:max-h-[42vh] object-contain rounded-xl shadow-sm">
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-                <button type="button" id="downloadCertificateImageBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-l from-umber-900 via-umber-800 to-umber-900 hover:from-umber-800 hover:to-umber-700 text-gold-300 font-extrabold text-sm sm:text-base shadow-xl transition-all active:scale-95 cursor-pointer">
-                    <i class="fa-solid fa-image text-lg text-gold-400"></i>
-                    <span>تحميل صورة الشهادة</span>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2 pt-0.5">
+                <button type="button" id="downloadCertificateImageBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-l from-umber-900 via-umber-800 to-umber-900 hover:from-umber-800 hover:to-umber-700 text-gold-300 font-extrabold text-xs sm:text-sm shadow-lg transition-all active:scale-95 cursor-pointer">
+                    <i class="fa-solid fa-image text-sm text-gold-400"></i>
+                    <span>تحميل صورة الشهادة (A4)</span>
                 </button>
-                <button type="button" id="dismissCertificateBtn" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-umber-100 hover:bg-umber-200 text-umber-800 font-bold text-xs sm:text-sm cursor-pointer transition-colors">
+                <button type="button" id="dismissCertificateBtn" class="w-full sm:w-auto px-4 py-2.5 rounded-2xl bg-umber-100 hover:bg-umber-200 text-umber-800 font-bold text-xs sm:text-sm cursor-pointer transition-colors">
                     العودة إلى الحائط
                 </button>
             </div>
@@ -2540,7 +2540,7 @@
             });
 
             // =========================================================
-            // نظام توليد شهادة المشاركة الإلكترونية الرسمية (صورة PNG عالية الجودة مقاس A4 أفقي)
+            // نظام توليد شهادة المشاركة الإلكترونية الرسمية (صورة PNG متناسقة)
             // =========================================================
             function loadOptionalImage(src) {
                 return new Promise((resolve) => {
@@ -2582,19 +2582,21 @@
                     if (document.fonts && document.fonts.ready) {
                         await Promise.race([
                             document.fonts.ready,
-                            new Promise(res => setTimeout(res, 1200))
+                            new Promise(res => setTimeout(res, 1500))
                         ]);
                     }
                 } catch (e) {}
 
-                const W = 1654;
-                const H = 1170;
+                // أبعاد A4 أفقي قياسية عالية الدقة للتحميل والطباعة (نسبة العرض إلى الارتفاع 1.414:1)
+                const W = 1754;
+                const H = 1240;
                 const canvas = document.createElement('canvas');
                 canvas.width = W;
                 canvas.height = H;
                 const ctx = canvas.getContext('2d');
                 if (!ctx) return '';
 
+                // خلفية متدرجة ناعمة بنفس الهوية البصرية
                 const bgGrad = ctx.createLinearGradient(0, 0, W, H);
                 bgGrad.addColorStop(0, '#f8fbff');
                 bgGrad.addColorStop(0.5, '#ffffff');
@@ -2602,54 +2604,58 @@
                 ctx.fillStyle = bgGrad;
                 ctx.fillRect(0, 0, W, H);
 
+                // نقوش هندسية خفيفة في الخلفية
                 ctx.save();
                 ctx.strokeStyle = 'rgba(14, 165, 233, 0.06)';
                 ctx.lineWidth = 1.5;
-                for (let gx = 80; gx < W; gx += 110) {
-                    for (let gy = 80; gy < H; gy += 110) {
+                for (let gx = 85; gx < W; gx += 115) {
+                    for (let gy = 85; gy < H; gy += 115) {
                         ctx.beginPath();
-                        ctx.moveTo(gx, gy - 30);
-                        ctx.lineTo(gx + 30, gy);
-                        ctx.lineTo(gx, gy + 30);
-                        ctx.lineTo(gx - 30, gy);
+                        ctx.moveTo(gx, gy - 32);
+                        ctx.lineTo(gx + 32, gy);
+                        ctx.lineTo(gx, gy + 32);
+                        ctx.lineTo(gx - 32, gy);
                         ctx.closePath();
                         ctx.stroke();
                     }
                 }
                 ctx.restore();
 
+                // الأشرطة الجانبية الزرقاء الملكية والذهبية السماوية
                 const sideGrad = ctx.createLinearGradient(0, 0, 0, H);
                 sideGrad.addColorStop(0, '#051536');
                 sideGrad.addColorStop(0.5, '#0b245e');
                 sideGrad.addColorStop(1, '#051536');
                 ctx.fillStyle = sideGrad;
-                ctx.fillRect(0, 0, 50, H);
-                ctx.fillRect(W - 50, 0, 50, H);
+                ctx.fillRect(0, 0, 52, H);
+                ctx.fillRect(W - 52, 0, 52, H);
 
                 ctx.fillStyle = '#0ea5e9';
-                ctx.fillRect(50, 0, 8, H);
-                ctx.fillRect(W - 58, 0, 8, H);
+                ctx.fillRect(52, 0, 8, H);
+                ctx.fillRect(W - 60, 0, 8, H);
 
+                // الإطار المزدوج الفاخر
                 ctx.strokeStyle = '#0b245e';
                 ctx.lineWidth = 4;
-                ctx.strokeRect(84, 58, W - 168, H - 116);
+                ctx.strokeRect(88, 60, W - 176, H - 120);
 
                 ctx.strokeStyle = '#0ea5e9';
                 ctx.lineWidth = 2;
-                ctx.strokeRect(98, 72, W - 196, H - 144);
+                ctx.strokeRect(104, 76, W - 208, H - 152);
 
+                // زخارف الزوايا الدائرية
                 const corners = [
-                    [98, 72], [W - 98, 72],
-                    [98, H - 72], [W - 98, H - 72]
+                    [104, 76], [W - 104, 76],
+                    [104, H - 76], [W - 104, H - 76]
                 ];
                 ctx.fillStyle = '#0b245e';
                 corners.forEach(([cx, cy]) => {
                     ctx.beginPath();
-                    ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+                    ctx.arc(cx, cy, 12, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.fillStyle = '#38bdf8';
                     ctx.beginPath();
-                    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+                    ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.fillStyle = '#0b245e';
                 });
@@ -2657,11 +2663,12 @@
                 if ('direction' in ctx) ctx.direction = 'rtl';
                 ctx.textAlign = 'center';
 
+                // الشعار أو أيقونة حرف الضاد في أعلى الشهادة
                 const logoImg = await loadOptionalImage(certInfo.logoDataUrl);
-                let currentY = 122;
+                let currentY = 126;
                 if (logoImg) {
-                    const maxLogoH = 96;
-                    const ratio = Math.min(175 / logoImg.width, maxLogoH / logoImg.height);
+                    const maxLogoH = 98;
+                    const ratio = Math.min(185 / logoImg.width, maxLogoH / logoImg.height);
                     const lw = logoImg.width * ratio;
                     const lh = logoImg.height * ratio;
                     ctx.drawImage(logoImg, (W - lw) / 2, currentY - 24, lw, lh);
@@ -2671,118 +2678,140 @@
                     ctx.save();
                     ctx.fillStyle = '#0b245e';
                     ctx.beginPath();
-                    ctx.arc(W / 2, badgeY, 42, 0, Math.PI * 2);
+                    ctx.arc(W / 2, badgeY, 44, 0, Math.PI * 2);
                     ctx.fill();
                     ctx.strokeStyle = '#38bdf8';
                     ctx.lineWidth = 3.5;
                     ctx.stroke();
 
                     ctx.fillStyle = '#7dd3fc';
-                    ctx.font = 'bold 38px "Aref Ruqaa", "Amiri", serif';
-                    ctx.fillText('ض', W / 2, badgeY + 13);
+                    ctx.font = 'bold 40px "Aref Ruqaa", "Amiri", serif';
+                    ctx.fillText('ض', W / 2, badgeY + 14);
                     ctx.restore();
-                    currentY += 96;
+                    currentY += 100;
                 }
 
+                // اسم المدرسة إن وُجد
                 if (certInfo.schoolName) {
                     ctx.fillStyle = '#12378f';
-                    ctx.font = 'bold 23px "Tajawal", sans-serif';
+                    ctx.font = 'bold 26px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
                     ctx.fillText(certInfo.schoolName, W / 2, currentY);
-                    currentY += 36;
+                    currentY += 38;
                 }
 
+                // عنوان المبادرة واليوم العالمي
                 ctx.fillStyle = '#0284c7';
-                ctx.font = 'bold 23px "Tajawal", sans-serif';
+                ctx.font = 'bold 25px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
                 ctx.fillText('❖  مبادرة: رسالة إلى لغتي العربية  •  اليوم العالمي للغة العربية  ❖', W / 2, currentY);
-                currentY += 74;
+                currentY += 76;
 
+                // عنوان الشهادة بخط ديواني عربي أنيق ومميز
                 ctx.fillStyle = '#051536';
-                ctx.font = 'bold 64px "Aref Ruqaa", "Amiri", serif';
+                ctx.font = 'bold 74px "Aref Ruqaa", "Amiri", serif';
                 ctx.fillText('شهادة شكر وتقدير', W / 2, currentY);
-                currentY += 24;
+                currentY += 26;
 
-                const lineGrad = ctx.createLinearGradient(W / 2 - 280, 0, W / 2 + 280, 0);
+                // خط فاصل متدرج أنيق
+                const lineGrad = ctx.createLinearGradient(W / 2 - 310, 0, W / 2 + 310, 0);
                 lineGrad.addColorStop(0, 'rgba(14, 165, 233, 0)');
                 lineGrad.addColorStop(0.5, '#0ea5e9');
                 lineGrad.addColorStop(1, 'rgba(14, 165, 233, 0)');
                 ctx.fillStyle = lineGrad;
-                ctx.fillRect(W / 2 - 280, currentY, 560, 4);
-                currentY += 42;
-
-                ctx.fillStyle = '#1e3a8a';
-                ctx.font = 'bold 24px "Tajawal", sans-serif';
-                ctx.fillText('تتقدم إدارة مبادرة «رسالة إلى لغتي العربية» بخالص الشكر وعظيم الامتنان إلى:', W / 2, currentY);
-                currentY += 54;
-
-                ctx.fillStyle = 'rgba(14, 165, 233, 0.08)';
-                ctx.fillRect(W / 2 - 430, currentY - 42, 860, 58);
-
-                ctx.fillStyle = '#0b245e';
-                ctx.font = 'bold 44px "Amiri", serif';
-                const participantDisplay = certInfo.grade
-                    ? `${certInfo.name} (${certInfo.grade})`
-                    : certInfo.name;
-                ctx.fillText(participantDisplay, W / 2, currentY);
+                ctx.fillRect(W / 2 - 310, currentY, 620, 4);
                 currentY += 50;
 
+                // العبارة الافتتاحية المحددة (صادرة من إدارة المدرسة بصيغة محايدة)
+                ctx.fillStyle = '#1e3a8a';
+                ctx.font = 'bold 31px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                ctx.fillText('تتقدم إدارة المدرسة بخالص الشكر والتقدير إلى:', W / 2, currentY);
+                currentY += 66;
+
+                // اسم المشارك كما كتبه في نموذج المشاركة تماماً بدون أي تعديل أو إضافة وبخط عربي عريض وواضح
+                const exactParticipantName = String(certInfo.name || '').trim();
+                ctx.font = 'bold 54px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                const nameTextWidth = ctx.measureText(exactParticipantName).width;
+                const boxWidth = Math.min(W - 280, Math.max(700, nameTextWidth + 160));
+                const boxHeight = 76;
+                const boxX = (W - boxWidth) / 2;
+                const boxY = currentY - 52;
+
+                // شريط اسم المشارك المميز مع حدود جانبية ناعمة
+                ctx.fillStyle = 'rgba(14, 165, 233, 0.10)';
+                ctx.fillRect(boxX, boxY, boxWidth, boxHeight);
+                ctx.fillStyle = '#0ea5e9';
+                ctx.fillRect(boxX, boxY, 6, boxHeight);
+                ctx.fillRect(boxX + boxWidth - 6, boxY, 6, boxHeight);
+
+                ctx.fillStyle = '#0b245e';
+                ctx.fillText(exactParticipantName, W / 2, currentY);
+                currentY += 64;
+
+                // الفقرة الأولى من نص الشكر بخط IBM Plex Sans Arabic / Tajawal واضح ومريح للقراءة
                 ctx.fillStyle = '#0f172a';
-                ctx.font = '23px "Amiri", serif';
-                const paragraph1 = 'تقديرًا للمشاركة القيّمة والإسهام المميز في مبادرة «رسالة إلى لغتي العربية»، احتفاءً باليوم العالمي للغة العربية، وإسهامًا في إبراز مكانة لغتنا العربية وجمال مفرداتها وعمق معانيها.';
-                currentY = drawWrappedCanvasText(ctx, paragraph1, W / 2, currentY, W - 310, 35);
-                currentY += 6;
+                ctx.font = '500 28px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                const paragraph1 = 'تقديرًا للمشاركة المميزة في مبادرة «رسالة إلى لغتي العربية»، وما قدمته من إسهام جميل يعكس الاعتزاز بلغتنا العربية، ويُبرز مكانتها الرفيعة وجمال حروفها وثراء مفرداتها.';
+                currentY = drawWrappedCanvasText(ctx, paragraph1, W / 2, currentY, W - 310, 44);
+                currentY += 16;
 
-                const paragraph2 = 'لقد أضافت هذه المشاركة أثرًا جميلًا للمبادرة، وعكست الاعتزاز بلغتنا العربية والاهتمام بها، وأسهمت في تعزيز حضورها ونشر محبتها بين أفراد المجتمع.';
-                currentY = drawWrappedCanvasText(ctx, paragraph2, W / 2, currentY, W - 310, 35);
-                currentY += 6;
+                // الفقرة الثانية من نص الشكر
+                const paragraph2 = 'لقد كانت مشاركتك إضافة قيّمة أسهمت في إثراء المبادرة، وتعزيز حضور لغتنا العربية والاحتفاء بها، ونشر محبتها والاعتزاز بها.';
+                currentY = drawWrappedCanvasText(ctx, paragraph2, W / 2, currentY, W - 310, 44);
+                currentY += 18;
 
-                const paragraph3 = 'شكرًا على هذه المشاركة المميزة، وعلى كل حرف كُتب حبًا واعتزازًا بلغتنا العربية، سائلين الله دوام التوفيق والنجاح، ومزيدًا من العطاء والإبداع.';
-                currentY = drawWrappedCanvasText(ctx, paragraph3, W / 2, currentY, W - 310, 35);
-                currentY += 10;
+                // عبارة الدعاء والختام
+                ctx.fillStyle = '#1e293b';
+                ctx.font = '600 27px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                ctx.fillText('سائلين الله دوام التوفيق والتميز، ومزيدًا من العطاء والإبداع والنجاح.', W / 2, currentY);
+                currentY += 48;
 
-                ctx.fillStyle = '#12378f';
-                ctx.font = 'bold 23px "Tajawal", sans-serif';
-                ctx.fillText('مع خالص الشكر والتقدير والاعتزاز.', W / 2, currentY);
+                // الشعار الختامي
+                ctx.fillStyle = '#0284c7';
+                ctx.font = 'bold 28px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                ctx.fillText('بلغتنا نعتز، وبحروفها نبدع.', W / 2, currentY);
 
-                const footerY = H - 146;
+                // التذييل السفلي: التاريخ، رقم الشهادة، الختم، وأسماء المشرفة والمديرة بخط موحد وواضح
+                const footerY = H - 150;
                 ctx.strokeStyle = 'rgba(18, 55, 143, 0.25)';
-                ctx.lineWidth = 1.5;
+                ctx.lineWidth = 1.8;
                 ctx.beginPath();
-                ctx.moveTo(175, footerY - 36);
-                ctx.lineTo(W - 175, footerY - 36);
+                ctx.moveTo(175, footerY - 38);
+                ctx.lineTo(W - 175, footerY - 38);
                 ctx.stroke();
 
                 ctx.textAlign = 'right';
                 ctx.fillStyle = '#12378f';
-                ctx.font = 'bold 20px "Tajawal", sans-serif';
-                ctx.fillText(`تاريخ المشاركة: ${certInfo.dateStr}`, W - 188, footerY);
+                ctx.font = 'bold 22px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                ctx.fillText(`تاريخ المشاركة: ${certInfo.dateStr}`, W - 190, footerY);
                 ctx.fillStyle = '#475569';
-                ctx.font = '16px "Tajawal", sans-serif';
-                ctx.fillText(`رقم الشهادة: ${certInfo.certNumber}`, W - 188, footerY + 30);
+                ctx.font = '600 19px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                ctx.fillText(`رقم الشهادة: ${certInfo.certNumber}`, W - 190, footerY + 34);
 
+                // الختم الدائري في المنتصف
                 ctx.textAlign = 'center';
                 ctx.save();
                 ctx.strokeStyle = '#0284c7';
                 ctx.lineWidth = 3;
                 ctx.beginPath();
-                ctx.arc(W / 2, footerY + 8, 41, 0, Math.PI * 2);
+                ctx.arc(W / 2, footerY + 10, 44, 0, Math.PI * 2);
                 ctx.stroke();
                 ctx.fillStyle = '#0b245e';
-                ctx.font = 'bold 15px "Tajawal", sans-serif';
-                ctx.fillText('رسالة إلى', W / 2, footerY + 3);
-                ctx.fillText('لغتي العربية', W / 2, footerY + 21);
+                ctx.font = 'bold 16px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                ctx.fillText('رسالة إلى', W / 2, footerY + 4);
+                ctx.fillText('لغتي العربية', W / 2, footerY + 24);
                 ctx.restore();
 
+                // المسميات والتوقيعات على اليسار
                 ctx.textAlign = 'left';
                 ctx.fillStyle = '#12378f';
-                ctx.font = 'bold 20px "Tajawal", sans-serif';
+                ctx.font = 'bold 22px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
                 if (certInfo.teacherName) {
                     const rolePrefix = certInfo.roleLabel ? `${certInfo.roleLabel}: ` : '';
-                    ctx.fillText(`${rolePrefix}${certInfo.teacherName}`, 188, footerY);
+                    ctx.fillText(`${rolePrefix}${certInfo.teacherName}`, 190, footerY);
                 }
                 if (certInfo.principalName) {
                     ctx.fillStyle = '#475569';
-                    ctx.font = 'bold 17px "Tajawal", sans-serif';
-                    ctx.fillText(`مديرة المدرسة: ${certInfo.principalName}`, 188, footerY + 30);
+                    ctx.font = 'bold 20px "IBM Plex Sans Arabic", "Tajawal", sans-serif';
+                    ctx.fillText(`مديرة المدرسة: ${certInfo.principalName}`, 190, footerY + 34);
                 }
 
                 const resultDataUrl = canvas.toDataURL('image/png');
