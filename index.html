@@ -58,8 +58,8 @@
     <style>
         .reveal-section {
             opacity: 0;
-            transform: translateY(24px);
-            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(20px);
+            transition: opacity 0.65s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal-section.visible {
             opacity: 1;
@@ -71,7 +71,7 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: shimmer 5s linear infinite;
+            animation: shimmer 6s linear infinite;
         }
         @keyframes shimmer {
             to { background-position: 200% center; }
@@ -82,6 +82,10 @@
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }
+        /* تدرج ضوئي خفيف بديل عن blur-3xl لتفادي استهلاك ذاكرة GPU في سفاري iOS */
+        .hero-radial-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.22) 0%, rgba(14, 165, 233, 0) 70%);
         }
     </style>
 </head>
@@ -108,11 +112,11 @@
             </svg>
         </div>
 
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gold-500/15 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="absolute inset-0 hero-radial-glow pointer-events-none"></div>
 
         <!-- شريط علوي للمشاركة والصلاحيات -->
         <header class="relative z-10 max-w-6xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2 bg-umber-950/70 backdrop-blur-md px-4 py-1.5 rounded-full border border-gold-500/40 text-gold-200 text-xs sm:text-sm font-medium shadow-sm">
+            <div class="flex items-center gap-2 bg-umber-950/85 px-4 py-1.5 rounded-full border border-gold-500/40 text-gold-200 text-xs sm:text-sm font-medium shadow-sm">
                 <i class="fa-solid fa-feather-pointed text-gold-400"></i>
                 <span>اليوم العالمي للغة العربية • ١٨ ديسمبر</span>
             </div>
@@ -149,12 +153,12 @@
         <!-- القسم الترحيبي الرئيسي -->
         <div class="relative z-10 max-w-4xl mx-auto px-4 pt-6 pb-14 text-center">
             <div id="schoolLogoContainer" class="hidden mb-4 justify-center">
-                <div class="p-2 rounded-2xl bg-umber-950/75 border border-gold-400/50 shadow-xl backdrop-blur-md">
+                <div class="p-2 rounded-2xl bg-umber-950/85 border border-gold-400/50 shadow-xl">
                     <img id="displaySchoolLogo" src="" alt="شعار المدرسة أو الجهة" class="h-16 sm:h-20 w-auto max-w-[180px] object-contain rounded-xl">
                 </div>
             </div>
 
-            <div class="inline-flex items-center gap-2 mb-4 px-5 py-1.5 rounded-full bg-umber-950/80 border border-gold-500/40 text-gold-300 text-xs sm:text-sm shadow-inner">
+            <div class="inline-flex items-center gap-2 mb-4 px-5 py-1.5 rounded-full bg-umber-950/85 border border-gold-500/40 text-gold-300 text-xs sm:text-sm shadow-inner">
                 <span class="text-gold-400">❖</span>
                 <span>بوحٌ ووفاءٌ للغة الضاد والبيان</span>
                 <span class="text-gold-400">❖</span>
@@ -169,7 +173,7 @@
             </p>
 
             <!-- بطاقة بيانات المدرسة والمسميات المخصصة -->
-            <div id="schoolInfoBanner" class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 bg-umber-950/80 backdrop-blur-md border border-gold-500/40 px-6 py-3.5 rounded-2xl text-xs sm:text-sm text-cream-100 shadow-xl">
+            <div id="schoolInfoBanner" class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-5 bg-umber-950/85 border border-gold-500/40 px-6 py-3.5 rounded-2xl text-xs sm:text-sm text-cream-100 shadow-xl">
                 <div id="schoolNameBlock" class="flex items-center gap-2">
                     <i class="fa-solid fa-school text-gold-400"></i>
                     <span class="text-umber-300">المدرسة / الجهة:</span>
@@ -528,8 +532,6 @@
         <!-- ========================================================= -->
         <section id="did-you-know" class="reveal-section">
             <div class="bg-gradient-to-br from-umber-900 via-umber-950 to-umber-900 text-cream-50 rounded-3xl p-6 sm:p-10 shadow-2xl border border-gold-500/40 relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-40 h-40 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
-
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-umber-800">
                     <div>
                         <span class="inline-flex items-center gap-1.5 text-gold-400 text-xs sm:text-sm font-bold mb-1">
@@ -753,7 +755,7 @@
                                 <i class="fa-solid fa-paperclip text-gold-600"></i>
                                 <span>إرفاق وسائط إبداعية <span class="text-umber-500 font-normal">(اختياري)</span></span>
                             </span>
-                            <span class="text-[11px] text-umber-500">صورة (٥ ميجا) • صوت (١٥ ميجا) • فيديو قصير (٥٠ ميجا)</span>
+                            <span class="text-[11px] text-umber-500">صورة (٥ ميجا) • صوت (١٥ ميجا) • فيديو قصير (٣٠ ميجا)</span>
                         </div>
 
                         <div class="flex flex-wrap gap-2.5">
@@ -832,6 +834,14 @@
                 </div>
 
                 <div id="messagesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+                <!-- زر تحميل المزيد لحماية ذاكرة الآيفون من تحميل مئات المشاركات دفعة واحدة -->
+                <div id="loadMoreWrapper" class="hidden mt-6 text-center">
+                    <button type="button" id="loadMoreMessagesBtn" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white hover:bg-umber-50 text-umber-900 font-bold text-xs sm:text-sm border border-umber-300 shadow-sm transition-all cursor-pointer">
+                        <i class="fa-solid fa-angles-down text-gold-600"></i>
+                        <span id="loadMoreBtnText">عرض المزيد من المشاركات</span>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -923,7 +933,7 @@
     <!-- ========================================================= -->
     <!-- نافذة تسجيل الدخول -->
     <!-- ========================================================= -->
-    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-gold-400 relative">
             <button type="button" id="closeAuthModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-umber-100 hover:bg-umber-200 text-umber-800 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -979,7 +989,7 @@
     <!-- ========================================================= -->
     <!-- نافذة مشاركة الرابط -->
     <!-- ========================================================= -->
-    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-gold-400 relative text-center space-y-4">
             <button type="button" id="closeShareModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-umber-100 hover:bg-umber-200 text-umber-800 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -1001,7 +1011,7 @@
     <!-- ========================================================= -->
     <!-- نافذة تعديل بيانات معلمة -->
     <!-- ========================================================= -->
-    <div id="editTeacherModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div id="editTeacherModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
         <div class="bg-umber-950 text-cream-50 rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-gold-400 relative space-y-4 max-h-[90vh] overflow-y-auto">
             <button type="button" id="closeEditTeacherModalBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-umber-800 hover:bg-umber-700 text-cream-50 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -1064,7 +1074,7 @@
     <!-- ========================================================= -->
     <!-- نافذة معاينة وإدارة مشاركات معلمة -->
     <!-- ========================================================= -->
-    <div id="adminInspectSpaceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div id="adminInspectSpaceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
         <div class="bg-umber-950 text-cream-50 rounded-3xl max-w-3xl w-full p-6 shadow-2xl border-2 border-gold-400 relative space-y-4 max-h-[88vh] flex flex-col">
             <div class="flex items-center justify-between border-b border-umber-800 pb-3">
                 <div>
@@ -1082,7 +1092,7 @@
     <!-- ========================================================= -->
     <!-- نافذة تغيير كلمة مرور المسؤولة العامة -->
     <!-- ========================================================= -->
-    <div id="changeAdminPassModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div id="changeAdminPassModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
         <div class="bg-umber-950 text-cream-50 rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-gold-400 relative space-y-4">
             <button type="button" id="closeChangeAdminPassBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-umber-800 hover:bg-umber-700 text-cream-50 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -1103,7 +1113,7 @@
     <!-- ========================================================= -->
     <!-- نافذة شهادة المشاركة الإلكترونية الفورية (صورة PNG فقط) -->
     <!-- ========================================================= -->
-    <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-5 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-7 shadow-2xl border-2 border-gold-400 relative space-y-5 my-auto">
             <button type="button" id="closeCertificateModalBtn" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-umber-100 hover:bg-umber-200 text-umber-800 flex items-center justify-center cursor-pointer transition-colors">
                 <i class="fa-solid fa-xmark"></i>
@@ -1143,7 +1153,7 @@
     <div id="toastContainer" class="fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ========================================================= -->
-    <!-- البرمجة والتفاعلات السحابية الفورية -->
+    <!-- البرمجة والتفاعلات السحابية الفورية (محسنة للآيفون وسفاري) -->
     <!-- ========================================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -1203,6 +1213,52 @@
                     timestamp: '١٨ ديسمبر'
                 }
             ];
+
+            // =========================================================
+            // إدارة الذاكرة وروابط Blob URL لمنع انهيار سفاري iOS
+            // =========================================================
+            const blobUrlCache = new Map();
+            let visibleMessagesLimit = 12;
+
+            function dataUrlToBlobUrl(cacheKey, dataUrl) {
+                if (!dataUrl) return '';
+                if (!dataUrl.startsWith('data:')) return dataUrl;
+                if (blobUrlCache.has(cacheKey)) return blobUrlCache.get(cacheKey);
+                try {
+                    const commaIdx = dataUrl.indexOf(',');
+                    if (commaIdx === -1) return dataUrl;
+                    const header = dataUrl.slice(0, commaIdx);
+                    const base64 = dataUrl.slice(commaIdx + 1);
+                    const mimeMatch = header.match(/data:([^;]+);base64/);
+                    const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+                    const byteChars = atob(base64);
+                    const byteArrays = [];
+                    const sliceSize = 65536;
+                    for (let offset = 0; offset < byteChars.length; offset += sliceSize) {
+                        const slice = byteChars.slice(offset, offset + sliceSize);
+                        const byteNumbers = new Array(slice.length);
+                        for (let i = 0; i < slice.length; i++) {
+                            byteNumbers[i] = slice.charCodeAt(i);
+                        }
+                        byteArrays.push(new Uint8Array(byteNumbers));
+                    }
+                    const blob = new Blob(byteArrays, { type: mime });
+                    const blobUrl = URL.createObjectURL(blob);
+                    blobUrlCache.set(cacheKey, blobUrl);
+                    return blobUrl;
+                } catch (e) {
+                    return dataUrl;
+                }
+            }
+
+            function cleanupAllBlobUrls() {
+                blobUrlCache.forEach((url) => {
+                    try { URL.revokeObjectURL(url); } catch (e) {}
+                });
+                blobUrlCache.clear();
+            }
+
+            window.addEventListener('pagehide', cleanupAllBlobUrls);
 
             function decodeLegacySpacePayload(encoded) {
                 if (!encoded) return null;
@@ -1374,8 +1430,20 @@
                 return { mediaData: '', mediaChunkIds: chunkIds };
             }
 
-            async function loadChunkedMediaForElement(spaceId, chunkIds, mediaEl, downloadAnchor) {
+            // تحميل كسول للأجزاء المقسمة بحيث لا تُحمل إلا عند ظهور البطاقة على الشاشة
+            const activeChunkLoads = new Set();
+            async function loadChunkedMediaForElement(msgId, spaceId, chunkIds, mediaEl, downloadAnchor, statusBadge) {
                 if (!db || !fbFsMod || !Array.isArray(chunkIds) || chunkIds.length === 0) return;
+                if (blobUrlCache.has(msgId)) {
+                    const cachedUrl = blobUrlCache.get(msgId);
+                    if (mediaEl) mediaEl.src = cachedUrl;
+                    if (downloadAnchor) downloadAnchor.href = cachedUrl;
+                    if (statusBadge) statusBadge.remove();
+                    return;
+                }
+                if (activeChunkLoads.has(msgId)) return;
+                activeChunkLoads.add(msgId);
+
                 try {
                     const chunksRef = fbFsMod.collection(db, 'artifacts', appId, 'public', 'data', `chunks_${spaceId}`);
                     const parts = await Promise.all(
@@ -1386,13 +1454,35 @@
                     );
                     const fullDataUrl = parts.join('');
                     if (fullDataUrl) {
-                        if (mediaEl) mediaEl.src = fullDataUrl;
-                        if (downloadAnchor) downloadAnchor.href = fullDataUrl;
+                        const lightweightBlobUrl = dataUrlToBlobUrl(msgId, fullDataUrl);
+                        if (mediaEl) mediaEl.src = lightweightBlobUrl;
+                        if (downloadAnchor) downloadAnchor.href = lightweightBlobUrl;
                     }
                 } catch (err) {
                     console.error('تعذر تحميل أجزاء الوسائط:', err);
+                } finally {
+                    activeChunkLoads.delete(msgId);
+                    if (statusBadge) statusBadge.remove();
                 }
             }
+
+            const lazyMediaObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const card = entry.target;
+                    lazyMediaObserver.unobserve(card);
+                    const msgId = card.dataset.msgId;
+                    const chunkIdsRaw = card.dataset.chunkIds;
+                    if (!msgId || !chunkIdsRaw) return;
+                    try {
+                        const chunkIds = JSON.parse(chunkIdsRaw);
+                        const mediaEl = card.querySelector('[data-chunked-el]');
+                        const dlAnchor = card.querySelector('[data-chunked-dl]');
+                        const statusBadge = card.querySelector('[data-chunked-status]');
+                        loadChunkedMediaForElement(msgId, currentSpaceId, chunkIds, mediaEl, dlAnchor, statusBadge);
+                    } catch (e) {}
+                });
+            }, { rootMargin: '200px 0px' });
 
             async function initCloudSync() {
                 try {
@@ -1765,32 +1855,37 @@
                     showToast('يرجى اختيار ملف صورة صالح للشعار.', 'error');
                     return;
                 }
-                const reader = new FileReader();
-                reader.onload = function(ev) {
-                    const img = new Image();
-                    img.onload = function() {
-                        const canvas = document.createElement('canvas');
-                        const maxDim = 260;
-                        let w = img.width;
-                        let h = img.height;
-                        if (w > maxDim || h > maxDim) {
-                            if (w > h) {
-                                h = Math.round((h * maxDim) / w);
-                                w = maxDim;
-                            } else {
-                                w = Math.round((w * maxDim) / h);
-                                h = maxDim;
-                            }
+                const objUrl = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = function() {
+                    URL.revokeObjectURL(objUrl);
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 240;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
                         }
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
-                        callback(canvas.toDataURL('image/png', 0.9));
-                    };
-                    img.src = ev.target.result;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const out = canvas.toDataURL('image/png', 0.88);
+                    canvas.width = 0;
+                    canvas.height = 0;
+                    callback(out);
                 };
-                reader.readAsDataURL(file);
+                img.onerror = function() {
+                    URL.revokeObjectURL(objUrl);
+                    showToast('تعذر قراءة ملف الصورة.', 'error');
+                };
+                img.src = objUrl;
             }
 
             function populateAdminCustomizationForm() {
@@ -2652,7 +2747,7 @@
                 const resultDataUrl = canvas.toDataURL('image/png');
                 canvas.width = 0;
                 canvas.height = 0;
-                return resultDataUrl;
+                return dataUrlToBlobUrl('cert_' + (certInfo.certNumber || Date.now()), resultDataUrl);
             }
 
             function downloadCertificateAsImage(certInfo, imageDataUrl) {
@@ -2712,7 +2807,7 @@
                     return;
                 }
 
-                listEl.innerHTML = cloudCertificatesList.map(cert => `
+                listEl.innerHTML = cloudCertificatesList.slice(0, 50).map(cert => `
                     <div class="bg-umber-950/80 border border-umber-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
                         <div class="space-y-0.5">
                             <div class="flex items-center gap-2">
@@ -2748,7 +2843,7 @@
             const mediaConfig = {
                 image: { input: document.getElementById('imageInput'), maxBytes: 5 * 1024 * 1024, label: 'الصورة' },
                 audio: { input: document.getElementById('audioInput'), maxBytes: 15 * 1024 * 1024, label: 'الملف الصوتي' },
-                video: { input: document.getElementById('videoInput'), maxBytes: 50 * 1024 * 1024, label: 'مقطع الفيديو' }
+                video: { input: document.getElementById('videoInput'), maxBytes: 30 * 1024 * 1024, label: 'مقطع الفيديو' }
             };
 
             let activePreviewUrl = null;
@@ -2784,9 +2879,9 @@
                     if (type === 'image') {
                         previewBox.innerHTML = `<img src="${activePreviewUrl}" alt="معاينة" class="max-h-44 rounded-xl object-contain">`;
                     } else if (type === 'audio') {
-                        previewBox.innerHTML = `<audio controls src="${activePreviewUrl}" class="w-full max-w-md"></audio>`;
+                        previewBox.innerHTML = `<audio controls preload="none" src="${activePreviewUrl}" class="w-full max-w-md"></audio>`;
                     } else if (type === 'video') {
-                        previewBox.innerHTML = `<video controls playsinline preload="metadata" src="${activePreviewUrl}" class="max-h-48 rounded-xl"></video>`;
+                        previewBox.innerHTML = `<video controls playsinline preload="none" src="${activePreviewUrl}" class="max-h-48 rounded-xl"></video>`;
                     }
                     document.getElementById('mediaPreviewContainer').classList.remove('hidden');
 
@@ -2904,10 +2999,16 @@
                 const btn = e.target.closest('button[data-filter]');
                 if (!btn) return;
                 currentFilter = btn.dataset.filter;
+                visibleMessagesLimit = 12;
                 document.querySelectorAll('.filter-btn').forEach(b => {
                     b.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-white text-umber-700 border border-umber-200 hover:bg-umber-100 transition-all cursor-pointer';
                 });
                 btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-umber-900 text-gold-300 transition-all cursor-pointer';
+                renderMessagesWall();
+            });
+
+            document.getElementById('loadMoreMessagesBtn').addEventListener('click', () => {
+                visibleMessagesLimit += 12;
                 renderMessagesWall();
             });
 
@@ -2929,10 +3030,13 @@
 
                 const grid = document.getElementById('messagesGrid');
                 const emptyState = document.getElementById('emptyState');
+                const loadMoreWrapper = document.getElementById('loadMoreWrapper');
+                const loadMoreBtnText = document.getElementById('loadMoreBtnText');
 
                 if (filtered.length === 0) {
                     grid.innerHTML = '';
                     emptyState.classList.remove('hidden');
+                    loadMoreWrapper.classList.add('hidden');
                     return;
                 }
 
@@ -2940,22 +3044,39 @@
                 const likedIds = getLikedIds();
                 grid.innerHTML = '';
 
-                filtered.forEach(msg => {
+                const itemsToRender = filtered.slice(0, visibleMessagesLimit);
+                if (filtered.length > visibleMessagesLimit) {
+                    loadMoreWrapper.classList.remove('hidden');
+                    loadMoreBtnText.textContent = `عرض المزيد من المشاركات (${filtered.length - visibleMessagesLimit} متبقية)`;
+                } else {
+                    loadMoreWrapper.classList.add('hidden');
+                }
+
+                itemsToRender.forEach(msg => {
                     const isLiked = likedIds.includes(msg.id);
                     const hasChunks = Array.isArray(msg.mediaChunkIds) && msg.mediaChunkIds.length > 0;
                     const hasMedia = msg.mediaType !== 'none' && (msg.mediaData || hasChunks);
 
+                    // تحويل Base64 إلى رابط Blob خفيف لتقليل استهلاك الذاكرة في سفاري الآيفون
+                    const resolvedMediaSrc = msg.mediaData
+                        ? dataUrlToBlobUrl(msg.id, msg.mediaData)
+                        : (blobUrlCache.get(msg.id) || '');
+
+                    const loadingStatusBadge = (hasChunks && !resolvedMediaSrc)
+                        ? `<div data-chunked-status="1" class="text-[11px] text-umber-500 text-center py-2"><i class="fa-solid fa-spinner fa-spin ml-1"></i>جاري تجهيز المرفق...</div>`
+                        : '';
+
                     let mediaHTML = '';
                     if (msg.mediaType === 'image' && hasMedia) {
-                        mediaHTML = `<div class="mt-3 rounded-2xl overflow-hidden border border-umber-200 bg-cream-50"><img src="${msg.mediaData || ''}" data-chunked-el="1" alt="مشاركة مصورة" class="w-full max-h-72 object-contain mx-auto"></div>`;
+                        mediaHTML = `<div class="mt-3 rounded-2xl overflow-hidden border border-umber-200 bg-cream-50">${loadingStatusBadge}<img src="${resolvedMediaSrc}" loading="lazy" data-chunked-el="1" alt="مشاركة مصورة" class="w-full max-h-72 object-contain mx-auto"></div>`;
                     } else if (msg.mediaType === 'audio' && hasMedia) {
-                        mediaHTML = `<div class="mt-3 p-3 rounded-2xl bg-cream-100 border border-umber-200"><audio controls src="${msg.mediaData || ''}" data-chunked-el="1" class="w-full"></audio></div>`;
+                        mediaHTML = `<div class="mt-3 p-3 rounded-2xl bg-cream-100 border border-umber-200">${loadingStatusBadge}<audio controls preload="none" src="${resolvedMediaSrc}" data-chunked-el="1" class="w-full"></audio></div>`;
                     } else if (msg.mediaType === 'video' && hasMedia) {
-                        mediaHTML = `<div class="mt-3 rounded-2xl overflow-hidden border border-umber-200 bg-black"><video controls playsinline preload="metadata" src="${msg.mediaData || ''}" data-chunked-el="1" class="w-full max-h-72 mx-auto"></video></div>`;
+                        mediaHTML = `<div class="mt-3 rounded-2xl overflow-hidden border border-umber-200 bg-black">${loadingStatusBadge}<video controls playsinline preload="none" src="${resolvedMediaSrc}" data-chunked-el="1" class="w-full max-h-72 mx-auto"></video></div>`;
                     }
 
                     const downloadBtnHTML = (canManageSpace && hasMedia)
-                        ? `<a href="${msg.mediaData || '#'}" data-chunked-dl="1" download="${escapeHTML(msg.mediaName || 'media_file')}" title="تحميل المرفق" class="w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center transition-colors"><i class="fa-solid fa-download text-xs"></i></a>`
+                        ? `<a href="${resolvedMediaSrc || '#'}" data-chunked-dl="1" download="${escapeHTML(msg.mediaName || 'media_file')}" title="تحميل المرفق" class="w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center transition-colors"><i class="fa-solid fa-download text-xs"></i></a>`
                         : '';
 
                     const deleteBtnHTML = (canManageSpace && !msg.id.startsWith('msg_welcome_'))
@@ -2998,10 +3119,10 @@
                         </div>
                     `;
 
-                    if (hasChunks) {
-                        const mediaEl = article.querySelector('[data-chunked-el]');
-                        const dlAnchor = article.querySelector('[data-chunked-dl]');
-                        loadChunkedMediaForElement(currentSpaceId, msg.mediaChunkIds, mediaEl, dlAnchor);
+                    if (hasChunks && !resolvedMediaSrc) {
+                        article.dataset.msgId = msg.id;
+                        article.dataset.chunkIds = JSON.stringify(msg.mediaChunkIds);
+                        lazyMediaObserver.observe(article);
                     }
 
                     grid.appendChild(article);
@@ -3045,6 +3166,10 @@
                     const msgId = delBtn.dataset.deleteMsg;
                     try {
                         await fbFsMod.deleteDoc(fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', `messages_${currentSpaceId}`, msgId));
+                        if (blobUrlCache.has(msgId)) {
+                            URL.revokeObjectURL(blobUrlCache.get(msgId));
+                            blobUrlCache.delete(msgId);
+                        }
                         showToast('تم حذف المشاركة من السحابة نهائياً.', 'info');
                     } catch (err) {
                         showToast('تعذر حذف المشاركة.', 'error');
@@ -3181,6 +3306,7 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
                     }
                 });
             }, { threshold: 0.08 });
