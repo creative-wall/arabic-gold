@@ -1260,6 +1260,28 @@
 
             window.addEventListener('pagehide', cleanupAllBlobUrls);
 
+            // تشفير بيانات المعلمة داخل الرابط ليظهر اسمها واسم المديرة فوراً بدون انتظار
+            function encodeSpacePayload(data) {
+                if (!data || typeof data !== 'object') return '';
+                try {
+                    const compact = {
+                        s: data.schoolName || '',
+                        r: data.roleLabel || 'إشراف المعلمة',
+                        t: data.teacherName || '',
+                        p: data.principalName || '',
+                        k: data.pin || DEFAULT_TEACHER_PIN,
+                        o: data.isOpen !== false
+                    };
+                    const jsonStr = JSON.stringify(compact);
+                    const bytes = new TextEncoder().encode(jsonStr);
+                    let binStr = '';
+                    for (let i = 0; i < bytes.length; i++) binStr += String.fromCharCode(bytes[i]);
+                    return btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                } catch (e) {
+                    return '';
+                }
+            }
+
             function decodeLegacySpacePayload(encoded) {
                 if (!encoded) return null;
                 try {
@@ -1287,15 +1309,18 @@
             const urlParams = new URLSearchParams(window.location.search);
             const currentSpaceId = (urlParams.get('space') || 'main').replace(/[^a-zA-Z0-9_-]/g, '');
             const legacyDecodedPayload = (currentSpaceId !== 'main') ? decodeLegacySpacePayload(urlParams.get('d')) : null;
+            const cachedWorkspaceData = (currentSpaceId !== 'main')
+                ? safeGetJSON(`arabic_ws_cache_${currentSpaceId}`, null)
+                : null;
 
             let cloudGlobalSettings = { ...DEFAULT_GLOBAL_SETTINGS };
             let cloudTeachersList = [];
             let cloudCurrentTeacherWorkspace = legacyDecodedPayload
-                ? { id: currentSpaceId, ...legacyDecodedPayload }
-                : null;
+                ? { id: currentSpaceId, ...(cachedWorkspaceData || {}), ...legacyDecodedPayload }
+                : cachedWorkspaceData;
             let cloudSpaceMessages = currentSpaceId === 'main' ? [...DEFAULT_MAIN_MESSAGES] : [];
             let cloudCertificatesList = [];
-            let isWorkspaceLoaded = (currentSpaceId === 'main' || Boolean(legacyDecodedPayload));
+            let isWorkspaceLoaded = (currentSpaceId === 'main' || Boolean(cloudCurrentTeacherWorkspace));
             let isSubmittingContribution = false;
             let latestGeneratedCertificate = null;
 
@@ -1592,6 +1617,7 @@
                         isWorkspaceLoaded = true;
                         if (snap.exists()) {
                             cloudCurrentTeacherWorkspace = { id: snap.id, ...snap.data() };
+                            safeSetJSON(`arabic_ws_cache_${currentSpaceId}`, cloudCurrentTeacherWorkspace);
                         } else if (legacyDecodedPayload) {
                             cloudCurrentTeacherWorkspace = { id: currentSpaceId, ...legacyDecodedPayload };
                         } else {
@@ -1679,6 +1705,13 @@
             function renderHeaderAndWorkspaceInfo() {
                 const globalSettings = getGlobalSettings();
                 const teacherWs = getCurrentTeacherWorkspace();
+
+                // إخفاء بطاقة الأسماء مؤقتاً فقط إذا كان الرابط قديماً بدون بيانات مدمجة ولم تصل بياناته بعد
+                if (currentSpaceId !== 'main' && !teacherWs && !isWorkspaceLoaded) {
+                    const bannerEl = document.getElementById('schoolInfoBanner');
+                    if (bannerEl) bannerEl.classList.add('hidden');
+                    return;
+                }
 
                 const activeLogoUrl = teacherWs ? (teacherWs.logoDataUrl || '') : (globalSettings.logoDataUrl || '');
 
@@ -2008,10 +2041,17 @@
                 }
             });
 
-            function buildTeacherSpaceUrl(spaceId) {
+            function buildTeacherSpaceUrl(spaceId, workspaceData = null) {
                 const url = new URL(window.location.origin + window.location.pathname);
                 if (spaceId && spaceId !== 'main') {
                     url.searchParams.set('space', spaceId);
+                    const ws = workspaceData
+                        || (spaceId === currentSpaceId ? getCurrentTeacherWorkspace() : null)
+                        || cloudTeachersList.find(t => t.id === spaceId);
+                    if (ws) {
+                        const encoded = encodeSpacePayload(ws);
+                        if (encoded) url.searchParams.set('d', encoded);
+                    }
                 }
                 return url.toString();
             }
@@ -2038,8 +2078,7 @@
 
                 try {
                     const newId = 't_' + Math.random().toString(36).substring(2, 9);
-                    const wsRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', newId);
-                    await fbFsMod.setDoc(wsRef, {
+                    const newTeacherData = {
                         id: newId,
                         schoolName: document.getElementById('newSchoolName').value.trim(),
                         roleLabel: document.getElementById('newRoleLabel').value.trim() || 'إشراف المعلمة',
@@ -2050,15 +2089,17 @@
                         isOpen: true,
                         createdAt: new Date().toLocaleDateString('ar-SA'),
                         createdAtMillis: Date.now()
-                    });
+                    };
+                    const wsRef = fbFsMod.doc(db, 'artifacts', appId, 'public', 'data', 'teachers', newId);
+                    await fbFsMod.setDoc(wsRef, newTeacherData);
 
                     this.reset();
                     pendingNewTeacherLogoDataUrl = '';
                     updateNewTeacherLogoPreviewUI('');
                     document.getElementById('newRoleLabel').value = 'إشراف المعلمة';
-                    const spaceUrl = buildTeacherSpaceUrl(newId);
+                    const spaceUrl = buildTeacherSpaceUrl(newId, newTeacherData);
                     copyToClipboardFallback(spaceUrl);
-                    showToast(`تم إنشاء الرابط القصير المستقل للمعلمة (${teacherName}) ونسخه!`);
+                    showToast(`تم إنشاء الرابط المستقل للمعلمة (${teacherName}) ونسخه!`);
                 } catch (err) {
                     console.error(err);
                     showToast('حدث خطأ أثناء إنشاء رابط المعلمة.', 'error');
@@ -2078,7 +2119,7 @@
                 }
 
                 container.innerHTML = list.map(t => {
-                    const spaceUrl = buildTeacherSpaceUrl(t.id);
+                    const spaceUrl = buildTeacherSpaceUrl(t.id, t);
                     return `
                         <div class="bg-umber-900/90 border border-umber-700 hover:border-gold-500/60 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
                             <div class="space-y-1">
